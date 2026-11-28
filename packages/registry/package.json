@@ -1,0 +1,28 @@
+{
+  "name": "@hub/registry",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./previews": "./src/previews.generated.ts",
+    "./server": "./src/server.ts"
+  },
+  "scripts": {
+    "catalog": "node scripts/build-catalog.mjs"
+  },
+  "dependencies": {
+    "animejs": "^4.5.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^14.14.0",
+    "konva": "^10.11.0",
+    "lucide-react": "^1.83.0",
+    "proton-engine": "^7.1.5",
+    "tailwind-merge": "^3.7.1",
+    "three": "^0.187.0",
+    "two.js": "^0.8.24"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}
