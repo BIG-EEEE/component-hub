@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+@import "../../../../packages/design-system/tokens.css";
+/* Tailwind must scan the ported components too: they live in the registry package. */
+@source "../../../../packages/registry/src";
+
+@layer base {
+  * { border-color: var(--border); }
+  html { font-family: var(--font-sans); font-feature-settings: "cv02","cv03","cv04","cv11"; color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    background: var(--bg); color: var(--text-primary); font-family: var(--font-body);
+    letter-spacing: var(--tracking-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--accent-ring); }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 6px; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+  button { cursor: pointer; }
+}
+
+/* Press feedback on anything pressable (Emil): subtle, fast, only on real pointers */
+.press { transition: transform 140ms var(--ease-out), background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.press:active { transform: scale(0.97); }
+
+/* Entrance for grid items; transform + opacity only, stagger set per item via --i */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 320ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 40ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  .press:active { transform: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+.mono-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.01em; color: var(--text-muted); }
