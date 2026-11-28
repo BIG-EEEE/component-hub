@@ -1,0 +1,12 @@
+{
+  "slug": "animated-number",
+  "source": "easyui",
+  "title": "Animated Number Morph",
+  "description": "A rolling digit counter.",
+  "category": "Cards & display",
+  "dependencies": [],
+  "files": [{ "path": "components/ui/AnimatedNumber.tsx", "target": "components/ui/animated-number.tsx" }],
+  "author": "Suraj Maurya",
+  "authorUrl": "https://github.com/Surajmaurya1",
+  "origin": "https://easyui.site/components/animated-number"
+}

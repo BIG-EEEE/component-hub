@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://component-hub/contracts/mcp-tools.schema.json",
+  "title": "McpTools (designed, not yet served)",
+  "description": "Input shapes for the four planned MCP tools. The server is not built; this fixes the contract first.",
+  "definitions": {
+    "search_components": { "type": "object", "additionalProperties": false, "properties": { "query": { "type": "string" }, "category": { "type": "string" }, "source": { "type": "string" }, "limit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 } } },
+    "get_component": { "type": "object", "additionalProperties": false, "required": ["slug"], "properties": { "slug": { "type": "string" } } },
+    "list_collections": { "type": "object", "additionalProperties": false, "properties": { "by": { "enum": ["source", "category"], "default": "category" } } },
+    "install_component": { "type": "object", "additionalProperties": false, "required": ["slug"], "properties": { "slug": { "type": "string" }, "packageManager": { "enum": ["npm", "pnpm", "yarn", "bun"], "default": "npm" } } }
+  }
+}
