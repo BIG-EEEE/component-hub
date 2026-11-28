@@ -1,0 +1,20 @@
+{
+  "name": "component-hub",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @hub/web",
+    "build": "npm run build -w @hub/web",
+    "start": "npm run start -w @hub/web",
+    "catalog": "npm run catalog -w @hub/registry",
+    "typecheck": "npm run typecheck -w @hub/web",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

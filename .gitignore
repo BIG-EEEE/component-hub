@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*.local
+next-env.d.ts
+tsconfig.tsbuildinfo
+.vercel
+# third-party study material: local only, never committed or shipped
+docs/study/raw/
+shots/
+.taste/
+AGENTS.md
