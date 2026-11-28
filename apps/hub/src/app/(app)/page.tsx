@@ -1,0 +1,92 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import type { CSSProperties, ReactNode } from 'react';
+import { ComponentCard } from '@/components/ComponentCard';
+import { CopyButton } from '@/components/CopyButton';
+import { catalog, categories, sources, countBySource } from '@hub/registry';
+import { site } from '@/site.config';
+
+// Featured picks, in order. Anything not in the catalog yet is skipped, so adding sources never breaks this list.
+const FEATURED = ['marquee', 'border-beam', 'wire-globe', 'interactive-area-chart', 'dynamic-island', 'particle-burst', 'shimmer-button', 'spotlight-card', 'stagger-ripple'];
+const stagger = (i: number) => ({ ['--i' as string]: i }) as CSSProperties;
+
+const SOURCE_LABEL: Record<string, string> = { easyui: 'easyui', magicui: 'Magic UI', motion: 'Original motion', '21st': '21st', omnistore: 'Clothing line' };
+
+function Panel({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+  return (
+    <div className="flex min-w-0 flex-col rounded-xl border border-card-border bg-card p-5">
+      <h2 className="text-[15px] font-semibold">{title}</h2>
+      {note && <p className="mb-4 text-[12px] text-text-muted">{note}</p>}
+      <div className={'min-w-0 flex-1 ' + (note ? '' : 'mt-4')}>{children}</div>
+    </div>
+  );
+}
+
+export default function Overview() {
+  const cats = categories();
+  const featured = FEATURED.map((s) => catalog.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => Boolean(c)).slice(0, 6);
+  const present = [...new Set(catalog.map((c) => c.source))];
+  const config = JSON.stringify({ mcpServers: { [site.name.toLowerCase().replace(/\s+/g, '-')]: { url: site.url + '/api/mcp' } } }, null, 2);
+
+  return (
+    <div className="space-y-12">
+      <section className="rise max-w-[720px]" style={stagger(0)}>
+        <h1 className="text-[clamp(30px,5vw,44px)] font-semibold leading-[1.08] tracking-[-0.035em]">Build better interfaces, faster.</h1>
+        <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-text-secondary">
+          A curated component workspace for developers who care about beautiful interfaces, meaningful interactions and better development experiences.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/components" className="press inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-5 text-[14px] font-medium text-on-accent">
+            Explore components <ArrowRight size={15} strokeWidth={1.8} />
+          </Link>
+          <Link href="/mcp" className="press inline-flex h-10 items-center rounded-full border border-border px-5 text-[14px] font-medium text-text-primary hover-fine:bg-surface-hover">
+            Connect your AI agent
+          </Link>
+        </div>
+        <p className="tnum mt-5 text-[13px] text-text-muted">
+          {catalog.length} components · {cats.length} categories · {present.length} sources · every one open source and credited to its author
+        </p>
+      </section>
+
+      <section aria-labelledby="featured" className="rise" style={stagger(1)}>
+        <div className="mb-3 flex items-baseline justify-between">
+          <h2 id="featured" className="text-[15px] font-semibold">Featured</h2>
+          <Link href="/components" className="inline-flex h-7 items-center text-[13px] text-text-muted hover-fine:text-text-primary">View all</Link>
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{featured.map((c, i) => <ComponentCard key={c.slug} item={c} index={i} />)}</div>
+      </section>
+
+      <section aria-labelledby="browse" className="rise" style={stagger(2)}>
+        <h2 id="browse" className="mb-3 text-[15px] font-semibold">Browse by category</h2>
+        <div className="flex flex-wrap gap-2">
+          {cats.map((c) => (
+            <Link key={c.name} href={'/components?category=' + encodeURIComponent(c.name)}
+              className="press inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-[14px] text-text-secondary hover-fine:border-border-hover hover-fine:text-text-primary">
+              {c.name}<span className="tnum text-[12px] text-text-muted">{c.count}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Sources and agent" className="rise grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]" style={stagger(3)}>
+        <Panel title="In the library" note="Where the components come from. Each page credits its author and licence.">
+          <ul className="flex flex-col gap-2.5 text-[14px]">
+            {present.map((s) => (
+              <li key={s} className="flex items-center justify-between">
+                <span>{SOURCE_LABEL[s] ?? s}</span><span className="tnum text-text-muted">{countBySource(s)}</span>
+              </li>
+            ))}
+            {sources.filter((s) => !s.live).map((s) => (
+              <li key={s.id} className="flex items-center justify-between text-text-muted"><span>{s.label}</span><span className="text-[12px]">Soon</span></li>
+            ))}
+          </ul>
+        </Panel>
+        <Panel title="Connect your AI agent" note="The MCP server is not live yet. This is the configuration it will use.">
+          <div className="mb-3 flex justify-end"><CopyButton text={config} /></div>
+          <pre className="overflow-x-auto rounded-lg bg-stage p-4 font-mono text-[12px] leading-relaxed text-text-secondary">{config}</pre>
+          <p className="mt-3 text-[12px] text-text-muted"><Link href="/mcp" className="text-text-secondary underline underline-offset-2 hover-fine:text-text-primary">How it will work</Link></p>
+        </Panel>
+      </section>
+    </div>
+  );
+}

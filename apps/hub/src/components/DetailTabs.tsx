@@ -93,6 +93,7 @@ function Installation({ install }: { install: Install }) {
   );
 }
 
+/** Tablet and phone render the component in an iframe of that width, so its media queries respond like a real device. */
 const VIEWPORTS = { full: '100%', tablet: '768px', mobile: '390px' } as const;
 type Viewport = keyof typeof VIEWPORTS;
 
@@ -116,10 +117,19 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
                 <RotateCcw size={13} strokeWidth={1.6} /> Reset
               </button>
             </div>
-            <div className="grid min-h-[380px] place-items-center p-6">
-              <div key={run} className="relative grid min-h-[340px] place-items-center transition-[width] duration-200 ease-out" style={{ width: VIEWPORTS[vp], maxWidth: '100%' }}>
-                <Preview slug={slug} />
-              </div>
+            <div className="flex min-h-[380px] justify-center p-6">
+              {vp === 'full' ? (
+                <div key={run} className="relative grid min-h-[340px] w-full place-items-center"><Preview slug={slug} /></div>
+              ) : (
+                <iframe
+                  key={vp + run}
+                  title={'Preview at ' + vp + ' width'}
+                  src={'/preview/' + slug}
+                  loading="lazy"
+                  className="h-[460px] rounded-xl border border-border bg-stage"
+                  style={{ width: VIEWPORTS[vp], maxWidth: '100%' }}
+                />
+              )}
             </div>
           </div>
         )}

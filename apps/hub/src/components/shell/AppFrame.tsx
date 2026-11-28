@@ -41,8 +41,8 @@ export function AppFrame({ sources, categories, palette, children }: { sources: 
 
       {mobileOpen && (
         <div className="fixed inset-0 z-40 md:hidden" onClick={() => setMobileOpen(false)}>
-          <div className="absolute inset-0 bg-black/50" />
-          <aside className="relative m-2 h-[calc(100%-1rem)] w-[272px] max-w-[85vw] overflow-hidden rounded-xl border border-border bg-panel" onClick={(e) => e.stopPropagation()}>
+          <div className="absolute inset-0 bg-black/30 backdrop-blur-[3px]" />
+          <aside className="glass-panel relative m-2 h-[calc(100%-1rem)] w-[280px] max-w-[85vw] overflow-hidden rounded-2xl" onClick={(e) => e.stopPropagation()}>
             <NavPanel sources={sources} categories={categories} collapsed={false} onToggle={() => setMobileOpen(false)} onNavigate={() => setMobileOpen(false)} mobile />
           </aside>
         </div>

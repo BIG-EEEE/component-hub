@@ -66,7 +66,7 @@ function Nav({ sources, categories, collapsed, onNavigate }: { sources: SourceCo
     </Link>
   );
   return (
-    <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-2 [scrollbar-width:none]" onClick={onNavigate}>
+    <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-2 [scrollbar-width:none]" onClick={(e) => { if (onNavigate && (e.target as HTMLElement).closest('a')) onNavigate(); }}>
       {flat('/', <LayoutDashboard strokeWidth={1.6} />, 'Dashboard', path === '/')}
       <Group icon={<Blocks strokeWidth={1.6} />} label="Components" active={inComponents && !source} collapsed={collapsed} defaultOpen={inComponents} count={total}>
         <Child href="/components" label="All components" count={total} active={path === '/components' && !category && !source} />

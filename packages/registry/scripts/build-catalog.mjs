@@ -6,11 +6,18 @@ const EASYUI_PICKS = `activity-heatmap advanced-data-table ai-response airport-m
 // One entry per source folder. `picks: null` means every item in that folder's registry.json.
 const SOURCES = [
   { id: 'easyui', picks: EASYUI_PICKS, license: 'MIT', author: 'Suraj Maurya', authorUrl: 'https://github.com/Surajmaurya1', origin: (slug) => 'https://easyui.site/components/' + slug, credit: () => undefined },
+  { id: 'magicui', picks: null, license: 'MIT', author: 'Magic UI', authorUrl: 'https://github.com/magicuidesign/magicui', origin: (_slug, it) => it.origin, credit: () => undefined },
   { id: 'motion', picks: null, license: 'MIT', author: 'Component Hub', authorUrl: 'https://github.com/BIG-EEEE', origin: (_slug, it) => it.origin, credit: (it) => it.credit },
 ];
 
 const category = (slug, id) => {
   if (id === 'motion') return 'Motion';
+  if (id === 'magicui') {
+    if (/text|typing|word|hyper|morphing|aurora|sparkles|shiny|gradient-text|spinning/.test(slug)) return 'Text effects';
+    if (/pattern|particles|ripple|retro|light-rays|meteors|flickering/.test(slug)) return 'Backgrounds';
+    if (/button|card|list|avatar|progress|ticker/.test(slug)) return 'Cards & display';
+    return 'Motion';
+  }
   if (/chart|heatmap|funnel|donut|area|line|metric|stat|torque|activity/.test(slug)) return 'Charts & data';
   if (/nav|menu|tabs|pill|dock|search|command|sheet|island/.test(slug)) return 'Navigation';
   if (/toast|notification|undo|alert|response/.test(slug)) return 'Feedback';

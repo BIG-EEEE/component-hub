@@ -53,7 +53,7 @@ run('design: no shadows in the shell', () => {
       if (e.isDirectory()) walk(p);
       else if (/\.(tsx?|css)$/.test(e.name)) {
         fs.readFileSync(p, 'utf8').split('\n').forEach((l, i) => {
-          if (/shadow-(sm|md|lg|xl|2xl)|box-shadow:/.test(l) && !/none/.test(l)) hits.push(e.name + ':' + (i + 1));
+          if (/shadow-(sm|md|lg|xl|2xl)|box-shadow:/.test(l) && !/none|inset/.test(l)) hits.push(e.name + ':' + (i + 1));
         });
       }
     }

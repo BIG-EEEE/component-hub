@@ -1043,6 +1043,816 @@ export const catalog: CatalogItem[] = [
     "origin": "https://easyui.site/components/torque-dial"
   },
   {
+    "slug": "marquee",
+    "source": "magicui",
+    "title": "Marquee",
+    "description": "An infinite scrolling component that can be used to display text, images, or videos.",
+    "category": "Motion",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/marquee.tsx",
+        "target": "components/ui/marquee.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/marquee"
+  },
+  {
+    "slug": "border-beam",
+    "source": "magicui",
+    "title": "Border Beam",
+    "description": "An animated beam of light which travels along the border of its container.",
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/border-beam.tsx",
+        "target": "components/ui/border-beam.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/border-beam"
+  },
+  {
+    "slug": "shimmer-button",
+    "source": "magicui",
+    "title": "Shimmer Button",
+    "description": "A button with a shimmering light which travels around the perimeter.",
+    "category": "Cards & display",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/shimmer-button.tsx",
+        "target": "components/ui/shimmer-button.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/shimmer-button"
+  },
+  {
+    "slug": "animated-beam",
+    "source": "magicui",
+    "title": "Animated Beam",
+    "description": "An animated beam of light which travels along a path. Useful for showcasing the integration features of a website.",
+    "category": "Motion",
+    "dependencies": [
+      "motion",
+      "@radix-ui/react-icons"
+    ],
+    "files": [
+      {
+        "path": "components/ui/animated-beam.tsx",
+        "target": "components/ui/animated-beam.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/animated-beam"
+  },
+  {
+    "slug": "number-ticker",
+    "source": "magicui",
+    "title": "Number Ticker",
+    "description": "Animate numbers to count up or down to a target number",
+    "category": "Cards & display",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/number-ticker.tsx",
+        "target": "components/ui/number-ticker.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/number-ticker"
+  },
+  {
+    "slug": "blur-fade",
+    "source": "magicui",
+    "title": "Blur Fade",
+    "description": "Blur fade in and out animation. Used to smoothly fade in and out content.",
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/blur-fade.tsx",
+        "target": "components/ui/blur-fade.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/blur-fade"
+  },
+  {
+    "slug": "dock",
+    "source": "magicui",
+    "title": "Dock",
+    "description": "An implementation of the MacOS dock using react + tailwindcss + motion",
+    "category": "Motion",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/dock.tsx",
+        "target": "components/ui/dock.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/dock"
+  },
+  {
+    "slug": "aurora-text",
+    "source": "magicui",
+    "title": "Aurora Text",
+    "description": "A beautiful aurora text effect",
+    "category": "Text effects",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/aurora-text.tsx",
+        "target": "components/ui/aurora-text.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/aurora-text"
+  },
+  {
+    "slug": "morphing-text",
+    "source": "magicui",
+    "title": "Morphing Text",
+    "description": "A dynamic text morphing component for Magic UI.",
+    "category": "Text effects",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/morphing-text.tsx",
+        "target": "components/ui/morphing-text.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/morphing-text"
+  },
+  {
+    "slug": "hyper-text",
+    "source": "magicui",
+    "title": "Hyper Text",
+    "description": "A text animation that scrambles letters before revealing the final text.",
+    "category": "Text effects",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/hyper-text.tsx",
+        "target": "components/ui/hyper-text.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/hyper-text"
+  },
+  {
+    "slug": "text-reveal",
+    "source": "magicui",
+    "title": "Text Reveal",
+    "description": "Fade in text as you scroll down the page.",
+    "category": "Text effects",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/text-reveal.tsx",
+        "target": "components/ui/text-reveal.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/text-reveal"
+  },
+  {
+    "slug": "typing-animation",
+    "source": "magicui",
+    "title": "Typing Animation",
+    "description": "Characters appearing in typed animation",
+    "category": "Text effects",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/typing-animation.tsx",
+        "target": "components/ui/typing-animation.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/typing-animation"
+  },
+  {
+    "slug": "magic-card",
+    "source": "magicui",
+    "title": "Magic Card",
+    "description": "A spotlight effect that follows your mouse cursor and highlights borders on hover.",
+    "category": "Cards & display",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/magic-card.tsx",
+        "target": "components/ui/magic-card.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/magic-card"
+  },
+  {
+    "slug": "neon-gradient-card",
+    "source": "magicui",
+    "title": "Neon Gradient Card",
+    "description": "A beautiful neon card effect",
+    "category": "Cards & display",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/neon-gradient-card.tsx",
+        "target": "components/ui/neon-gradient-card.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/neon-gradient-card"
+  },
+  {
+    "slug": "shine-border",
+    "source": "magicui",
+    "title": "Shine Border",
+    "description": "Shine border is an animated background border effect.",
+    "category": "Motion",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/shine-border.tsx",
+        "target": "components/ui/shine-border.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/shine-border"
+  },
+  {
+    "slug": "orbiting-circles",
+    "source": "magicui",
+    "title": "Orbiting Circles",
+    "description": "A collection of circles which move in orbit along a circular path",
+    "category": "Motion",
+    "dependencies": [
+      "@radix-ui/react-icons"
+    ],
+    "files": [
+      {
+        "path": "components/ui/orbiting-circles.tsx",
+        "target": "components/ui/orbiting-circles.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/orbiting-circles"
+  },
+  {
+    "slug": "ripple",
+    "source": "magicui",
+    "title": "Ripple",
+    "description": "An animated ripple effect typically used behind elements to emphasize them.",
+    "category": "Backgrounds",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/ripple.tsx",
+        "target": "components/ui/ripple.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/ripple"
+  },
+  {
+    "slug": "particles",
+    "source": "magicui",
+    "title": "Particles",
+    "description": "Particles are a fun way to add some visual flair to your website. They can be used to create a sense of depth, movement, and interactivity.",
+    "category": "Backgrounds",
+    "dependencies": [
+      "next-themes"
+    ],
+    "files": [
+      {
+        "path": "components/ui/particles.tsx",
+        "target": "components/ui/particles.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/particles"
+  },
+  {
+    "slug": "light-rays",
+    "source": "magicui",
+    "title": "Light Rays",
+    "description": "A component with animated light rays which shine down from above.",
+    "category": "Backgrounds",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/light-rays.tsx",
+        "target": "components/ui/light-rays.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/light-rays"
+  },
+  {
+    "slug": "retro-grid",
+    "source": "magicui",
+    "title": "Retro Grid",
+    "description": "An animated scrolling retro grid effect",
+    "category": "Backgrounds",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/retro-grid.tsx",
+        "target": "components/ui/retro-grid.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/retro-grid"
+  },
+  {
+    "slug": "dot-pattern",
+    "source": "magicui",
+    "title": "Dot Pattern",
+    "description": "A background dot pattern made with SVGs, fully customizable using Tailwind CSS.",
+    "category": "Backgrounds",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/dot-pattern.tsx",
+        "target": "components/ui/dot-pattern.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/dot-pattern"
+  },
+  {
+    "slug": "grid-pattern",
+    "source": "magicui",
+    "title": "Grid Pattern",
+    "description": "A background grid pattern made with SVGs, fully customizable using Tailwind CSS.",
+    "category": "Backgrounds",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/grid-pattern.tsx",
+        "target": "components/ui/grid-pattern.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/grid-pattern"
+  },
+  {
+    "slug": "animated-list",
+    "source": "magicui",
+    "title": "Animated List",
+    "description": "A list that animates each item in sequence with a delay. Used to showcase notifications or events on your landing page.",
+    "category": "Cards & display",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/animated-list.tsx",
+        "target": "components/ui/animated-list.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/animated-list"
+  },
+  {
+    "slug": "animated-shiny-text",
+    "source": "magicui",
+    "title": "Animated Shiny Text",
+    "description": "A light glare effect which pans across text making it appear as if it is shimmering.",
+    "category": "Text effects",
+    "dependencies": [
+      "@radix-ui/react-icons"
+    ],
+    "files": [
+      {
+        "path": "components/ui/animated-shiny-text.tsx",
+        "target": "components/ui/animated-shiny-text.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/animated-shiny-text"
+  },
+  {
+    "slug": "rainbow-button",
+    "source": "magicui",
+    "title": "Rainbow Button",
+    "description": "An animated button with a rainbow effect.",
+    "category": "Cards & display",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/rainbow-button.tsx",
+        "target": "components/ui/rainbow-button.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/rainbow-button"
+  },
+  {
+    "slug": "pulsating-button",
+    "source": "magicui",
+    "title": "Pulsating Button",
+    "description": "An animated pulsating button useful for capturing attention of users.",
+    "category": "Cards & display",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/pulsating-button.tsx",
+        "target": "components/ui/pulsating-button.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/pulsating-button"
+  },
+  {
+    "slug": "sparkles-text",
+    "source": "magicui",
+    "title": "Sparkles Text",
+    "description": "A dynamic text that generates continuous sparkles with smooth transitions, perfect for highlighting text with animated stars.",
+    "category": "Text effects",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/sparkles-text.tsx",
+        "target": "components/ui/sparkles-text.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/sparkles-text"
+  },
+  {
+    "slug": "word-rotate",
+    "source": "magicui",
+    "title": "Word Rotate",
+    "description": "A vertical rotation of words",
+    "category": "Text effects",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/word-rotate.tsx",
+        "target": "components/ui/word-rotate.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/word-rotate"
+  },
+  {
+    "slug": "globe",
+    "source": "magicui",
+    "title": "Globe",
+    "description": "An autorotating, interactive, and highly performant globe made using WebGL.",
+    "category": "Motion",
+    "dependencies": [
+      "cobe@^0.6.4",
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/globe.tsx",
+        "target": "components/ui/globe.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/globe"
+  },
+  {
+    "slug": "animated-gradient-text",
+    "source": "magicui",
+    "title": "Animated Gradient Text",
+    "description": "An animated gradient background which transitions between colors for text.",
+    "category": "Text effects",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/animated-gradient-text.tsx",
+        "target": "components/ui/animated-gradient-text.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/animated-gradient-text"
+  },
+  {
+    "slug": "meteors",
+    "source": "magicui",
+    "title": "Meteors",
+    "description": "A meteor shower effect.",
+    "category": "Backgrounds",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/meteors.tsx",
+        "target": "components/ui/meteors.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/meteors"
+  },
+  {
+    "slug": "flickering-grid",
+    "source": "magicui",
+    "title": "Flickering Grid",
+    "description": "A flickering grid background made with SVGs, fully customizable using Tailwind CSS.",
+    "category": "Backgrounds",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/flickering-grid.tsx",
+        "target": "components/ui/flickering-grid.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/flickering-grid"
+  },
+  {
+    "slug": "avatar-circles",
+    "source": "magicui",
+    "title": "Avatar Circles",
+    "description": "Overlapping circles of avatars.",
+    "category": "Cards & display",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/avatar-circles.tsx",
+        "target": "components/ui/avatar-circles.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/avatar-circles"
+  },
+  {
+    "slug": "spinning-text",
+    "source": "magicui",
+    "title": "Spinning Text",
+    "description": "The Spinning Text component animates text in a circular motion with customizable speed, direction, color, and transitions for dynamic and engaging effects.",
+    "category": "Text effects",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/spinning-text.tsx",
+        "target": "components/ui/spinning-text.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/spinning-text"
+  },
+  {
+    "slug": "animated-circular-progress-bar",
+    "source": "magicui",
+    "title": "Animated Circular Progress Bar",
+    "description": "Animated Circular Progress Bar is a component that displays a circular gauge with a percentage value.",
+    "category": "Cards & display",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/animated-circular-progress-bar.tsx",
+        "target": "components/ui/animated-circular-progress-bar.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "Magic UI",
+    "authorUrl": "https://github.com/magicuidesign/magicui",
+    "origin": "https://magicui.design/docs/components/animated-circular-progress-bar"
+  },
+  {
     "slug": "stagger-ripple",
     "source": "motion",
     "title": "Stagger Ripple",

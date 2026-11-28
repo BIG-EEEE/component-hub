@@ -5,7 +5,7 @@ export type { CatalogItem };
 
 export const sources = [
   { id: 'easyui', label: 'easyui', live: true },
-  { id: 'magicui', label: 'Magic UI', live: false },
+  { id: 'magicui', label: 'Magic UI', live: true },
   { id: '21st', label: '21st picks', live: false },
   { id: 'refs', label: 'Refs (marked)', live: false },
 ] as const;

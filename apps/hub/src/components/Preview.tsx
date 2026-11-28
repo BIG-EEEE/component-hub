@@ -14,6 +14,9 @@ const MAX = 1.2;
 
 type Fit = { k: number; tx: number; ty: number };
 
+// Demos made of very wide, spinning or full-bleed pieces cannot be measured sensibly. They get a fixed, centred scale.
+const FIXED: Record<string, number> = { marquee: 0.55, 'border-beam': 0.95, 'animated-gradient-text': 0.85, meteors: 0.6, 'avatar-circles': 1, 'spinning-text': 0.8, globe: 0.55 };
+
 /** Union of what is actually drawn inside the canvas, in unscaled canvas units. Fixed overlays and invisible nodes are ignored. */
 function measure(canvas: HTMLElement, k: number) {
   const cr = canvas.getBoundingClientRect();
@@ -25,26 +28,41 @@ function measure(canvas: HTMLElement, k: number) {
     if (rc.width < 2 || rc.height < 2) return;
     // an element that merely fills the canvas is a container, not content
     if (rc.width >= cr.width - 2 && rc.height >= cr.height - 2) return;
-    l = Math.min(l, (rc.left - cr.left) / k); t = Math.min(t, (rc.top - cr.top) / k);
-    r = Math.max(r, (rc.right - cr.left) / k); b = Math.max(b, (rc.bottom - cr.top) / k);
+    const L = Math.max(rc.left, cr.left), T = Math.max(rc.top, cr.top), R = Math.min(rc.right, cr.right), B = Math.min(rc.bottom, cr.bottom);
+    if (R - L < 2 || B - T < 2) return;
+    l = Math.min(l, (L - cr.left) / k); t = Math.min(t, (T - cr.top) / k);
+    r = Math.max(r, (R - cr.left) / k); b = Math.max(b, (B - cr.top) / k);
   });
   if (!isFinite(l)) return null;
   return { l, t, r, b };
 }
 
 /** Mounts a ported component only when it scrolls into view, so a grid of live demos stays light. */
-export function Preview({ slug, className = '', fit = false }: { slug: string; className?: string; fit?: boolean }) {
+export function Preview({ slug, className = '', fit = false, hovered, autoplay = false }: { slug: string; className?: string; fit?: boolean; hovered?: boolean; autoplay?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  const [hoverSelf, setHoverSelf] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [auto, setAuto] = useState(false);
   const [f, setF] = useState<Fit>({ k: 0.7, tx: 0, ty: 0 });
 
   useEffect(() => {
     const el = host.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { rootMargin: '200px' });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setSeen(true); setVisible(e.isIntersecting); }, { rootMargin: '120px' });
     io.observe(el); return () => io.disconnect();
   }, []);
+
+  // Many demos only move on hover. While the card is on screen and nobody is touching it, play that motion by itself.
+  useEffect(() => {
+    if (!autoplay || !visible || !seen) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let t: ReturnType<typeof setTimeout>;
+    const on = () => { setAuto(true); t = setTimeout(off, 2600); };
+    const off = () => { setAuto(false); t = setTimeout(on, 2400); };
+    t = setTimeout(on, 900 + Math.random() * 1800);
+    return () => { clearTimeout(t); setAuto(false); };
+  }, [autoplay, visible, seen]);
 
   /** easyui demos receive their catalog entry as a prop; some read its id. */
   const meta = useMemo(() => {
@@ -60,6 +78,7 @@ export function Preview({ slug, className = '', fit = false }: { slug: string; c
   // measure after the demo has mounted and settled, then once more after its intro motion
   useEffect(() => {
     if (!fit || !seen) return;
+    if (FIXED[slug]) { setF({ k: FIXED[slug], tx: 0, ty: 0 }); return; }
     const stage = host.current, cv = canvas.current;
     if (!stage || !cv) return;
     let current = 0.7;
@@ -79,17 +98,17 @@ export function Preview({ slug, className = '', fit = false }: { slug: string; c
     return () => { ids.forEach(clearTimeout); ro.disconnect(); };
   }, [fit, seen, slug]);
 
-  const demo = seen && Cmp ? <Cmp component={meta} isHovered={hovered} isInViewport /> : <Skeleton />;
+  const demo = seen && Cmp ? <Cmp component={meta} isHovered={(hovered ?? hoverSelf) || auto} isInViewport /> : <Skeleton />;
 
   if (!fit) {
     return (
-      <div ref={host} className={'relative size-full ' + className} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)}>
+      <div ref={host} className={'relative size-full ' + className} onPointerEnter={() => setHoverSelf(true)} onPointerLeave={() => setHoverSelf(false)}>
         {demo}
       </div>
     );
   }
   return (
-    <div ref={host} className={'absolute inset-0 overflow-hidden ' + className} onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)}>
+    <div ref={host} className={'absolute inset-0 overflow-hidden ' + className} onPointerEnter={() => setHoverSelf(true)} onPointerLeave={() => setHoverSelf(false)}>
       <div
         ref={canvas}
         className="absolute left-1/2 top-1/2 grid place-items-center"
