@@ -10,6 +10,12 @@ const OUT = 'src/magicui';
 
 const PICKS = `marquee border-beam shimmer-button animated-beam number-ticker blur-fade dock aurora-text morphing-text hyper-text text-reveal typing-animation magic-card neon-gradient-card shine-border orbiting-circles ripple particles light-rays retro-grid dot-pattern grid-pattern animated-list animated-shiny-text rainbow-button pulsating-button sparkles-text word-rotate globe animated-gradient-text meteors flickering-grid avatar-circles spinning-text animated-circular-progress-bar`.split(/\s+/);
 
+// Local fixes to upstream files. Each one is a bug, not a style choice. Keep this list short and explain every entry.
+const PATCHES = {
+  // two random squares can share a cell, so the key x-y is not unique and React warns
+  'grid-pattern.tsx': [["squares.map(([x, y]) => (", "squares.map(([x, y], i) => ("], ["key={`${x}-${y}`}", "key={`${x}-${y}-${i}`}"]],
+};
+
 const get = async (name) => {
   const r = await fetch(`${BASE}/r/${name}.json`);
   if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
@@ -45,7 +51,8 @@ async function importUi(name, seen = new Set()) {
   }
   const files = [];
   for (const f of item.files) {
-    const content = ui(f.content ?? '');
+    let content = ui(f.content ?? '');
+    for (const [from, to] of PATCHES[path.basename(f.path)] ?? []) content = content.split(from).join(to);
     const bad = stray(content);
     if (bad.length) throw new Error(`imports ${bad.join(', ')}`);
     const base = path.basename(f.path);
