@@ -12,7 +12,7 @@ export default function Preview({ isHovered = false }: ComponentPreviewProps) {
             >
               <div className="px-2.5 py-1.5 bg-[#141414] border-b border-[#1F1F1F] flex items-center justify-between text-[10px] font-mono text-[#6B6B6B]">
                 <span>client.ts</span>
-                <span className="text-[#FAFAFA]">TypeScript</span>
+                <span className="flex items-center gap-1 text-[#FAFAFA]"><span className="grid h-3.5 w-3.5 place-items-center rounded-[4px]" style={{ background: '#3178C6' }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/tech/typescript.svg" alt="" width={9} height={9} className="h-[9px] w-[9px]" /></span>TypeScript</span>
               </div>
               <div className="p-2.5 font-mono text-[10px] text-[#A1A1A1] leading-relaxed">
                 <div><span className="text-[#FAFAFA]">import</span> &#123; EasyUI &#125; <span className="text-[#FAFAFA]">from</span> <span className="text-white/70">"@easyui/sdk"</span>;</div>

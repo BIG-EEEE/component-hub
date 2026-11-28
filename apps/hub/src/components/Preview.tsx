@@ -15,7 +15,9 @@ const MAX = 1.2;
 type Fit = { k: number; tx: number; ty: number };
 
 // Demos made of very wide, spinning or full-bleed pieces cannot be measured sensibly. They get a fixed, centred scale.
-const FIXED: Record<string, number> = { marquee: 0.55, 'border-beam': 0.95, 'animated-gradient-text': 0.85, meteors: 0.6, 'avatar-circles': 1, 'spinning-text': 0.8, globe: 0.55 };
+/** Full-page heroes are laid out on a bigger virtual canvas so the whole page shows in the card. */
+const BIG: Record<string, [number, number]> = { 'face-morph-hero': [1280, 800] };
+const FIXED: Record<string, number> = { marquee: 0.55, 'border-beam': 0.95, 'animated-gradient-text': 0.85, meteors: 0.6, 'avatar-circles': 1, 'spinning-text': 0.8, globe: 0.55, 'product-rail-gallery': 0.4, 'face-morph-hero': 0.17 };
 
 /** Union of what is actually drawn inside the canvas, in unscaled canvas units. Fixed overlays and invisible nodes are ignored. */
 function measure(canvas: HTMLElement, k: number) {
@@ -43,6 +45,7 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
   const canvas = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   const [hoverSelf, setHoverSelf] = useState(false);
+  const [cw, ch] = BIG[slug] ?? [CANVAS_W, CANVAS_H];
   const [visible, setVisible] = useState(false);
   const [auto, setAuto] = useState(false);
   const [f, setF] = useState<Fit>({ k: 0.7, tx: 0, ty: 0 });
@@ -88,7 +91,7 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
       if (!box || sr.width < 20) return;
       const bw = Math.max(box.r - box.l, 24), bh = Math.max(box.b - box.t, 24);
       const k = Math.min(MAX, Math.max(MIN, Math.min((sr.width - PAD * 2) / bw, (sr.height - PAD * 2) / bh)));
-      const ox = (box.l + box.r) / 2 - CANVAS_W / 2, oy = (box.t + box.b) / 2 - CANVAS_H / 2;
+      const ox = (box.l + box.r) / 2 - cw / 2, oy = (box.t + box.b) / 2 - ch / 2;
       const next = { k, tx: -k * ox, ty: -k * oy };
       if (Math.abs(next.k - current) / current > 0.04 || Math.abs(next.tx) > 1 || Math.abs(next.ty) > 1) { current = k; setF(next); }
     };
@@ -113,7 +116,7 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
         ref={canvas}
         className="absolute left-1/2 top-1/2 grid place-items-center"
         style={{
-          width: CANVAS_W, height: CANVAS_H, marginLeft: -CANVAS_W / 2, marginTop: -CANVAS_H / 2,
+          width: cw, height: ch, marginLeft: -cw / 2, marginTop: -ch / 2,
           transform: `translate(${f.tx}px, ${f.ty}px) scale(${f.k})`, transformOrigin: 'center',
           transition: 'transform 260ms cubic-bezier(0.23, 1, 0.32, 1)',
         }}

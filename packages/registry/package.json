@@ -6,7 +6,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./previews": "./src/previews.generated.ts",
-    "./server": "./src/server.ts"
+    "./server": "./src/server.ts",
+    "./magicui/avatar-circles": "./src/magicui/components/ui/avatar-circles.tsx",
+    "./motion/theme-toggle": "./src/motion/components/ui/ThemeToggle.tsx"
   },
   "scripts": {
     "catalog": "node scripts/build-catalog.mjs",

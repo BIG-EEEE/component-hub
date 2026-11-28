@@ -81,4 +81,9 @@ export const previews: Record<string, () => Promise<{ default: ComponentType<any
   'particle-burst': () => import('./motion/components/registry/previews/items/particle-burst'),
   'drag-stack': () => import('./motion/components/registry/previews/items/drag-stack'),
   'morph-shape': () => import('./motion/components/registry/previews/items/morph-shape'),
+  'product-rail-gallery': () => import('./motion/components/registry/previews/items/product-rail-gallery'),
+  'tech-globe': () => import('./motion/components/registry/previews/items/tech-globe'),
+  'tech-stack-cycle': () => import('./motion/components/registry/previews/items/tech-stack-cycle'),
+  'face-morph-hero': () => import('./motion/components/registry/previews/items/face-morph-hero'),
+  'theme-toggle': () => import('./motion/components/registry/previews/items/theme-toggle'),
 };

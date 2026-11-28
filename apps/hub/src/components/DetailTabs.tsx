@@ -96,6 +96,8 @@ function Installation({ install }: { install: Install }) {
 /** Tablet and phone render the component in an iframe of that width, so its media queries respond like a real device. */
 const VIEWPORTS = { full: '100%', tablet: '768px', mobile: '390px' } as const;
 type Viewport = keyof typeof VIEWPORTS;
+/** Full-page heroes size themselves from the viewport, so they always render in their own frame. */
+const FRAMED = new Set(['face-morph-hero']);
 
 export function DetailTabs({ slug, files, demo, install }: { slug: string; files: F[]; demo: F | null; install: Install }) {
   const [tab, setTab] = useState<'preview' | 'usage' | 'code' | 'install'>('preview');
@@ -118,7 +120,7 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
               </button>
             </div>
             <div className="flex min-h-[380px] justify-center p-6">
-              {vp === 'full' ? (
+              {vp === 'full' && !FRAMED.has(slug) ? (
                 <div key={run} className="relative grid min-h-[340px] w-full place-items-center"><Preview slug={slug} /></div>
               ) : (
                 <iframe
@@ -126,7 +128,7 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
                   title={'Preview at ' + vp + ' width'}
                   src={'/preview/' + slug}
                   loading="lazy"
-                  className="h-[460px] rounded-xl border border-border bg-stage"
+                  className={(FRAMED.has(slug) ? 'h-[640px]' : 'h-[460px]') + ' rounded-xl border border-border bg-stage'}
                   style={{ width: VIEWPORTS[vp], maxWidth: '100%' }}
                 />
               )}

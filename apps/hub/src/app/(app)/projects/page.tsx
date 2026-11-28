@@ -1,0 +1,44 @@
+import type { Metadata } from 'next';
+import { ArrowUpRight } from 'lucide-react';
+import { PageHeader } from '@/components/PageHeader';
+
+export const metadata: Metadata = { title: 'Projects', description: 'Things I have built and shipped.' };
+
+// A link appears only where the address was checked and answered. The rest are listed without one.
+type Project = { name: string; kind: string; text: string; url?: string; stack: string[] };
+const PROJECTS: Project[] = [
+  { name: 'Component Hub', kind: 'Component library', text: 'This site: 84 components, an MCP server for coding agents, collections and themes.', url: 'https://component-hub-ruby.vercel.app', stack: ['Next.js', 'Tailwind', 'MCP'] },
+  { name: 'NexxBuild', kind: 'Agency website', text: 'A web agency site with a 3D About page, a turning globe of the stack and a project showcase.', url: 'https://nexxbuild.org', stack: ['Next.js', 'Laravel', 'three.js'] },
+  { name: 'Adom Import GH', kind: 'E-commerce', text: 'An import shopping site with pre-orders, shipping and minimum order quantities.', url: 'https://adomimportgh.com', stack: ['Storefront', 'Pre-orders'] },
+  { name: 'Kwesi Moore Digital', kind: 'Agency website', text: 'A web agency site and client hub.', url: 'https://kwesimooredigital.com', stack: ['Laravel', 'PHP'] },
+  { name: "L'Aquila Meteo", kind: 'Weather app', text: 'A weather dashboard for L’Aquila built on open model data.', url: 'https://laquila-meteo.vercel.app', stack: ['Next.js', 'Open data'] },
+  { name: 'Cadence', kind: 'CMS and commerce', text: 'A Laravel CMS with an email studio, media library and a storefront on top.', stack: ['Laravel', 'MySQL'] },
+  { name: 'Qavero', kind: 'SaaS, automation', text: 'A workflow canvas and automation platform.', stack: ['Laravel', 'React'] },
+  { name: 'Afrimall', kind: 'Marketplace', text: 'A quote and supplier engine with an admin CMS and customer portal.', stack: ['Next.js', 'PDF'] },
+];
+
+export default function ProjectsPage() {
+  return (
+    <>
+      <PageHeader title="Projects" lead="Things I have built and shipped. Where a project is public, it links to the live site." />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {PROJECTS.map((p) => {
+          const body = (
+            <>
+              <div className="flex items-start justify-between gap-3">
+                <div><p className="text-[15px] font-medium">{p.name}</p><p className="mt-0.5 text-[12px] text-text-muted">{p.kind}</p></div>
+                {p.url ? <ArrowUpRight size={16} strokeWidth={1.6} className="mt-0.5 shrink-0 text-text-muted" /> : <span className="text-[12px] text-text-muted">Private</span>}
+              </div>
+              <p className="mt-3 flex-1 text-[13px] leading-relaxed text-text-secondary">{p.text}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">{p.stack.map((s) => <span key={s} className="rounded-md bg-surface-hover px-2 py-0.5 text-[11px] text-text-secondary">{s}</span>)}</div>
+            </>
+          );
+          const cls = 'press flex flex-col rounded-2xl border border-border bg-surface p-5';
+          return p.url
+            ? <a key={p.name} href={p.url} target="_blank" rel="noreferrer" className={cls + ' outline-none hover-fine:border-border-hover focus-visible:ring-2 focus-visible:ring-signal'}>{body}</a>
+            : <div key={p.name} className={cls}>{body}</div>;
+        })}
+      </div>
+    </>
+  );
+}

@@ -47,9 +47,9 @@
   --surface: #111113;
   --surface-hover: #18181B;
   --surface-raised: #151517;
-  --border: #232326;
-  --border-hover: #303035;
-  --border-subtle: #18181B;
+  --border: #2C2C31;
+  --border-hover: #3E3E45;
+  --border-subtle: #212126;
   --text-primary: #F4F4F5;
   --text-secondary: #A1A1AA;
   --text-muted: #8B8B94;
@@ -61,7 +61,7 @@
   --indicator-active: #3B82F6;
   --signal: #3B82F6;
   --on-accent: #0A0A0B;
-  --stage: #0F0F11;
+  --stage: #1A1A1E;
   --pill-bg-scrolled: rgba(10,10,11,.85); --pill-bg-idle: rgba(10,10,11,0);
   --pill-border-scrolled: #232326; --pill-border-idle: rgba(35,35,38,0);
 }
@@ -98,5 +98,5 @@
 
 /* Panels and cards, after Keel AI: the page ground carries floating panels, panels carry cards. Neutral, no brand colour. */
 :root { --panel: #FFFFFF; --card: #FBFBFB; --card-border: #DDDDE1; }
-.dark { --panel: #101012; --card: #141416; --card-border: #26262A; }
-@theme inline { --color-panel: var(--panel); --color-card: var(--card); --color-card-border: var(--card-border); }
+.dark { --panel: #101012; --card: #141416; --card-border: #2E2E33; }
+@theme inline { --color-foreground: var(--text-primary); --color-muted-foreground: var(--text-muted); --color-card-foreground: var(--text-primary); --color-ring: var(--signal); --color-panel: var(--panel); --color-card: var(--card); --color-card-border: var(--card-border); }

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { SaveButton } from '@/components/SaveButton';
 import path from 'node:path';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -49,7 +50,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
       </nav>
 
       <div className="mb-7">
-        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.03em]">{item.title}</h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.03em]">{item.title}</h1>
+          <SaveButton slug={item.slug} title={item.title} />
+        </div>
         <p className="mt-1.5 max-w-[68ch] text-[14px] leading-relaxed text-text-secondary">{item.description}</p>
       </div>
 

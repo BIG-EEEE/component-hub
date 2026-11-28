@@ -1956,5 +1956,122 @@ export const catalog: CatalogItem[] = [
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/jonobr1/two.js",
     "credit": "Original component built with two.js (MIT licence)."
+  },
+  {
+    "slug": "product-rail-gallery",
+    "source": "motion",
+    "title": "Product Rail Gallery",
+    "description": "A fashion hero where garments hang from a clothing rail. Hover turns a piece to face you, drag slides it along the rail with hanger physics, and Enter or a tap lifts it off to show the back in an accessible dialog. Each piece takes a front, back and side photo (transparent PNG or WebP) or falls back to built-in garment illustrations. Autoplay, interval, hanger style and labels are props. Keyboard roving focus, reduced motion, light and dark.",
+    "category": "Commerce",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/ProductRailGallery.tsx",
+        "target": "components/ui/product-rail-gallery.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "Component Hub",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://21st.dev/@dhxwhy/components/product-rail-gallery",
+    "credit": "Component by dhxwhy, copied from 21st.dev with a link back: https://21st.dev/@dhxwhy/components/product-rail-gallery. Demo photos are the site owner's own."
+  },
+  {
+    "slug": "tech-globe",
+    "source": "motion",
+    "title": "Tech Globe",
+    "description": "A turning globe made of technology cards laid on a Fibonacci sphere. Drag it with inertia; it slows to a stop, pauses off screen, redraws its cards when the theme changes and stays still for reduced motion. Cards show a logo, name and category.",
+    "category": "Motion",
+    "dependencies": [
+      "three"
+    ],
+    "files": [
+      {
+        "path": "components/ui/TechGlobe.tsx",
+        "target": "components/ui/tech-globe.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "Component Hub",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/component-hub",
+    "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own."
+  },
+  {
+    "slug": "tech-stack-cycle",
+    "source": "motion",
+    "title": "Tech Stack Cycle",
+    "description": "A small stack of rounded brand-colour tiles. The front logo changes one after the other while the tiles behind step forward with a soft spring. Stops for reduced motion.",
+    "category": "Motion",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/TechStackCycle.tsx",
+        "target": "components/ui/tech-stack-cycle.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "Component Hub",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/component-hub",
+    "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own."
+  },
+  {
+    "slug": "face-morph-hero",
+    "source": "motion",
+    "title": "Face Morph Hero",
+    "description": "An About-page hero: a huge lettered heading with two people standing in front of it as depth-displaced 3D busts that morph into each other under the cursor, with auto morph, tap-to-lock on phones and a still fallback. Built with three.js, loaded only when needed.",
+    "category": "Motion",
+    "dependencies": [
+      "three"
+    ],
+    "files": [
+      {
+        "path": "components/ui/face-morph/FaceMorphHero.tsx",
+        "target": "components/ui/face-morph/face-morph-hero.tsx"
+      },
+      {
+        "path": "components/ui/face-morph/face-stage.tsx",
+        "target": "components/ui/face-morph/face-stage.tsx"
+      },
+      {
+        "path": "components/ui/face-morph/face-scene.ts",
+        "target": "components/ui/face-morph/face-scene.ts"
+      },
+      {
+        "path": "components/ui/face-morph/people.ts",
+        "target": "components/ui/face-morph/people.ts"
+      },
+      {
+        "path": "face-morph.css",
+        "target": "styles/face-morph.css"
+      }
+    ],
+    "license": "MIT",
+    "author": "Component Hub",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/component-hub",
+    "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own. Technique studied from a public hero and written fresh."
+  },
+  {
+    "slug": "theme-toggle",
+    "source": "motion",
+    "title": "Theme Toggle",
+    "description": "Switches between dark and light with a circle that grows out of the button, so the whole page changes in one smooth sweep. The sun and moon turn into each other. The choice is saved in a cookie as well as localStorage, so a server can render the right theme on the first byte and the page never flashes the wrong one. Instant for reduced motion and browsers without View Transitions.",
+    "category": "Motion",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/ThemeToggle.tsx",
+        "target": "components/ui/theme-toggle.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "Component Hub",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/component-hub",
+    "credit": "Original component for this library."
   }
 ];

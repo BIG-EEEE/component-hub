@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Preview } from './Preview';
+import { SaveButton } from './SaveButton';
 import type { CatalogItem } from '@hub/registry';
 
 /**
@@ -22,6 +23,7 @@ export function ComponentCard({ item, index = 0 }: { item: CatalogItem; index?: 
         <div inert className="pointer-events-none absolute inset-0">
           <Preview slug={item.slug} fit autoplay hovered={hot ? true : undefined} />
         </div>
+        <SaveButton slug={item.slug} title={item.title} className="absolute right-3 top-3" />
       </div>
       <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3">
         <Link href={`/components/${item.slug}`} className="truncate text-[14px] font-medium after:absolute after:inset-0 after:content-['']">

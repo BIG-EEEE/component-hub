@@ -1,0 +1,23 @@
+/* Face Morph Hero: copied from NexxBuild. The tokens below are the NexxBuild ones this hero was designed with. */
+@theme inline { --color-highlight: var(--nx-highlight); --text-label: 0.8125rem; --text-label--line-height: 1.3; --text-label--letter-spacing: 0.01em; --font-display: var(--font-geist-sans), system-ui, sans-serif; }
+:root { --nx-highlight: #6f930b; }
+/* The lime is this hero's own accent: scoped so the rest of the hub keeps its neutral palette. */
+.about-hero { --accent: #d5f36b; --accent-foreground: #111a18; }
+.dark { --nx-highlight: #d5f36b; }
+/* One formula drives the hero height, the bust size, the heading and the head. It mirrors face-scene.ts: bust width = min(1.02 x height / 0.8398, 82% of width); on a phone 150% of the width. */
+.about-hero { container-type: size; --hmax: clamp(40rem, calc(100svh - 5rem), 58rem); height: min(var(--hmax), calc(5.5rem + min(calc(var(--hmax) * 1.214), 82vw) * 0.83)); }
+@media (max-width: 43.75rem) { .about-hero { height: calc(5.5rem + 150vw * 0.83); } }
+.about-text { --pw: min(121.4cqh, 82cqw); top: max(4.25rem, calc(100cqh - var(--pw) * 0.83 + var(--pw) * 0.0588)); }
+@media (max-width: 43.75rem) { .about-text { --pw: 150cqw; } }
+.about-poster { width: min(121.4cqh, 82cqw); height: auto; transform-origin: 50% 100%; }
+@media (max-width: 43.75rem) { .about-poster { width: 150cqw; } }
+@keyframes about-poster-in { from { opacity: 0; transform: translateY(6%) scale(0.92); } to { opacity: 1; transform: none; } }
+.about-poster-in { animation: about-poster-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards; }
+/* Lettering rises into place. Smooth deceleration, no bounce. */
+@keyframes about-rise { from { opacity: 0; transform: translateY(0.55em); } to { opacity: 1; transform: none; } }
+.about-rise { animation: about-rise 1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--i, 0) * 45ms) backwards; }
+@keyframes about-caption-in { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: none; } }
+.about-caption { animation: about-caption-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .about-rise, .about-poster-in, .about-caption { animation: none; }
+}

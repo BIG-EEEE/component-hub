@@ -2,6 +2,7 @@
 @custom-variant dark (&:is(.dark *));
 @import "../../../../packages/design-system/tokens.css";
 @import "../../../../packages/registry/src/magicui/magicui.generated.css";
+@import "../../../../packages/registry/src/motion/face-morph.css";
 /* Tailwind must scan the ported components too: they live in the registry package. */
 @source "../../../../packages/registry/src";
 
@@ -57,5 +58,13 @@ html, body { height: 100%; overflow: hidden; }
   backdrop-filter: blur(28px) saturate(1.7);
   border: 1px solid color-mix(in oklab, var(--text-primary) 16%, transparent);
   box-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--text-primary) 22%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--text-primary) 5%, transparent);
+}
+/* Every popup surface gets the same glass, including ones from ported components we do not edit: dialogs, menus, listboxes, tooltips. */
+[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"] {
+  background: color-mix(in oklab, color-mix(in oklab, var(--text-primary) 9%, var(--panel)) 40%, transparent) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  backdrop-filter: blur(28px) saturate(1.7);
+  border: 1px solid color-mix(in oklab, var(--text-primary) 16%, transparent) !important;
+  box-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--text-primary) 22%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--text-primary) 5%, transparent) !important;
 }
 .glass-panel .border-border { border-color: color-mix(in oklab, var(--text-primary) 12%, transparent); }

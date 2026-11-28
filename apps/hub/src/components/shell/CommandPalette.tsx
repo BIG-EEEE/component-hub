@@ -34,9 +34,9 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
   const go = (it?: PaletteItem) => { if (!it) return; setOpen(false); router.push(it.href); };
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 grid place-items-start justify-center bg-black/50 px-4 pt-[14vh]" onMouseDown={() => setOpen(false)}>
+    <div className="fixed inset-0 z-50 grid place-items-start justify-center bg-black/30 px-4 pt-[14vh] backdrop-blur-[3px]" onMouseDown={() => setOpen(false)}>
       <div role="dialog" aria-label="Search" onMouseDown={(e) => e.stopPropagation()}
-        className="w-full max-w-[560px] overflow-hidden rounded-2xl border border-border bg-surface">
+        className="w-full max-w-[560px] glass-panel overflow-hidden rounded-2xl">
         <div className="flex items-center gap-2.5 border-b border-border px-4">
           <Search size={16} className="text-text-muted" strokeWidth={1.6} />
           <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search components, pages…"

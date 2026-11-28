@@ -5,11 +5,20 @@ import { ComponentCard } from '@/components/ComponentCard';
 import { CopyButton } from '@/components/CopyButton';
 import { catalog, categories, sources, countBySource } from '@hub/registry';
 import { site } from '@/site.config';
+import { AvatarCircles } from '@hub/registry/magicui/avatar-circles';
+import { Mark } from '@/components/Mark';
+import { MODELS } from '@/lib/models';
 
 // Featured picks, in order. Anything not in the catalog yet is skipped, so adding sources never breaks this list.
 const FEATURED = ['marquee', 'border-beam', 'wire-globe', 'interactive-area-chart', 'dynamic-island', 'particle-burst', 'shimmer-button', 'spotlight-card', 'stagger-ripple'];
 const stagger = (i: number) => ({ ['--i' as string]: i }) as CSSProperties;
 
+// Each source shows its own site's icon. The original motion components are ours, so they carry the hub mark.
+const SOURCE_LOGO: Record<string, string> = { easyui: '/sources/easyui.png', magicui: '/sources/magicui.png', '21st': '/sources/21st.png' };
+const SourceIcon = ({ id }: { id: string }) => SOURCE_LOGO[id]
+  // eslint-disable-next-line @next/next/no-img-element
+  ? <img src={SOURCE_LOGO[id]} alt="" width={24} height={24} className="size-6 rounded-md" />
+  : <Mark size={24} />;
 const SOURCE_LABEL: Record<string, string> = { easyui: 'easyui', magicui: 'Magic UI', motion: 'Original motion', '21st': '21st', omnistore: 'Clothing line' };
 
 function Panel({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
@@ -73,18 +82,24 @@ export default function Overview() {
           <ul className="flex flex-col gap-2.5 text-[14px]">
             {present.map((s) => (
               <li key={s} className="flex items-center justify-between">
-                <span>{SOURCE_LABEL[s] ?? s}</span><span className="tnum text-text-muted">{countBySource(s)}</span>
+                <span className="flex items-center gap-3"><SourceIcon id={s} />{SOURCE_LABEL[s] ?? s}</span><span className="tnum text-text-muted">{countBySource(s)}</span>
               </li>
             ))}
             {sources.filter((s) => !s.live).map((s) => (
-              <li key={s.id} className="flex items-center justify-between text-text-muted"><span>{s.label}</span><span className="text-[12px]">Soon</span></li>
+              <li key={s.id} className="flex items-center justify-between text-text-muted"><span className="flex items-center gap-3 opacity-70"><SourceIcon id={s.id} />{s.label}</span><span className="text-[12px]">Soon</span></li>
             ))}
           </ul>
         </Panel>
-        <Panel title="Connect your AI agent" note="The MCP server is not live yet. This is the configuration it will use.">
-          <div className="mb-3 flex justify-end"><CopyButton text={config} /></div>
+        <Panel title="Connect your AI agent" note="The MCP server is live. Paste this into your agent.">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <AvatarCircles avatarUrls={MODELS.map((m) => ({ imageUrl: m.imageUrl, profileUrl: m.profileUrl }))} />
+              <p className="hidden text-[12px] leading-snug text-text-muted sm:block">Works with any agent<br />that speaks MCP</p>
+            </div>
+            <CopyButton text={config} />
+          </div>
           <pre className="overflow-x-auto rounded-lg bg-stage p-4 font-mono text-[12px] leading-relaxed text-text-secondary">{config}</pre>
-          <p className="mt-3 text-[12px] text-text-muted"><Link href="/mcp" className="text-text-secondary underline underline-offset-2 hover-fine:text-text-primary">How it will work</Link></p>
+          <p className="mt-3 text-[12px] text-text-muted"><Link href="/mcp" className="text-text-secondary underline underline-offset-2 hover-fine:text-text-primary">How it works</Link></p>
         </Panel>
       </section>
     </div>

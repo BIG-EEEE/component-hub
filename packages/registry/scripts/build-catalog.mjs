@@ -11,7 +11,7 @@ const SOURCES = [
 ];
 
 const category = (slug, id) => {
-  if (id === 'motion') return 'Motion';
+  if (id === 'motion') return /rail|garment|product|cart/.test(slug) ? 'Commerce' : 'Motion';
   if (id === 'magicui') {
     if (/text|typing|word|hyper|morphing|aurora|sparkles|shiny|gradient-text|spinning/.test(slug)) return 'Text effects';
     if (/pattern|particles|ripple|retro|light-rays|meteors|flickering/.test(slug)) return 'Backgrounds';

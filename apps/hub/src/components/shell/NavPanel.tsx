@@ -1,9 +1,10 @@
 'use client';
-import { Blocks, ChevronDown, ExternalLink, LayoutDashboard, PanelLeft, PlugZap, X } from 'lucide-react';
+import { Bookmark, Briefcase, Cable, ChevronDown, CircleUser, House, Mail, PanelLeft, Palette, Shapes, Telescope, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Mark } from '../Mark';
+import { Avatar } from './ProfileMenu';
 import { cn } from '@/lib/cn';
 import { site } from '@/site.config';
 
@@ -67,8 +68,8 @@ function Nav({ sources, categories, collapsed, onNavigate }: { sources: SourceCo
   );
   return (
     <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-2 [scrollbar-width:none]" onClick={(e) => { if (onNavigate && (e.target as HTMLElement).closest('a')) onNavigate(); }}>
-      {flat('/', <LayoutDashboard strokeWidth={1.6} />, 'Dashboard', path === '/')}
-      <Group icon={<Blocks strokeWidth={1.6} />} label="Components" active={inComponents && !source} collapsed={collapsed} defaultOpen={inComponents} count={total}>
+      {flat('/', <House strokeWidth={1.6} />, 'Dashboard', path === '/')}
+      <Group icon={<Shapes strokeWidth={1.6} />} label="Components" active={inComponents && !source} collapsed={collapsed} defaultOpen={inComponents} count={total}>
         <Child href="/components" label="All components" count={total} active={path === '/components' && !category && !source} />
         {categories.map((c) => <Child key={c.name} href={`/components?category=${encodeURIComponent(c.name)}`} label={c.name} count={c.count} active={inComponents && category === c.name} />)}
       </Group>
@@ -81,10 +82,15 @@ function Nav({ sources, categories, collapsed, onNavigate }: { sources: SourceCo
       )}
 
       {!collapsed ? <p className="mt-4 px-2.5 pb-1 text-[12px] text-text-muted">Resources</p> : <div className="mx-2.5 my-2 h-px bg-border" />}
-      {flat('/mcp', <PlugZap strokeWidth={1.6} />, 'MCP server', path === '/mcp')}
-      <a href={site.github} target="_blank" rel="noreferrer" title={collapsed ? 'GitHub' : undefined} className={cn(row, idle, collapsed && 'justify-center px-0')}>
-        <span className="shrink-0 [&>svg]:size-[18px]"><ExternalLink strokeWidth={1.6} /></span>{!collapsed && <span className="flex-1 truncate">GitHub</span>}
-      </a>
+      {flat('/collections', <Bookmark strokeWidth={1.6} />, 'Collections', path === '/collections')}
+      {flat('/themes', <Palette strokeWidth={1.6} />, 'Themes', path === '/themes')}
+      {flat('/references', <Telescope strokeWidth={1.6} />, 'References', path === '/references')}
+      {flat('/mcp', <Cable strokeWidth={1.6} />, 'MCP server', path === '/mcp')}
+
+      {!collapsed ? <p className="mt-4 px-2.5 pb-1 text-[12px] text-text-muted">Portfolio</p> : <div className="mx-2.5 my-2 h-px bg-border" />}
+      {flat('/about', <CircleUser strokeWidth={1.6} />, 'About', path === '/about')}
+      {flat('/projects', <Briefcase strokeWidth={1.6} />, 'Projects', path === '/projects')}
+      {flat('/contact', <Mail strokeWidth={1.6} />, 'Contact', path === '/contact')}
     </nav>
   );
 }
@@ -97,7 +103,7 @@ export function NavPanel({ sources, categories, collapsed, onToggle, onNavigate,
       <Suspense fallback={<div className="flex-1" />}><Nav sources={sources} categories={categories} collapsed={collapsed} onNavigate={onNavigate} /></Suspense>
       <div className="border-t border-border p-2">
         <div className={cn('flex h-12 items-center gap-3 rounded-lg px-1.5', collapsed && 'justify-center px-0')}>
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-[12px] font-semibold text-on-accent">{site.owner.slice(0, 1)}</span>
+          <Avatar size={32} />
           {!collapsed && <span className="min-w-0"><span className="block truncate text-[14px] font-medium">{site.owner}</span><span className="block truncate text-[12px] text-text-muted">{site.ownerHandle}</span></span>}
         </div>
         <button type="button" onClick={onToggle} title={mobile ? 'Close' : collapsed ? 'Expand sidebar (Ctrl B)' : 'Collapse sidebar (Ctrl B)'} aria-label={mobile ? 'Close navigation' : collapsed ? 'Expand sidebar' : 'Collapse sidebar'} className={cn(row, idle, collapsed && 'justify-center px-0')}>
