@@ -1,0 +1,50 @@
+{
+  "name": "component-hub-motion",
+  "items": [
+    {
+      "name": "stagger-ripple",
+      "title": "Stagger Ripple",
+      "description": "A grid of dots that ripples outward from wherever you touch it, with the delay driven by a grid-aware stagger. Replays on its own and respects reduced motion.",
+      "dependencies": ["animejs"],
+      "credit": "Original component built with anime.js (MIT licence).",
+      "origin": "https://github.com/juliangarnier/anime",
+      "files": [{ "path": "src/components/ui/StaggerRipple.tsx", "target": "components/ui/stagger-ripple.tsx" }]
+    },
+    {
+      "name": "wire-globe",
+      "title": "Wire Globe",
+      "description": "A slowly turning wireframe globe with a drifting point cloud. It leans toward the pointer with eased weight, pauses off screen and frees its GPU memory on unmount.",
+      "dependencies": ["three"],
+      "credit": "Original component built with three.js (MIT licence).",
+      "origin": "https://github.com/mrdoob/three.js",
+      "files": [{ "path": "src/components/ui/WireGlobe.tsx", "target": "components/ui/wire-globe.tsx" }]
+    },
+    {
+      "name": "particle-burst",
+      "title": "Particle Burst",
+      "description": "Click or tap anywhere to throw a burst of particles that fade from ink to the data colour. One emitter is reused for every burst on a canvas sized for the screen.",
+      "dependencies": ["proton-engine"],
+      "credit": "Original component built with Proton (MIT licence).",
+      "origin": "https://github.com/drawcall/Proton",
+      "files": [{ "path": "src/components/ui/ParticleBurst.tsx", "target": "components/ui/particle-burst.tsx" }]
+    },
+    {
+      "name": "drag-stack",
+      "title": "Drag Stack",
+      "description": "A fan of cards you can pick up and throw around a canvas. Let go and each card springs home with an elastic ease.",
+      "dependencies": ["konva"],
+      "credit": "Original component built with Konva (MIT licence).",
+      "origin": "https://github.com/konvajs/konva",
+      "files": [{ "path": "src/components/ui/DragStack.tsx", "target": "components/ui/drag-stack.tsx" }]
+    },
+    {
+      "name": "morph-shape",
+      "title": "Morph Shape",
+      "description": "One outline that melts between a circle, a star and a blob, drawn as SVG and eased in and out. Holds still when the page asks for reduced motion.",
+      "dependencies": ["two.js"],
+      "credit": "Original component built with two.js (MIT licence).",
+      "origin": "https://github.com/jonobr1/two.js",
+      "files": [{ "path": "src/components/ui/MorphShape.tsx", "target": "components/ui/morph-shape.tsx" }]
+    }
+  ]
+}
