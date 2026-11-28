@@ -1,0 +1,36 @@
+# Status (2026-11-28)
+
+Legend: **Built and verified** = ran and checked. **Built, not verified** = exists, checked only partly. **Designed** = on paper only. **Not started.**
+
+| Area | State | Evidence |
+|---|---|---|
+| Shell: sidebar, top bar, theme toggle | Built and verified | Screenshots at 1440 and 390; keyboard scan; no shell-level accessibility failures in the last scan |
+| ⌘K command palette | Built, not verified | Compiles and renders; opening, filtering and navigation were not exercised end to end in a browser |
+| Overview page | Built and verified | Screenshots; stats computed from the catalog |
+| Components directory (filter, categories) | Built, not verified | Renders and type-checks; filter and category interaction not exercised |
+| Component page (Preview, Usage, Code, install, meta, related) | Built and verified | Static pages generated for all 40; screenshot of one; smoke test 200 / 404 |
+| 40 easyui components as live previews | Built, partly verified | Previews load and animate in screenshots. Only about 8 of 40 were looked at; others may clip or look off in their cards |
+| 5 original motion components (Stagger Ripple, Wire Globe, Particle Burst, Drag Stack, Morph Shape) | Built, looked at in the browser | Each page opened in the dev server and screenshotted; all five render. Morph Shape crashed on first load (two.js vertex count) and was fixed. Interactions (pointer parallax, drag and release, click bursts) not exercised by hand. Libraries and licences in `packages/registry/src/motion/THIRD_PARTY.md` |
+| Install route `GET /r/<slug>.json` | Built and verified | Smoke test checks a real item with non-empty file content and a 404 for unknown slugs. `npx shadcn add` itself has not been run against it |
+| Registry contract checks | Built and verified | `scripts/verify.mjs`: 8 of 8 pass. It caught 12 catalog items whose source files had not been copied; fixed |
+| Production build | Built and verified | 45 pages generated, type-check passes |
+| Dark and light themes | Built, light not verified | Dark screenshotted. Light theme not screenshotted |
+| Phone layout | Built, partly verified | Sidebar becomes a drawer; 390px screenshots scanned. The mobile drawer itself was not exercised |
+| MCP explainer page | Built | Says plainly that the server is not live |
+| **MCP server** | **Designed** | Input schemas in `packages/contracts`; no endpoint |
+| **Magic UI components** | Not started | |
+| **21st.dev components** | Not started | Each needs a licence check first |
+| **Omnistore clothing components** | Not started | Source: `Music/omnistore/src/components/ui` (clothing-rail, product-rail-gallery, animated-number, expandable-search, sheet) |
+| **marked.dev refs shelf** | Not started | The MCP returns credited refs; shown as links, never re-hosted |
+| Deployment (Vercel or VPS) | Not done | Templates exist in `infrastructure/`; nothing applied |
+| NexxBuild replacement | Not done | Waits on review and an explicit go |
+| Git repository for this project | Not created | |
+| CI | Written, never run | `.github/workflows/ci.yml` runs `node scripts/verify.mjs` |
+
+## Known issues
+
+- The ported demos contain 10 to 11 px text, low-contrast labels and small dismiss buttons inside their own markup. They are exact ports and were not edited, so a scan of a page that shows them reports failures that belong to the demos, not to the shell.
+- The area chart and the activity heatmap needed a per-component scale in the card (`FIT` in `ComponentCard.tsx`). Other demos may need the same; each card should be checked.
+- Placeholder identity: the product is named "Component Hub" and the owner shown is "Emmanuel / @BIG-EEEE". Both are set in `apps/hub/src/site.config.ts` and need the owner's final choice.
+- `NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3100`, so the install command on every page shows that host until it is set.
+- `next dev` generates an `AGENTS.md` at the repository root. It is advisory text from Next.js, not part of the project's own docs.
