@@ -39,3 +39,12 @@
 
 /* The page never scrolls; the main panel does (Keel AI shell). */
 html, body { height: 100%; overflow: hidden; }
+
+/* Syntax highlighting (shiki, dual theme): colours come from CSS variables so light and dark switch with the page. */
+.code-block pre.shiki { margin: 0; padding: 1rem; background: transparent !important; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; overflow-x: auto; }
+.code-block .shiki span { color: var(--shiki-light); }
+.dark .code-block .shiki span { color: var(--shiki-dark); }
+.code-block .shiki code { font-family: inherit; }
+
+/* Hover only where a real pointer exists, so a tapped row never stays tinted on a touch screen (same idea as Keel hover-fine). */
+@custom-variant hover-fine { @media (hover: hover) and (pointer: fine) { &:hover { @slot; } } }

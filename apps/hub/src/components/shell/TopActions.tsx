@@ -8,7 +8,7 @@ const GithubIcon = () => (
 );
 
 export function RoundButton({ label, onClick, href, children }: { label: string; onClick?: () => void; href?: string; children: ReactNode }) {
-  const cls = 'press grid size-9 place-items-center rounded-full border border-border text-text-muted outline-none hover:bg-surface-hover hover:text-text-primary';
+  const cls = 'press grid size-9 place-items-center rounded-full border border-border text-text-muted outline-none hover-fine:bg-surface-hover hover-fine:text-text-primary';
   return href
     ? <a href={href} target="_blank" rel="noreferrer" aria-label={label} title={label} className={cls}>{children}</a>
     : <button type="button" aria-label={label} title={label} onClick={onClick} className={cls}>{children}</button>;
@@ -26,7 +26,7 @@ export function TopActions({ onMenu }: { onMenu: () => void }) {
   };
   return (
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between bg-panel/85 px-4 backdrop-blur-md md:px-5">
-      <button type="button" onClick={onMenu} aria-label="Open navigation" className="press grid size-9 place-items-center rounded-lg text-text-muted hover:bg-surface-hover md:invisible">
+      <button type="button" onClick={onMenu} aria-label="Open navigation" className="press grid size-9 place-items-center rounded-lg text-text-muted hover-fine:bg-surface-hover md:invisible">
         <PanelLeft size={20} strokeWidth={1.6} />
       </button>
       <div className="flex items-center gap-2">

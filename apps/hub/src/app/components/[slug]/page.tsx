@@ -8,8 +8,8 @@ import { catalog, bySlug } from '@hub/registry';
 import { sourceRoot } from '@hub/registry/server';
 import { DetailTabs } from '@/components/DetailTabs';
 import { ComponentCard } from '@/components/ComponentCard';
-import { CopyButton } from '@/components/CopyButton';
 import { site } from '@/site.config';
+import { highlight } from '@/lib/highlight';
 
 
 const read = (source: string, rel: string) => {
@@ -28,11 +28,15 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const item = bySlug(slug);
   if (!item) notFound();
 
-  const files = item.files
-    .map((f) => ({ name: f.path.split('/').pop() as string, code: read(item.source, f.path) }))
-    .filter((f): f is { name: string; code: string } => f.code !== null);
+  const lang = (n: string) => (n.endsWith('.ts') ? 'ts' : 'tsx');
+  const files = (await Promise.all(item.files.map(async (f) => {
+    const code = read(item.source, f.path);
+    const name = f.path.split('/').pop() as string;
+    return code === null ? null : { name, code, html: await highlight(code, lang(name)) };
+  }))).filter((f): f is { name: string; code: string; html: string } => f !== null);
   const demoCode = read(item.source, 'components/registry/previews/items/' + slug + '.tsx');
-  const cli = 'npx shadcn@latest add ' + site.url + '/r/' + slug + '.json';
+  const demo = demoCode === null ? null : { name: slug + '.tsx', code: demoCode, html: await highlight(demoCode, 'tsx') };
+  const install = { url: site.url + '/r/' + slug + '.json', deps: item.dependencies, targets: item.files.map((x) => x.target) };
   const related = catalog.filter((c) => c.category === item.category && c.slug !== slug).slice(0, 3);
   const meta: [string, string][] = [['Author', item.author], ['Licence', item.license], ['Category', item.category], ['Source', item.source]];
 
@@ -51,17 +55,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_280px]">
         <div className="min-w-0 space-y-8">
-          <DetailTabs slug={slug} files={files} demo={demoCode ? { name: slug + '.tsx', code: demoCode } : null} />
-
-          <section className="rounded-2xl border border-border bg-surface p-5">
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-[16px] font-medium tracking-[-0.01em]">Install</h2>
-              <CopyButton text={cli} />
-            </div>
-            <p className="mb-3 text-[13px] text-text-muted">Adds the component and its helpers to your project through the shadcn CLI.</p>
-            <pre className="overflow-x-auto rounded-xl bg-stage px-4 py-3 font-mono text-[12px] text-text-secondary"><code>{cli}</code></pre>
-            {item.dependencies.length > 0 && <p className="mt-3 text-[12px] text-text-muted">Needs: {item.dependencies.join(', ')}</p>}
-          </section>
+          <DetailTabs slug={slug} files={files} demo={demo} install={install} />
         </div>
 
         <aside className="space-y-5">

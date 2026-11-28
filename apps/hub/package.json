@@ -17,6 +17,8 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@hub/design-system": "*",
+    "@hub/registry": "*",
     "clsx": "^2.1.1",
     "framer-motion": "^14.14.0",
     "geist": "^1.9.2",
@@ -24,8 +26,7 @@
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.7.1",
-    "@hub/registry": "*",
-    "@hub/design-system": "*"
+    "shiki": "^4.6.0",
+    "tailwind-merge": "^3.7.1"
   }
 }

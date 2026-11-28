@@ -11,8 +11,8 @@ export type SourceCount = { id: string; label: string; count: number; live: bool
 export type CategoryCount = { name: string; count: number };
 
 const row = 'press relative flex h-9 w-full items-center gap-3 rounded-lg px-2.5 text-[14px] outline-none';
-const idle = 'text-text-secondary hover:bg-surface-hover/70 hover:text-text-primary';
-const on = 'bg-surface-hover text-text-primary';
+const idle = 'text-text-secondary hover-fine:bg-surface-hover/70 hover-fine:text-text-primary';
+const on = 'bg-surface-hover font-medium text-text-primary';
 
 function Count({ n }: { n: number | string }) {
   return <span className="tnum rounded-md px-1.5 text-[12px] text-text-muted">{n}</span>;
