@@ -8,7 +8,7 @@ browser
 apps/hub (Next.js App Router)
   |-- pages: /, /components, /components/[slug], /mcp
   |-- route: /r/[name]  -> registry item JSON (shadcn-compatible)
-  |-- shell: Sidebar, Topbar, CommandPalette, ThemeToggle
+  |-- shell: AppFrame, NavPanel, TopActions, CommandPalette (floating sidebar and main panel, after Keel AI)
   |
   |-- @hub/registry      catalog + previews + source reader
   |-- @hub/design-system tokens.css

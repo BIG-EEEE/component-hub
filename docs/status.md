@@ -4,9 +4,9 @@ Legend: **Built and verified** = ran and checked. **Built, not verified** = exis
 
 | Area | State | Evidence |
 |---|---|---|
-| Shell: sidebar, top bar, theme toggle | Built and verified | Screenshots at 1440 and 390; keyboard scan; no shell-level accessibility failures in the last scan |
+| Shell: floating sidebar and main panel (after Keel AI), round header buttons, theme toggle, collapse (Ctrl B), phone drawer | Built, partly verified | Looked at in the browser in dark and light, expanded and collapsed. The phone drawer and the collapse shortcut were not exercised by a test |
 | ⌘K command palette | Built, not verified | Compiles and renders; opening, filtering and navigation were not exercised end to end in a browser |
-| Overview page | Built and verified | Screenshots; stats computed from the catalog |
+| Overview page | Built, re-verification pending | Rebuilt in the new frame (greeting, tiles, what is next, newest, by category, agent card); figures computed from the catalog; looked at on desktop only |
 | Components directory (filter, categories) | Built, not verified | Renders and type-checks; filter and category interaction not exercised |
 | Component page (Preview, Usage, Code, install, meta, related) | Built and verified | Static pages generated for all 40; screenshot of one; smoke test 200 / 404 |
 | 40 easyui components as live previews | Built, partly verified | Previews load and animate in screenshots. Only about 8 of 40 were looked at; others may clip or look off in their cards |

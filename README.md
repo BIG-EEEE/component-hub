@@ -47,6 +47,7 @@ Rename the product and owner in `apps/hub/src/site.config.ts`.
 
 ## Documents
 
+- `docs/ROADMAP.md`: the audit, the gaps and the milestone plan with file-level changes.
 - `docs/status.md`: what is built, verified, designed or not started, with evidence. Start here.
 - `docs/architecture.md`: how the parts fit and how it runs on Vercel or a VPS.
 - `docs/decisions.md`: every decision and why.
