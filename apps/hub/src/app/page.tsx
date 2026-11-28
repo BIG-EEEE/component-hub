@@ -88,7 +88,7 @@ export default function Dashboard() {
               <Link href={n.href} className="group flex items-center gap-4 px-5 py-3.5 first:rounded-t-xl last:rounded-b-xl hover:bg-surface-hover/60">
                 <span className="min-w-0 flex-1">
                   <span className="block text-[12px] text-text-muted">{n.area}</span>
-                  <span className="block truncate font-medium">{n.title}</span>
+                  <span className="block font-medium sm:truncate">{n.title}</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1 text-[13px] font-medium">
                   {n.action}

@@ -10,3 +10,6 @@ docs/study/raw/
 shots/
 .taste/
 AGENTS.md
+
+.vercel
+.env*

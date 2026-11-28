@@ -22,7 +22,8 @@ Legend: **Built and verified** = ran and checked. **Built, not verified** = exis
 | **21st.dev components** | Not started | Each needs a licence check first |
 | **Omnistore clothing components** | Not started | Source: `Music/omnistore/src/components/ui` (clothing-rail, product-rail-gallery, animated-number, expandable-search, sheet) |
 | **marked.dev refs shelf** | Not started | The MCP returns credited refs; shown as links, never re-hosted |
-| Deployment (Vercel or VPS) | Not done | Templates exist in `infrastructure/`; nothing applied |
+| Deployment: Vercel | Built and verified | Production at https://component-hub-ruby.vercel.app (KMD team, project component-hub, Root Directory `apps/hub`, Node 22). Public without sign-in. Smoke test 7 of 7 against the live URL; install route returns real source; install commands show the live address. The project is connected to the GitHub repo, so pushing to `main` redeploys |
+| Deployment: VPS | Not done | Templates exist in `infrastructure/`; nothing applied. Planned next |
 | NexxBuild replacement | Not done | Waits on review and an explicit go |
 | Git repository | Built and verified | Private repository BIG-EEEE/component-hub, 10 commits on `main`, pushed and read back with the GitHub API |
 | CI | Built and verified | First run on GitHub Actions passed in 43 s on a clean machine: `npm ci`, then `node scripts/verify.mjs` (8 of 8, including the production build). The actions still target Node 20 and GitHub warns about it |

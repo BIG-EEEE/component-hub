@@ -13,6 +13,10 @@ Templates only. Nothing here has been applied to any server. They exist so the h
 2. Copy `apps/hub/.next/standalone`, `apps/hub/.next/static` (into `standalone/apps/hub/.next/static`) and `apps/hub/public` to the server as a new release folder, then switch a `current` symlink. Never delete-then-extract in place.
 3. Install the service and nginx files, reload both, and check the live page.
 
-## Vercel
+## Vercel (done, 2026-11-28)
+
+Project `component-hub` in the KMD team, Root Directory `apps/hub`, framework Next.js, Node 22, source files outside the root included. Deployed with `vercel deploy --prod --scope kmdhub` from the repository root. `NEXT_PUBLIC_SITE_URL` is not needed: the install address follows `VERCEL_PROJECT_PRODUCTION_URL`. The unique per-deployment URLs are behind Vercel sign-in; the production URL is public.
+
+Original notes:
 
 Import the repository, set **Root Directory** to `apps/hub`, set `NEXT_PUBLIC_SITE_URL`, deploy. No other setting is needed. The build already traces the registry package.
