@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import './globals.css';
-import { Shell } from '@/components/shell/Shell';
-import { catalog, sources, countBySource } from '@hub/registry';
+import { AppFrame } from '@/components/shell/AppFrame';
+import { catalog, sources, countBySource, categories } from '@hub/registry';
 import { site } from '@/site.config';
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
-      <body><Shell sources={sourceCounts} palette={palette}>{children}</Shell></body>
+      <body><AppFrame sources={sourceCounts} categories={categories()} palette={palette}>{children}</AppFrame></body>
     </html>
   );
 }

@@ -1,15 +1,18 @@
 'use client';
 import { Search } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ComponentCard } from './ComponentCard';
 import { cn } from '@/lib/cn';
 import type { CatalogItem } from '@hub/registry';
 
 export function ComponentsBrowser({ items }: { items: CatalogItem[] }) {
-  const source = useSearchParams().get('source');
+  const params = useSearchParams();
+  const source = params.get('source');
+  const catParam = params.get('category');
   const [q, setQ] = useState('');
-  const [cat, setCat] = useState('All');
+  const [cat, setCat] = useState(catParam ?? 'All');
+  useEffect(() => setCat(catParam ?? 'All'), [catParam]);
   const pool = useMemo(() => (source ? items.filter((i) => i.source === source) : items), [items, source]);
   const cats = useMemo(() => {
     const m = new Map<string, number>();

@@ -36,3 +36,6 @@
 
 .tnum { font-variant-numeric: tabular-nums; }
 .mono-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.01em; color: var(--text-muted); }
+
+/* The page never scrolls; the main panel does (Keel AI shell). */
+html, body { height: 100%; overflow: hidden; }
