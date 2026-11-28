@@ -1,0 +1,97 @@
+/* Design tokens: the one source for colour, type, radius, motion. Names match easyui so ported components inherit them. No shadows. */
+/* ---------------------------------------------------------------------------
+   Tokens. The names match easyui's, so the ported components pick them up
+   unchanged. Dark is the default theme (<html class="dark">). Flat surfaces,
+   1px lines, no box-shadows anywhere in the shell.
+   ------------------------------------------------------------------------- */
+:root {
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-hover: #F4F4F5;
+  --surface-raised: #F1F1F2;
+  --border: #E4E4E7;
+  --border-hover: #D4D4D8;
+  --border-subtle: #EDEDEF;
+  --text-primary: #0A0A0A;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --text-subtle: #8A8A94;
+  --accent: #0A0A0A;
+  --accent-subtle: rgba(10, 10, 10, 0.05);
+  --accent-glow: rgba(10, 10, 10, 0.06);
+  --accent-ring: rgba(10, 10, 10, 0.15);
+  --indicator-active: #2563EB;
+  --signal: #2563EB;            /* the one data hue */
+  --on-accent: #FAFAFA;
+  --stage: #F1F1F2;             /* component preview stage */
+  --pill-bg-scrolled: rgba(255,255,255,.85); --pill-bg-idle: rgba(255,255,255,0);
+  --pill-border-scrolled: #E4E4E7; --pill-border-idle: rgba(228,228,231,0);
+  --pill-shadow-scrolled: none; --pill-shadow-idle: none;
+  --shadow-subtle: none; --shadow-elevated: none; --shadow-glow: none;   /* no shadows */
+
+  --font-sans: var(--font-geist-sans), 'Inter', system-ui, sans-serif;
+  --font-heading: var(--font-sans); --font-body: var(--font-sans);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --tracking-tighter: -0.04em; --tracking-tight-heading: -0.035em; --tracking-snug: -0.02em; --tracking-body: -0.011em;
+
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 20px; --radius-full: 9999px;
+
+  /* Motion (Emil): strong ease-out for enters, drawer curve for sheets */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.dark {
+  --bg: #0A0A0B;
+  --surface: #111113;
+  --surface-hover: #18181B;
+  --surface-raised: #151517;
+  --border: #232326;
+  --border-hover: #303035;
+  --border-subtle: #18181B;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #8B8B94;
+  --text-subtle: #80808A;
+  --accent: #F4F4F5;
+  --accent-subtle: rgba(244, 244, 245, 0.06);
+  --accent-glow: rgba(244, 244, 245, 0.08);
+  --accent-ring: rgba(244, 244, 245, 0.2);
+  --indicator-active: #3B82F6;
+  --signal: #3B82F6;
+  --on-accent: #0A0A0B;
+  --stage: #0F0F11;
+  --pill-bg-scrolled: rgba(10,10,11,.85); --pill-bg-idle: rgba(10,10,11,0);
+  --pill-border-scrolled: #232326; --pill-border-idle: rgba(35,35,38,0);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-accent: var(--accent);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-blue: var(--indicator-active);
+  --color-signal: var(--signal);
+  --color-on-accent: var(--on-accent);
+  --color-stage: var(--stage);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+  --tracking-tight-heading: -0.035em;
+  --tracking-snug-heading: -0.02em;
+  --animate-pulse-subtle: pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulseSubtle { 0%,100% { opacity: 1 } 50% { opacity: .6 } }
+
