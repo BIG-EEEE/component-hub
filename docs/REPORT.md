@@ -231,3 +231,16 @@ The owner sent a screenshot listing 18 GitHub repositories (names partly truncat
 - **Looked at in the browser:** all five pages. One bug (Morph Shape reading past its vertex list) was found and fixed. The production server on port 3100 predates these components until it is rebuilt; the dev server on 3101 shows them.
 - **Not done:** Lottie (lottie-web is MIT but needs an animation file; none was authored), Babylon.js, a GIF recorder from gifenc, and any hover or drag testing by hand.
 - **Dependencies added** to `@hub/registry`: animejs, three, proton-engine, konva, two.js, and @types/three.
+
+---
+
+## 14. Addendum: pushed to GitHub
+
+The owner asked to deploy to git strategically. Done:
+
+- Fixed first: the Morphing Dialog crash (demos expect a `component` prop with their catalog entry), nested links in cards (the card is now a box with one stretched link), and a favicon.
+- Pre-flight before committing: 286 files, no file over 1 MB, a secret-pattern scan found nothing, the third-party study captures stay out (`docs/study/raw`, `shots`, `.taste` are ignored), `AGENTS.md` (written by `next dev`) is ignored.
+- Ten commits, foundations first: workspace scaffold, design-system tokens, contracts, 40 easyui ports with their licence, five original motion components, the catalog builder and source reader, the hub app, verify/smoke/CI, infrastructure templates, docs.
+- Repository: **github.com/BIG-EEEE/component-hub**, created **private**. Nothing was made public.
+- First CI run on GitHub Actions passed (`npm ci`, then `node scripts/verify.mjs` with the production build, 43 s). GitHub warns that checkout and setup-node still target Node 20.
+- Still not done: any deployment (Vercel, the VPS, NexxBuild), the MCP server, the Magic UI, 21st and Omnistore components, the marked.dev refs shelf.

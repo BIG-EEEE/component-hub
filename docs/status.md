@@ -24,8 +24,8 @@ Legend: **Built and verified** = ran and checked. **Built, not verified** = exis
 | **marked.dev refs shelf** | Not started | The MCP returns credited refs; shown as links, never re-hosted |
 | Deployment (Vercel or VPS) | Not done | Templates exist in `infrastructure/`; nothing applied |
 | NexxBuild replacement | Not done | Waits on review and an explicit go |
-| Git repository for this project | Not created | |
-| CI | Written, never run | `.github/workflows/ci.yml` runs `node scripts/verify.mjs` |
+| Git repository | Built and verified | Private repository BIG-EEEE/component-hub, 10 commits on `main`, pushed and read back with the GitHub API |
+| CI | Built and verified | First run on GitHub Actions passed in 43 s on a clean machine: `npm ci`, then `node scripts/verify.mjs` (8 of 8, including the production build). The actions still target Node 20 and GitHub warns about it |
 
 ## Known issues
 
