@@ -2,14 +2,36 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Check, Loader2 } from 'lucide-react';
 import Link from 'next/link';
-import { useId, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useId, useState, type FormEvent } from 'react';
 import { cn } from '@/lib/cn';
 
 type Field = 'name' | 'email' | 'subject' | 'message';
 const LIMITS = { name: 80, subject: 120, message: 4000 };
 
-/** The public contact form. The server re-checks everything; this only makes mistakes easy to fix. */
-export function ContactForm({ token, available, initial }: { token: string; available: boolean; initial?: { subject?: string; message?: string } }) {
+type Initial = { subject?: string; message?: string };
+
+/**
+ * The public contact form. The server re-checks everything; this only makes mistakes easy to fix.
+ * The page is built ahead of time: the form is in the HTML, the signed token comes from /api/contact/form when it appears, and a
+ * ?topic= in the address pre-fills the subject and message (until the address is known, the plain form is shown).
+ */
+export function ContactForm({ topics, initial }: { topics?: Record<string, Initial>; initial?: Initial }) {
+  return <Suspense fallback={<Loader initial={initial} />}><WithTopic topics={topics} initial={initial} /></Suspense>;
+}
+
+function WithTopic({ topics, initial }: { topics?: Record<string, Initial>; initial?: Initial }) {
+  const topic = useSearchParams().get('topic');
+  return <Loader key={topic ?? 'general'} initial={topic && topics?.[topic] ? topics[topic] : initial} />;
+}
+
+function Loader({ initial }: { initial?: Initial }) {
+  const [cfg, setCfg] = useState<{ token: string; available: boolean } | null>(null);
+  useEffect(() => { fetch('/api/contact/form', { cache: 'no-store' }).then((r) => r.json()).then((j) => setCfg({ token: String(j.token ?? ''), available: Boolean(j.available) })).catch(() => setCfg({ token: '', available: true })); }, []);
+  return <FormBody token={cfg?.token ?? ''} available={cfg ? cfg.available : true} initial={initial} />;
+}
+
+function FormBody({ token, available, initial }: { token: string; available: boolean; initial?: Initial }) {
   const reduced = useReducedMotion();
   const uid = useId();
   const [values, setValues] = useState({ name: '', email: '', subject: initial?.subject ?? '', message: initial?.message ?? '' });

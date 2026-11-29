@@ -226,9 +226,10 @@ check('signed in: only the owner can register admins, and bad input is refused',
 
 // ---------- contact ----------
 async function formToken() {
-  const html = await (await call('/contact')).text();
-  const m = html.match(/\\?"token\\?":\\?"(\d{9,11}\.[\w-]+)\\?"/);
-  return m?.[1] ?? '';
+  // The page is prebuilt; the browser asks this small endpoint for a fresh signed token when the form appears.
+  const j = await (await call('/api/contact/form')).json().catch(() => ({}));
+  if (j.available === false) return '';
+  return typeof j.token === 'string' ? j.token : '';
 }
 check('contact page: labelled fields, a hidden honeypot, and the privacy link', async () => {
   const t = await (await call('/contact')).text();
@@ -432,6 +433,16 @@ check('rate limits cannot be dodged by forging X-Forwarded-For (the proxy-set X-
   for (let i = 0; i < 6; i++) codes.push((await call('/api/contact', { method: 'POST', headers: { origin: base, 'content-type': 'application/json', 'x-real-ip': realIp, 'x-forwarded-for': '10.0.0.' + (i + 1) }, body: JSON.stringify({ name: '', email: 'x', subject: '', message: '', website: '', t: '' }) })).status);
   if (codes.every((c) => c === 503)) skip('the form is off on this server');
   if (codes.indexOf(429) !== 5) throw new Error('forged forwarded addresses gave separate buckets: ' + codes.join(','));
+});
+
+check('contact form config endpoint: a signed token and an honest availability flag, never cached', async () => {
+  const r = await call('/api/contact/form');
+  const j = await r.json();
+  if (r.status !== 200 || typeof j.available !== 'boolean') throw new Error('unexpected reply ' + r.status);
+  if (j.available && !/^[0-9]{9,11}[.][A-Za-z0-9_-]+$/.test(j.token)) throw new Error('token has the wrong shape');
+  if (!/no-store/.test(r.headers.get('cache-control') ?? '')) throw new Error('the token response is cacheable');
+  const t = await (await call('/contact?topic=hire')).text();
+  if (!t.includes('name="website"')) throw new Error('the form is not in the page HTML');
 });
 
 // ---------- brute force (last: it uses up a limit) ----------

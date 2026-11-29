@@ -2,14 +2,10 @@ import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import { ContactForm } from '@/components/ContactForm';
 import { PageHeader } from '@/components/PageHeader';
-import { formToken } from '@/lib/contact';
-import { mailStatus } from '@/lib/email';
 import { pageMeta } from '@/lib/seo';
-import { storage } from '@/lib/store';
 import { site } from '@/site.config';
 
 export const metadata: Metadata = pageMeta({ title: 'Contact', description: `Send ${site.owner} a message about ${site.name}, a component, or a project. Messages go to a private inbox that only the site's admins can read.`, path: '/contact' });
-export const dynamic = 'force-dynamic';
 
 const WAYS = [
   { name: 'GitHub', note: 'Issues and pull requests on the components, and the code behind every project.', href: site.github, label: site.github.replace('https://', '') },
@@ -21,15 +17,12 @@ const TOPICS: Record<string, { subject: string; message: string }> = {
   work: { subject: 'Work with NexxBuild', message: 'Tell us how you would like to work with us: a partnership, a long-term contract, or a joint project.' },
 };
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
-  const { topic } = await searchParams;
-  // The form is offered only if a message sent through it can really be kept or e-mailed.
-  const available = storage().durable || mailStatus().contactNotifications;
+export default function ContactPage() {
   return (
     <>
       <PageHeader title="Contact" lead="Send us a message here, or reach us through one of these. Hire us, work with us, or ask about a component." />
       <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
-        <ContactForm key={topic ?? 'general'} token={formToken()} available={available} initial={topic ? TOPICS[topic] : undefined} />
+        <ContactForm topics={TOPICS} />
         <ul className="grid grid-cols-1 content-start gap-4">
           {WAYS.map((w) => (
             <li key={w.name}>

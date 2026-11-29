@@ -66,7 +66,7 @@ export default function Overview() {
           <h2 id="featured" className="text-[15px] font-semibold">Featured</h2>
           <Link href="/components" className="inline-flex h-7 items-center text-[13px] text-text-muted hover-fine:text-text-primary">View all</Link>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{featured.map((c, i) => <ComponentCard key={c.slug} item={c} index={i} />)}</div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">{featured.map((c, i) => <ComponentCard key={c.slug} item={c} index={i} priority={i < 2} />)}</div>
       </section>
 
       <section aria-labelledby="browse" className="rise" style={stagger(2)}>

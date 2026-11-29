@@ -13,9 +13,11 @@ const FRAMED_IN_CARD = new Set(['face-morph-hero', 'ink-orbit-pricing', 'product
 const SHADCN_DEMOS = new Set(['border-beam', 'dock', 'magic-card', 'shine-border']);
 
 /** Mounts a ported component only when it scrolls into view, so a grid of live demos stays light. */
-export function Preview({ slug, className = '', fit = false, hovered, autoplay = false, detail = false }: { slug: string; className?: string; fit?: boolean; hovered?: boolean; autoplay?: boolean; detail?: boolean }) {
+export function Preview({ slug, className = '', fit = false, hovered, autoplay = false, detail = false, priority = false }: { slug: string; className?: string; fit?: boolean; hovered?: boolean; autoplay?: boolean; detail?: boolean; priority?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
+  // `priority` (the first cards on the home page) renders the demo on the server too, so its content is in the HTML at first paint
+  // instead of waiting for JavaScript to download, hydrate and then lazy-load it. Everything else stays lazy.
+  const [seen, setSeen] = useState(priority);
   const [hoverSelf, setHoverSelf] = useState(false);
   const [visible, setVisible] = useState(false);
   const [auto, setAuto] = useState(false);
@@ -55,8 +57,8 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
   const Cmp = useMemo<ComponentType<any> | null>(() => {
     // A component's page shows the same demo its own site shows there; cards show the small one.
     const load = (detail && demos[slug]) || previews[slug]; if (!load) return null;
-    return dynamic(load, { ssr: false, loading: () => <Skeleton /> });
-  }, [slug, detail]);
+    return dynamic(load, { ssr: priority, loading: () => <Skeleton /> });
+  }, [slug, detail, priority]);
 
   // A card shows a component at its real size. Only when the component is bigger than the card is it scaled down to fit, never up,
   // and the amount comes from the component's own layout size (offset/scroll), not from measuring its children.
