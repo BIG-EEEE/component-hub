@@ -50,16 +50,18 @@ test('the first e-mail in ADMIN_EMAILS is the owner, and roles follow it', () =>
   assert.equal(core.roleOf('SECOND@test.example '), 'admin');
 });
 
-test('a registered e-mail gets one 6-digit code; an unregistered one gets the same reply and nothing is sent', async () => {
+test('a registered e-mail gets one 6-digit code; an unregistered one is told so and nothing is sent', async () => {
   const a = await request(OWNER);
   assert.equal(a.r.status, 200);
-  assert.match(a.sent.code, /^\d{6}$/);
+  assert.match(a.sent.code, /^[0-9]{6}$/);
   assert.equal(a.sent.to, OWNER);
+  assert.ok(a.r.cookie, 'a registered address gets a challenge cookie');
   const b = await request('stranger@test.example', '2.2.2.2');
   assert.equal(b.sent, null, 'no code is sent to an address that is not registered');
-  assert.equal(b.r.status, 200);
-  assert.deepEqual(b.r.body, a.r.body, 'the reply must not reveal whether the address is registered');
-  assert.ok(a.r.cookie && b.r.cookie, 'both get a challenge cookie so the responses look alike');
+  assert.equal(b.r.status, 404);
+  assert.equal(b.r.body.ok, false);
+  assert.match(b.r.body.message, /not registered/);
+  assert.equal(b.r.cookie, undefined, 'no challenge cookie for an unregistered address');
 });
 
 test('the right code signs in, and only once', async () => {

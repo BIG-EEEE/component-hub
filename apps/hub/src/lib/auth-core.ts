@@ -81,7 +81,7 @@ export function checkChallenge(cookie: string | undefined, email: string, code: 
   } catch { return false; }
 }
 
-export type CodeRequest = { status: 200 | 400 | 429 | 503; body: { ok: boolean; message: string; retryAfter?: number }; cookie?: string };
+export type CodeRequest = { status: 200 | 400 | 404 | 429 | 503; body: { ok: boolean; message: string; retryAfter?: number }; cookie?: string };
 
 /** Starts a sign-in. `send` delivers the code and says whether it worked. */
 export async function requestCode(emailRaw: unknown, ip: string, send: (to: string, code: string) => Promise<boolean>, now = Date.now()): Promise<CodeRequest> {
@@ -94,15 +94,14 @@ export async function requestCode(emailRaw: unknown, ip: string, send: (to: stri
   const byEmail = rateLimit('otp:send:email:' + email, 3, 10 * 60_000, now);
   if (!byEmail.ok) return { status: 429, body: { ok: false, message: 'A code was sent recently. Wait a few minutes and try again.', retryAfter: byEmail.retryAfter } };
 
+  // An address that is not registered is told so, on the e-mail step, instead of being sent on to a code screen it can never use.
+  // The per-address and per-IP limits above still apply, so this cannot be used to probe the list quickly.
+  if (!isRegistered(email)) return { status: 404, body: { ok: false, message: 'That e-mail is not registered for admin access.' } };
+
   const code = String(crypto.randomInt(100000, 1000000));
-  const registered = isRegistered(email);
-  if (registered) {
-    // A failed send gets the same reply as success: a different answer would tell a stranger the address is registered. The sender logs the failure.
-    await send(email, code);
-  } else {
-    await new Promise((r) => setTimeout(r, 450 + Math.random() * 250)); // about the time a real send takes
-  }
-  return { status: 200, body: { ok: true, message: 'If that address is registered, a 6-digit code is on its way.' }, cookie: createChallenge(email, code, now) };
+  // A failed send is logged by the sender; the person sees the same screen and can ask for a new code.
+  await send(email, code);
+  return { status: 200, body: { ok: true, message: 'A 6-digit code is on its way.' }, cookie: createChallenge(email, code, now) };
 }
 
 export type SignIn = { ok: true; token: string; email: string } | { ok: false; status: 400 | 401 | 429 | 503; message: string; retryAfter?: number };

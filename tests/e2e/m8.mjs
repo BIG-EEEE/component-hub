@@ -167,11 +167,12 @@ check('sign-in routes refuse a cross-site request (CSRF) and malformed bodies', 
   if ((await post('/api/admin/login/verify', { email: 'a@b.co', code: 'abc' })).status !== 400) throw new Error('bad code accepted');
   if ((await call('/api/admin/login/request', { method: 'POST', headers: { origin: base }, body: '{not json' })).status !== 400) throw new Error('bad JSON accepted');
 });
-check('an unregistered e-mail gets exactly the same reply as a registered one', async () => {
-  if (!adminEmail) skip('no admin e-mail configured');
-  const a = await (await post('/api/admin/login/request', { email: adminEmail })).json();
-  const b = await (await post('/api/admin/login/request', { email: 'stranger-' + Date.now() + '@example.org' })).json();
-  if (a.message !== b.message || a.ok !== b.ok) throw new Error('the replies differ');
+check('an unregistered e-mail is told it is not registered, and gets no code screen or cookie', async () => {
+  const r = await post('/api/admin/login/request', { email: 'stranger-' + Date.now() + '@example.org' });
+  const j = await r.json();
+  if (r.status !== 404 || j.ok !== false || !/not registered/.test(j.message)) throw new Error('expected a 404 "not registered", got ' + r.status);
+  if (cookieOf(r, 'nx_otp')) throw new Error('a challenge cookie was issued for an unregistered address');
+  if (j.devCode) throw new Error('a code was handed back');
 });
 check('sign-in: a wrong code is refused; the right one sets an HttpOnly SameSite=Strict cookie that opens the dashboard', async () => {
   if (!adminEmail) skip('no admin e-mail configured');
