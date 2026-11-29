@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
@@ -8,6 +9,9 @@ import { site } from '@/site.config';
 import { AvatarCircles } from '@hub/registry/magicui/avatar-circles';
 import { Mark } from '@/components/Mark';
 import { MODELS } from '@/lib/models';
+import { pageMeta } from '@/lib/seo';
+
+export const metadata: Metadata = { ...pageMeta({ title: 'Free React and Tailwind CSS UI components', description: 'A hand-picked library of free React and Tailwind CSS components with source code, one-command install and an MCP server for your coding agent.', path: '/' }), title: { absolute: site.name + ' · Free React and Tailwind CSS UI components' } };
 
 // Featured picks, in order. Anything not in the catalog yet is skipped, so adding sources never breaks this list.
 const FEATURED = ['marquee', 'border-beam', 'wire-globe', 'interactive-area-chart', 'dynamic-island', 'particle-burst', 'shimmer-button', 'spotlight-card', 'stagger-ripple'];
@@ -98,9 +102,18 @@ export default function Overview() {
             </div>
             <CopyButton text={config} />
           </div>
-          <pre className="overflow-x-auto rounded-lg bg-stage p-4 font-mono text-[12px] leading-relaxed text-text-secondary">{config}</pre>
+          <pre className="whitespace-pre-wrap break-all rounded-lg bg-stage p-4 font-mono text-[12px] leading-relaxed text-text-secondary md:overflow-x-auto md:whitespace-pre md:break-normal">{config}</pre>
           <p className="mt-3 text-[12px] text-text-muted"><Link href="/mcp" className="text-text-secondary underline underline-offset-2 hover-fine:text-text-primary">How it works</Link></p>
         </Panel>
+      </section>
+      <section aria-labelledby="about-library" className="max-w-[72ch]">
+        <h2 id="about-library" className="text-[18px] font-semibold tracking-[-0.02em]">A free component library for React and Tailwind CSS</h2>
+        <p className="mt-2 text-[14px] leading-relaxed text-text-secondary">
+          {site.name} collects {catalog.length} UI components for React, written in TypeScript and styled with Tailwind CSS: animated text, charts, navigation, cards, inputs, backgrounds and full page sections. Every one runs live on its page, shows its source, and installs with a single command, so you can use it in a Next.js or Vite project in minutes.
+        </p>
+        <p className="mt-3 text-[14px] leading-relaxed text-text-secondary">
+          It is free, with no accounts and no paid tiers. Each component names its author and licence, links back to where it came from, and is open source. Developers who use an AI coding agent can connect it over <Link href="/mcp" className="underline underline-offset-4 hover-fine:text-text-primary">MCP</Link> to search the library and install components directly. Start with the <Link href="/components" className="underline underline-offset-4 hover-fine:text-text-primary">full list of components</Link>, save favourites to a <Link href="/collections" className="underline underline-offset-4 hover-fine:text-text-primary">collection</Link>, or pick a <Link href="/themes" className="underline underline-offset-4 hover-fine:text-text-primary">theme</Link>.
+        </p>
       </section>
     </div>
   );

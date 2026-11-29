@@ -11,6 +11,7 @@ import { DetailTabs } from '@/components/DetailTabs';
 import { ComponentCard } from '@/components/ComponentCard';
 import { site } from '@/site.config';
 import { highlight } from '@/lib/highlight';
+import { breadcrumbLd, componentDescription, componentLd, componentTitle, ldJson, pageMeta } from '@/lib/seo';
 
 
 const read = (source: string, rel: string) => {
@@ -21,7 +22,7 @@ export function generateStaticParams() { return catalog.map((c) => ({ slug: c.sl
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = bySlug((await params).slug);
-  return c ? { title: c.title, description: c.description } : {};
+  return c ? pageMeta({ title: componentTitle(c), description: componentDescription(c), path: '/components/' + c.slug }) : {};
 }
 
 export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -43,6 +44,8 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Components', path: '/components' }, { name: item.title, path: '/components/' + item.slug }])) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(componentLd(item)) }} />
       <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-[13px] text-text-muted">
         <Link href="/components" className="inline-flex h-7 items-center hover:text-text-primary">Components</Link>
         <ChevronRight size={13} strokeWidth={1.6} />
@@ -78,10 +81,23 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         </aside>
       </div>
 
+      <section aria-labelledby="facts" className="mt-10 max-w-[72ch]">
+        <h2 id="facts" className="mb-3 text-[16px] font-medium tracking-[-0.01em]">Install and compatibility</h2>
+        <dl className="divide-y divide-border rounded-2xl border border-border bg-surface text-[14px]">
+          <div className="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)]"><dt className="text-text-muted">Framework</dt><dd>React with TypeScript</dd></div>
+          <div className="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)]"><dt className="text-text-muted">Styling</dt><dd>Tailwind CSS</dd></div>
+          <div className="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)]"><dt className="text-text-muted">Dependencies</dt><dd>{item.dependencies.length ? item.dependencies.join(', ') : 'None beyond React and Tailwind CSS'}</dd></div>
+          <div className="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)]"><dt className="text-text-muted">Files</dt><dd className="break-all font-mono text-[12.5px]">{item.files.map((f) => f.target).join(', ')}</dd></div>
+          <div className="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)]"><dt className="text-text-muted">Install</dt><dd className="break-all font-mono text-[12.5px]">npx shadcn@latest add {install.url}</dd></div>
+        </dl>
+        <p className="mt-3 text-[13px] leading-relaxed text-text-muted">After installing, import the component from the path above and render it. The source is yours to change; keep the licence and the credit to {item.author}. <Link href="/guides/install-a-component" className="text-text-secondary underline underline-offset-4 hover:text-text-primary">Step-by-step install guide</Link>.</p>
+      </section>
+
       {related.length > 0 && (
         <section className="mt-12">
           <h2 className="mb-4 text-[16px] font-medium tracking-[-0.01em]">More in {item.category}</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">{related.map((c, i) => <ComponentCard key={c.slug} item={c} index={i} />)}</div>
+          <p className="mt-5 text-[13px] text-text-muted">Browse every <Link href={`/components?category=${encodeURIComponent(item.category)}`} className="text-text-secondary underline underline-offset-4 hover:text-text-primary">{item.category}</Link> component, save this one to a <Link href="/collections" className="text-text-secondary underline underline-offset-4 hover:text-text-primary">collection</Link>, or let your agent install it over <Link href="/mcp" className="text-text-secondary underline underline-offset-4 hover:text-text-primary">MCP</Link>.</p>
         </section>
       )}
     </>

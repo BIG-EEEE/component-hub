@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/PageHeader';
+import { pageMeta } from '@/lib/seo';
 import { CopyButton } from '@/components/CopyButton';
 import { McpClients } from '@/components/McpClients';
 import { catalog } from '@hub/registry';
 import { site } from '@/site.config';
 
-export const metadata: Metadata = { title: 'MCP server', description: `Give your coding agent the ${site.name} library: search, read the source and install, with the licence on every component.` };
+export const metadata: Metadata = pageMeta({ title: 'MCP server', description: `Give your coding agent the ${site.name} library over MCP: search the components, read the source and install them, with the licence and author on every one.`, path: '/mcp' });
 
 const tools = [
   { call: 'search_components', name: 'Search', text: 'Find components by what they do, a category or a source.', args: 'query, category, source, limit' },

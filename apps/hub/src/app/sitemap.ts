@@ -1,13 +1,17 @@
 import type { MetadataRoute } from 'next';
 import { catalog } from '@hub/registry';
-import { site } from '@/site.config';
+import { GUIDES } from '@/lib/guides';
+import { PUBLIC_PAGES, absolute } from '@/lib/seo';
 
-const PAGES = ['', '/components', '/collections', '/themes', '/references', '/mcp', '/about', '/projects', '/contact'];
-
+/**
+ * Built from the catalog every time it is requested, so adding a component adds its URL with no manual step.
+ * No lastModified: nothing here knows the true date a page last changed, and a made-up date misleads crawlers.
+ * Left out on purpose: /admin, /api, /r, /preview and /status (see robots.ts).
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   return [
-    ...PAGES.map((p) => ({ url: site.url + p, lastModified: now, priority: p === '' ? 1 : 0.7 })),
-    ...catalog.map((c) => ({ url: `${site.url}/components/${c.slug}`, lastModified: now, priority: 0.6 })),
+    ...PUBLIC_PAGES.map((p) => ({ url: absolute(p || '/'), priority: p === '' ? 1 : 0.7 })),
+    ...GUIDES.map((g) => ({ url: absolute('/guides/' + g.slug), priority: 0.6 })),
+    ...catalog.map((c) => ({ url: absolute('/components/' + c.slug), priority: 0.6 })),
   ];
 }

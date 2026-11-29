@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/PageHeader';
+import { pageMeta } from '@/lib/seo';
 import { CopyButton } from '@/components/CopyButton';
 
-export const metadata: Metadata = { title: 'Themes', description: 'Colour themes for the components, as copyable CSS variables.' };
+export const metadata: Metadata = pageMeta({ title: 'Themes', description: 'Six colour themes for the components as copyable CSS variables, with light and dark values. Paste one into your stylesheet and every component follows.', path: '/themes' });
 
 type Theme = { id: string; name: string; note: string; dark: Record<string, string>; light: Record<string, string> };
 

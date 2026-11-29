@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata: Metadata = { title: 'References', description: 'Interface references worth studying, linked from marked.dev.' };
+export const metadata: Metadata = pageMeta({ title: 'References', description: 'Interface references worth studying, each linked to its page on marked.dev. A reading list for building better components; nothing here is copied.', path: '/references' });
 
 // Links only. The pictures and the work belong to their authors: open the reference on marked.dev to see it.
 type Ref = { title: string; by: string; handle: string; note: string; tags: string[]; url: string };

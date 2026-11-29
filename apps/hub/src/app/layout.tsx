@@ -5,9 +5,13 @@ import Script from 'next/script';
 import { cookies } from 'next/headers';
 import './globals.css';
 import { site } from '@/site.config';
+import { ldJson, organizationLd, websiteLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  applicationName: site.name,
+  authors: [{ name: site.owner, url: site.github }],
+  robots: { index: true, follow: true },
   title: { default: site.name, template: `%s · ${site.name}` },
   description: site.tagline,
   openGraph: { type: 'website', siteName: site.name, title: site.name, description: site.tagline },
@@ -29,6 +33,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       {/* Browser extensions such as Grammarly add attributes to <body> before React loads, which logs a hydration warning. */}
       <body suppressHydrationWarning>
         <Script id="theme-init" strategy="beforeInteractive">{migrate}</Script>
+        {/* Who and what this site is, for search engines. Only facts the site states about itself. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(organizationLd()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(websiteLd()) }} />
+        {/* Cookie-free visitor statistics, only when a Plausible domain is configured. */}
+        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
+          <Script defer strategy="afterInteractive" data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} src={`${(process.env.NEXT_PUBLIC_PLAUSIBLE_HOST ?? 'https://plausible.io').replace(/\/+$/, '')}/js/script.js`} />
+        )}
         {children}
       </body>
     </html>
