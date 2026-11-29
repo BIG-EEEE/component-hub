@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { AppFrame } from '@/components/shell/AppFrame';
 import { catalog, countBySource, categories } from '@hub/registry';
@@ -13,5 +14,11 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   ];
   // Only our own work is listed as a source. Third-party libraries are credited on each component's page, not in the nav.
   const sourceCounts = [{ id: 'motion', label: site.name, live: true, count: countBySource('motion') }];
-  return <AppFrame sources={sourceCounts} categories={categories()} palette={palette}>{children}</AppFrame>;
+  return (
+    <>
+      <Script src={site.analytics.plausibleSrc} strategy="afterInteractive" />
+      <Script id="plausible-init" strategy="afterInteractive">{`window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`}</Script>
+      <AppFrame sources={sourceCounts} categories={categories()} palette={palette}>{children}</AppFrame>
+    </>
+  );
 }

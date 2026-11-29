@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import localFont from 'next/font/local';
-import Script from 'next/script';
 import './globals.css';
 import { site } from '@/site.config';
 import { absolute, ldJson, organizationLd, shareImage, websiteLd } from '@/lib/seo';
@@ -38,10 +37,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Who and what this site is, for search engines. Only facts the site states about itself. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(organizationLd()) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(websiteLd()) }} />
-        {/* Cookie-free visitor statistics, only when a Plausible domain is configured. */}
-        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
-          <Script defer strategy="afterInteractive" data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN} src={`${(process.env.NEXT_PUBLIC_PLAUSIBLE_HOST ?? 'https://plausible.io').replace(/\/+$/, '')}/js/script.js`} />
-        )}
         {children}
       </body>
     </html>

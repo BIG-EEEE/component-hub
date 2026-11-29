@@ -14,5 +14,7 @@ export const site = {
    * Buy Me a Coffee is the only place money is handled: NexxBuild stores no payment details. Memberships and the shop are not set up on
    * the account yet (checked 2026-11-29), so their URLs are null and /support says "coming soon". Fill them in once they exist.
    */
+  /** Cookie-free visitor statistics (Plausible). The script is public by design; it is loaded on public pages only, never in the admin area. */
+  analytics: { plausibleSrc: 'https://plausible.io/js/pa-mHYkAFUb30t6iwUl7zh8W.js' },
   support: { url: 'https://buymeacoffee.com/nexxbuild', membershipUrl: null as string | null, shopUrl: null as string | null },
 } as const;
