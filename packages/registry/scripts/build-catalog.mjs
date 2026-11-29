@@ -19,6 +19,9 @@ const category = (slug, id) => {
     if (/button|card|list|avatar|progress|ticker/.test(slug)) return 'Cards & display';
     return 'Motion';
   }
+  if (/uptime|ring|spending/.test(slug)) return 'Charts & data';
+  if (/receipt/.test(slug)) return 'Commerce';
+  if (/status-island|popover/.test(slug)) return 'Feedback';
   if (/chart|heatmap|funnel|donut|area|line|metric|stat|torque|activity/.test(slug)) return 'Charts & data';
   if (/nav|menu|tabs|pill|dock|search|command|sheet|island/.test(slug)) return 'Navigation';
   if (/toast|notification|undo|alert|response/.test(slug)) return 'Feedback';
@@ -39,7 +42,7 @@ for (const src of SOURCES) {
       slug, source: src.id, title: it.title, description: it.description, category: category(slug, src.id),
       dependencies: it.dependencies ?? [],
       files: (it.files ?? []).map((f) => ({ path: f.path.replace(/^src\//, ''), target: f.target })),
-      license: src.license, author: src.author, authorUrl: src.authorUrl, origin: src.origin(slug, it),
+      license: it.license ?? src.license, author: it.author ?? src.author, authorUrl: it.authorUrl ?? src.authorUrl, origin: src.origin(slug, it),
     };
     const credit = src.credit(it);
     if (credit) item.credit = credit;

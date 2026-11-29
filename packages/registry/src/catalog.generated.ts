@@ -1872,6 +1872,127 @@ export const catalog: CatalogItem[] = [
     "credit": "By kedhareswer, copied from 21st.dev with a link back: https://21st.dev/@kedhareswer/components/ink-orbit-pricing. The author states no licence; included on 21st.dev’s terms."
   },
   {
+    "slug": "uptime-card",
+    "source": "21st",
+    "title": "Uptime Card",
+    "description": "A status-page card that shows each service’s uptime over the last N days as an interactive bar chart, with hover-to-magnify days and click-to-pin incident details.",
+    "category": "Charts & data",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/uptime-card.tsx",
+        "target": "components/ui/uptime-card.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "kokonutUI",
+    "authorUrl": "https://github.com/kokonut-labs/kokonutui",
+    "origin": "https://21st.dev/@kokonutd/components/uptime-card",
+    "credit": "By kokonutUI (MIT). Source: https://github.com/kokonut-labs/kokonutui. Also on 21st.dev: https://21st.dev/@kokonutd/components/uptime-card"
+  },
+  {
+    "slug": "spending-ring",
+    "source": "21st",
+    "title": "Spending Ring",
+    "description": "A spending breakdown you spin like a dial: flick the ring and it settles with a category under the marker.",
+    "category": "Charts & data",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/spending-ring.tsx",
+        "target": "components/ui/spending-ring.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "kokonutUI",
+    "authorUrl": "https://github.com/kokonut-labs/kokonutui",
+    "origin": "https://21st.dev/@kokonutd/components/kokonut-spending-ring",
+    "credit": "By kokonutUI (MIT). Source: https://github.com/kokonut-labs/kokonutui. Also on 21st.dev: https://21st.dev/@kokonutd/components/kokonut-spending-ring"
+  },
+  {
+    "slug": "status-island",
+    "source": "21st",
+    "title": "Status Island",
+    "description": "A pill that reports background work, reshaping as tasks change and opening into a list of everything in flight.",
+    "category": "Feedback",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/status-island.tsx",
+        "target": "components/ui/status-island.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "kokonutUI",
+    "authorUrl": "https://github.com/kokonut-labs/kokonutui",
+    "origin": "https://21st.dev/@kokonutd/components/kokonut-status-island",
+    "credit": "By kokonutUI (MIT). Source: https://github.com/kokonut-labs/kokonutui. Also on 21st.dev: https://21st.dev/@kokonutd/components/kokonut-status-island"
+  },
+  {
+    "slug": "receipt-printer",
+    "source": "21st",
+    "title": "Receipt Printer",
+    "description": "A receipt that prints line by line, then tears off and falls when you pull it.",
+    "category": "Commerce",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/receipt-printer.tsx",
+        "target": "components/ui/receipt-printer.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "kokonutUI",
+    "authorUrl": "https://github.com/kokonut-labs/kokonutui",
+    "origin": "https://21st.dev/@kokonutd/components/kokonut-receipt-printer",
+    "credit": "By kokonutUI (MIT). Source: https://github.com/kokonut-labs/kokonutui. Also on 21st.dev: https://21st.dev/@kokonutd/components/kokonut-receipt-printer"
+  },
+  {
+    "slug": "morph-popover",
+    "source": "21st",
+    "title": "Morph Popover",
+    "description": "A feedback button that morphs into an inline popover form, with the label sliding up to become the panel title, then shrinks into a confirmation after sending.",
+    "category": "Feedback",
+    "dependencies": [
+      "motion"
+    ],
+    "files": [
+      {
+        "path": "components/ui/morph-popover.tsx",
+        "target": "components/ui/morph-popover.tsx"
+      },
+      {
+        "path": "lib/utils.ts",
+        "target": "lib/utils.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "kokonutUI",
+    "authorUrl": "https://github.com/kokonut-labs/kokonutui",
+    "origin": "https://21st.dev/@kokonutd/components/morph-popover",
+    "credit": "By kokonutUI (MIT). Source: https://github.com/kokonut-labs/kokonutui. Also on 21st.dev: https://21st.dev/@kokonutd/components/morph-popover"
+  },
+  {
     "slug": "stagger-ripple",
     "source": "motion",
     "title": "Stagger Ripple",
