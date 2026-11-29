@@ -12,6 +12,8 @@
     "start": "npm run start -w @hub/web",
     "catalog": "npm run catalog -w @hub/registry",
     "typecheck": "npm run typecheck -w @hub/web",
+    "test": "node --test tests/unit/",
+    "test:e2e": "node tests/e2e/m8.mjs",
     "verify": "node scripts/verify.mjs"
   },
   "devDependencies": {

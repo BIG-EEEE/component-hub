@@ -1,12 +1,15 @@
 // One place to rename the product / owner. Everything in the shell reads from here.
 export const site = {
-  name: 'Component Hub',
+  name: 'NexxBuild',
   tagline: 'A hand-picked library of UI components, with an MCP server for your coding agent.',
-  owner: 'Emmanuel',
-  ownerHandle: '@BIG-EEEE',
+  owner: 'NexxBuild',
+  /** What the studio builds, in its own words. Used on the About and Contact pages, in structured data and in llms.txt. */
+  services: ['Websites for businesses', 'Products for funded startups', 'CRMs', 'Web apps', 'Mobile apps', 'HRMS', 'Software and internal tools', 'Dashboards', 'Landing pages'],
+  studio: 'NexxBuild is a studio that builds websites for businesses and software for funded startups: CRMs, web apps, mobile apps, HRMS, dashboards, landing pages and more.',
+  ownerHandle: 'nexxbuild.org',
   // Explicit setting wins; on Vercel the production address is provided at build time; otherwise local.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3100'),
   github: 'https://github.com/BIG-EEEE',
-  /** Where the "Buy me a coffee" row goes. Leave empty until a page exists: the row then shows Soon and links nowhere. */
+  /** Where the "Buy us a coffee" row goes. Leave empty until a page exists: the row then shows Soon and links nowhere. */
   support: '',
 } as const;

@@ -128,11 +128,14 @@ export const OTPInput: React.FC<OTPInputProps> = ({
           onKeyDown={(e) => handleKeyDown(i, e)}
           onPaste={handlePaste}
           onFocus={(e) => e.target.select()}
-          animate={poppedIndex === i ? { scale: [1, 1.25, 1] } : { scale: 1 }}
+          // Changed from upstream: a spring can only run between two values in current Motion, so the three-step pop
+          // (1, 1.25, 1) uses a short eased tween and the settle back to 1 keeps the spring.
+          animate={poppedIndex === i
+            ? { scale: [1, 1.25, 1], transition: { duration: 0.28, ease: [0.23, 1, 0.32, 1] } }
+            : { scale: 1, transition: { type: 'spring', stiffness: 500, damping: 15 } }}
           onAnimationComplete={() => {
             if (poppedIndex === i) setPoppedIndex(null);
           }}
-          transition={{ type: 'spring', stiffness: 500, damping: 15 }}
           className={cn(
             'h-12 w-10 rounded-md border border-white bg-gray-200 text-black dark:border-[#1F1F1F] dark:bg-[#0E0E0E] dark:text-white',
             'text-center text-lg font-medium',

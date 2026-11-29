@@ -7,6 +7,8 @@
     ".": "./src/index.ts",
     "./previews": "./src/previews.generated.ts",
     "./demos": "./src/demos.generated.ts",
+    "./otp-input": "./src/easyui/components/ui/OtpInput.tsx",
+    "./status-island": "./src/21st/components/ui/status-island.tsx",
     "./server": "./src/server.ts",
     "./magicui/avatar-circles": "./src/magicui/components/ui/avatar-circles.tsx",
     "./motion/theme-toggle": "./src/motion/components/ui/ThemeToggle.tsx"
