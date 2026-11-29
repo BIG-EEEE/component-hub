@@ -1,5 +1,5 @@
 'use client';
-import { Bookmark, Briefcase, Cable, ChevronDown, CircleUser, House, Mail, PanelLeft, Palette, Shapes, Telescope, X } from 'lucide-react';
+import { Activity, Bookmark, Briefcase, Cable, ChevronDown, Handshake, House, PanelLeft, Palette, Plus, Shapes, Telescope, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState, type ReactNode } from 'react';
@@ -11,7 +11,7 @@ import { site } from '@/site.config';
 export type SourceCount = { id: string; label: string; count: number; live: boolean };
 export type CategoryCount = { name: string; count: number };
 
-const row = 'press relative flex h-9 w-full items-center gap-3 rounded-lg px-2.5 text-[14px] outline-none';
+const row = 'press relative flex h-10 w-full shrink-0 items-center gap-3 rounded-lg px-2.5 text-[14px] outline-none';
 const idle = 'text-text-secondary hover-fine:bg-surface-hover/70 hover-fine:text-text-primary';
 const on = 'bg-surface-hover font-medium text-text-primary';
 
@@ -49,7 +49,7 @@ function Group({ icon, label, active, collapsed, defaultOpen, count, children }:
 }
 
 function Child({ href, label, count, active, soon }: { href?: string; label: string; count?: number; active?: boolean; soon?: boolean }) {
-  const cls = cn('press relative flex h-8 w-full items-center gap-2 rounded-md px-2 text-[13px] outline-none', active ? on : idle, soon && 'pointer-events-none text-text-muted');
+  const cls = cn('press relative flex h-9 w-full shrink-0 items-center gap-2 rounded-lg px-2.5 text-[13px] outline-none', active ? on : idle, soon && 'pointer-events-none text-text-muted');
   const body = <><span className="flex-1 truncate">{label}</span>{soon ? <span className="text-[12px] text-text-muted">Soon</span> : count !== undefined && <Count n={count} />}</>;
   return href && !soon ? <Link href={href} className={cls} aria-current={active ? 'page' : undefined}>{body}</Link> : <div className={cls}>{body}</div>;
 }
@@ -67,7 +67,7 @@ function Nav({ sources, categories, collapsed, onNavigate }: { sources: SourceCo
     </Link>
   );
   return (
-    <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-2 [scrollbar-width:none]" onClick={(e) => { if (onNavigate && (e.target as HTMLElement).closest('a')) onNavigate(); }}>
+    <nav className="flex flex-1 flex-col gap-1.5 overflow-y-auto px-3 py-3 [scrollbar-width:none]" onClick={(e) => { if (onNavigate && (e.target as HTMLElement).closest('a')) onNavigate(); }}>
       {flat('/', <House strokeWidth={1.6} />, 'Dashboard', path === '/')}
       <Group icon={<Shapes strokeWidth={1.6} />} label="Components" active={inComponents && !source} collapsed={collapsed} defaultOpen={inComponents} count={total}>
         <Child href="/components" label="All components" count={total} active={path === '/components' && !category && !source} />
@@ -76,7 +76,7 @@ function Nav({ sources, categories, collapsed, onNavigate }: { sources: SourceCo
 
       {!collapsed ? <p className="mt-4 px-2.5 pb-1 text-[12px] text-text-muted">Sources</p> : <div className="mx-2.5 my-2 h-px bg-border" />}
       {!collapsed && (
-        <div className="space-y-0.5">
+        <div className="space-y-1">
           {sources.map((s) => <Child key={s.id} href={`/components?source=${s.id}`} label={s.label} count={s.live ? s.count : undefined} soon={!s.live} active={inComponents && source === s.id} />)}
         </div>
       )}
@@ -86,11 +86,12 @@ function Nav({ sources, categories, collapsed, onNavigate }: { sources: SourceCo
       {flat('/themes', <Palette strokeWidth={1.6} />, 'Themes', path === '/themes')}
       {flat('/references', <Telescope strokeWidth={1.6} />, 'References', path === '/references')}
       {flat('/mcp', <Cable strokeWidth={1.6} />, 'MCP server', path === '/mcp')}
+      {flat('/status', <Activity strokeWidth={1.6} />, 'Status', path === '/status')}
 
-      {!collapsed ? <p className="mt-4 px-2.5 pb-1 text-[12px] text-text-muted">Portfolio</p> : <div className="mx-2.5 my-2 h-px bg-border" />}
-      {flat('/about', <CircleUser strokeWidth={1.6} />, 'About', path === '/about')}
-      {flat('/projects', <Briefcase strokeWidth={1.6} />, 'Projects', path === '/projects')}
-      {flat('/contact', <Mail strokeWidth={1.6} />, 'Contact', path === '/contact')}
+      {!collapsed ? <p className="mt-4 px-2.5 pb-1 text-[12px] text-text-muted">Work with us</p> : <div className="mx-2.5 my-2 h-px bg-border" />}
+      {flat('/contact?topic=hire', <Briefcase strokeWidth={1.6} />, 'Hire us', path === '/contact' && params.get('topic') === 'hire')}
+      {flat('/contact?topic=work', <Handshake strokeWidth={1.6} />, 'Work with us', path === '/contact' && params.get('topic') === 'work')}
+      {flat('/submit', <Plus strokeWidth={1.6} />, 'Add a component', path === '/submit')}
     </nav>
   );
 }

@@ -11,7 +11,7 @@ export default function Image() {
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 72, background: '#0B0B0C', color: '#F4F4F5' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 30, fontWeight: 600 }}>
-          <div style={{ width: 44, height: 44, borderRadius: 12, background: '#F4F4F5' }} />
+          <div style={{ width: 44, height: 44, borderRadius: 12, background: '#D5F36B' }} />
           {site.name}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>

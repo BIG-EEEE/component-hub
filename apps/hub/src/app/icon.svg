@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="7" fill="#F4F4F5"/><path d="M8 8.5h8M8 12h5M8 15.5h8" stroke="#0A0A0B" stroke-width="1.8" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="185 108 818 818" role="img" aria-labelledby="t"><title id="t">nexxbuild</title>
+<style>.s{fill:#075E54}.l{fill:#D5F36B}@media (prefers-color-scheme:dark){.s{fill:#12A08E}}</style>
+<defs><clipPath id="c"><path d="M468.0,233.4A125,125 0 0 1 655.5,125.2L973.0,308.4A60,60 0 0 1 1003.0,360.3L1003.0,547.3A125,125 0 0 1 815.5,655.5L498.0,472.3A60,60 0 0 1 468.0,420.3Z"/></clipPath></defs>
+<path class="s" d="M468.0,233.4A125,125 0 0 1 655.5,125.2L973.0,308.4A60,60 0 0 1 1003.0,360.3L1003.0,547.3A125,125 0 0 1 815.5,655.5L498.0,472.3A60,60 0 0 1 468.0,420.3Z"/><path class="s" d="M185.0,396.4A125,125 0 0 1 372.5,288.2L705.0,480.0A60,60 0 0 1 735.0,532.0L735.0,800.9A125,125 0 0 1 547.5,909.2L215.0,717.3A60,60 0 0 1 185.0,665.3Z"/><g clip-path="url(#c)"><path class="l" d="M185.0,396.4A125,125 0 0 1 372.5,288.2L705.0,480.0A60,60 0 0 1 735.0,532.0L735.0,800.9A125,125 0 0 1 547.5,909.2L215.0,717.3A60,60 0 0 1 185.0,665.3Z"/></g>
+</svg>

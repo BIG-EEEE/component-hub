@@ -16,14 +16,15 @@
   --text-secondary: #52525B;
   --text-muted: #71717A;
   --text-subtle: #8A8A94;
-  --accent: #0A0A0A;
-  --accent-subtle: rgba(10, 10, 10, 0.05);
-  --accent-glow: rgba(10, 10, 10, 0.06);
-  --accent-ring: rgba(10, 10, 10, 0.15);
+  --accent: #D5F36B;            /* NexxBuild lime: the only brand colour taken; everything else is the original neutral palette */
+  --accent-subtle: rgba(213, 243, 107, 0.28);
+  --accent-glow: rgba(213, 243, 107, 0.3);
+  --accent-ring: rgba(150, 180, 30, 0.45);
   --indicator-active: #2563EB;
   --signal: #2563EB;            /* the one data hue */
-  --on-accent: #FAFAFA;
+  --on-accent: #0A0A0A;
   --stage: #F1F1F2;             /* component preview stage */
+  --nx-teal: #075E54; --nx-lime: #D5F36B;   /* the NexxBuild logo's two colours (logo only) */
   --pill-bg-scrolled: rgba(255,255,255,.85); --pill-bg-idle: rgba(255,255,255,0);
   --pill-border-scrolled: #E4E4E7; --pill-border-idle: rgba(228,228,231,0);
   --pill-shadow-scrolled: none; --pill-shadow-idle: none;
@@ -54,14 +55,15 @@
   --text-secondary: #A1A1AA;
   --text-muted: #8B8B94;
   --text-subtle: #80808A;
-  --accent: #F4F4F5;
-  --accent-subtle: rgba(244, 244, 245, 0.06);
-  --accent-glow: rgba(244, 244, 245, 0.08);
-  --accent-ring: rgba(244, 244, 245, 0.2);
+  --accent: #D5F36B;
+  --accent-subtle: rgba(213, 243, 107, 0.08);
+  --accent-glow: rgba(213, 243, 107, 0.1);
+  --accent-ring: rgba(213, 243, 107, 0.28);
   --indicator-active: #3B82F6;
   --signal: #3B82F6;
   --on-accent: #0A0A0B;
   --stage: #1A1A1E;
+  --nx-teal: #12A08E; --nx-lime: #D5F36B;
   --pill-bg-scrolled: rgba(10,10,11,.85); --pill-bg-idle: rgba(10,10,11,0);
   --pill-border-scrolled: #232326; --pill-border-idle: rgba(35,35,38,0);
 }

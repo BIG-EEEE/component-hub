@@ -1,20 +1,18 @@
 'use client';
-import { BadgeCheck, Bookmark, FolderKanban, Info, Mail, MessagesSquare, Plus, ToggleLeft } from 'lucide-react';
+import { BadgeCheck, FolderKanban, Mail, MessagesSquare, Plus, ToggleLeft } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSaved } from '@/lib/collections';
 import { cn } from '@/lib/cn';
 import { site } from '@/site.config';
+import { Mark } from '@/components/Mark';
 
 /** The owner's photo in a ring. The ring is the same on the button and in the menu header. */
 export function Avatar({ size, ring = false, className }: { size: number; ring?: boolean; className?: string }) {
-  const img = (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src="/profile.jpg" alt={site.owner} width={size} height={size} className="size-full rounded-full object-cover" draggable={false} />
-  );
+  const img = <span className="grid size-full place-items-center rounded-full bg-surface-raised" role="img" aria-label={site.name}><Mark size={Math.round(size * 0.62)} /></span>;
   if (!ring) return <span className={cn('block shrink-0 overflow-hidden rounded-full', className)} style={{ width: size, height: size }}>{img}</span>;
   return (
-    <span className={cn('block shrink-0 rounded-full p-[2.5px]', className)} style={{ width: size, height: size, background: 'conic-gradient(from 200deg, #f9a8d4, #fb923c, #fbbf24, #f9a8d4)' }}>
+    <span className={cn('block shrink-0 rounded-full p-[2.5px]', className)} style={{ width: size, height: size, background: 'var(--accent)' }}>
       <span className="block size-full rounded-full bg-panel p-[2px]">{img}</span>
     </span>
   );
@@ -82,16 +80,14 @@ export function ProfileMenu({ dark, onToggleTheme }: { dark: boolean; onToggleTh
             </div>
             <Avatar size={52} ring />
           </div>
-          <Row icon={<BadgeCheck strokeWidth={1.6} />} label="About me" href="/about" onClick={() => close()} />
+          <Row icon={<BadgeCheck strokeWidth={1.6} />} label="About us" href="/about" onClick={() => close()} />
           <Row icon={<FolderKanban strokeWidth={1.6} />} label="Projects" href="/projects" onClick={() => close()} />
           <Row icon={<Mail strokeWidth={1.6} />} label="Contact" href="/contact" onClick={() => close()} />
-          <Row icon={<Bookmark strokeWidth={1.6} />} label="Collections" href="/collections" onClick={() => close()} chip={ready && saved.length > 0 ? <span className={chipCls}>{saved.length}</span> : undefined} />
-          <Row icon={<CoffeeMark />} label="Buy me a coffee" href={site.support || undefined} external={Boolean(site.support)} disabled={!site.support}
+          <Row icon={<CoffeeMark />} label="Buy us a coffee" href={site.support || undefined} external={Boolean(site.support)} disabled={!site.support}
             chip={site.support ? <span className={chipCls}>$2</span> : <span className={chipCls}>Soon</span>} />
           <div className="mx-2 my-1.5 h-px bg-border/70" role="separator" />
           <Row icon={<MessagesSquare strokeWidth={1.6} />} label="Community" href={site.github} external chip={<span className="grid size-6 place-items-center rounded-full bg-surface-hover text-text-secondary"><Plus size={14} strokeWidth={1.8} /></span>} />
           <Row icon={<ToggleLeft strokeWidth={1.6} />} label="Theme" onClick={(e) => onToggleTheme({ x: e.clientX, y: e.clientY })} chip={<span className={chipCls}>{dark ? "Dark" : "Light"}</span>} />
-          <Row icon={<Info strokeWidth={1.6} />} label="MCP server" href="/mcp" onClick={() => close()} />
         </div>
       )}
     </div>
