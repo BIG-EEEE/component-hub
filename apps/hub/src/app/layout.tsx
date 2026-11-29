@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import Script from 'next/script';
@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', siteName: site.name, title: site.name, description: site.tagline },
   twitter: { card: 'summary_large_image', title: site.name, description: site.tagline },
 };
+
+// Zoom stays allowed (accessibility); the page stops widening because fields are 16px on touch screens, see globals.css.
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 // Dark is the default. The theme lives in a cookie, so the server renders it on the first byte and nothing flashes.
 // This script only migrates a choice saved before cookies existed (localStorage): it sets the cookie once, then reloads if it was light.

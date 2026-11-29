@@ -39,6 +39,14 @@
 .tnum { font-variant-numeric: tabular-nums; }
 .mono-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.01em; color: var(--text-muted); }
 
+/* Apple's rule for fields: text under 16px makes iOS zoom the page on focus, which widens it. On touch screens every field is 16px,
+   including the ones inside ported components. Unlayered on purpose, so it outranks utility classes. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select { font-size: 16px !important; }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a, [role="button"], input, textarea, select { touch-action: manipulation; }
+
 /* The page never scrolls; the main panel does (Keel AI shell). */
 html, body { height: 100%; overflow: hidden; }
 

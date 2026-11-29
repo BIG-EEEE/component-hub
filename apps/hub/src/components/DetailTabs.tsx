@@ -1,6 +1,6 @@
 'use client';
-import { Monitor, RotateCcw, Smartphone, Tablet } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { Maximize2, Monitor, RotateCcw, Smartphone, Tablet, X } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Preview } from './Preview';
 import { CopyButton } from './CopyButton';
 import { cn } from '@/lib/cn';
@@ -103,6 +103,14 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
   const [tab, setTab] = useState<'preview' | 'usage' | 'code' | 'install'>('preview');
   const [vp, setVp] = useState<Viewport>('full');
   const [run, setRun] = useState(0);
+  // Full page: the component gets the whole viewport as its stage, so scrims, sheets and dialogs cover the entire site, not one box.
+  const [page, setPage] = useState(false);
+  useEffect(() => {
+    if (!page) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('[role="dialog"]')) setPage(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [page]);
   return (
     <div>
       <Segmented label="View" value={tab} onChange={setTab} options={[{ id: 'preview', label: 'Preview' }, { id: 'usage', label: 'Usage' }, { id: 'code', label: 'Code' }, { id: 'install', label: 'Installation' }]} />
@@ -115,12 +123,24 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
                 { id: 'tablet', aria: 'Tablet width', label: <Tablet size={15} strokeWidth={1.6} /> },
                 { id: 'mobile', aria: 'Phone width', label: <Smartphone size={15} strokeWidth={1.6} /> },
               ]} />
-              <button type="button" onClick={() => setRun((n) => n + 1)} className="press inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 text-[12px] text-text-secondary hover:border-border-hover hover:text-text-primary">
-                <RotateCcw size={13} strokeWidth={1.6} /> Reset
-              </button>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => setPage(true)} className="press inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 text-[12px] text-text-secondary hover:border-border-hover hover:text-text-primary">
+                  <Maximize2 size={13} strokeWidth={1.6} /> <span className="whitespace-nowrap max-sm:sr-only">Full page</span>
+                </button>
+                <button type="button" onClick={() => setRun((n) => n + 1)} className="press inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 text-[12px] text-text-secondary hover:border-border-hover hover:text-text-primary">
+                  <RotateCcw size={13} strokeWidth={1.6} /> <span className="whitespace-nowrap">Reset</span>
+                </button>
+              </div>
             </div>
             <div className="flex min-h-[380px] justify-center p-6">
-              {vp === 'full' && !FRAMED.has(slug) ? (
+              {page ? (
+                <div className="fixed inset-0 z-[60] bg-stage" role="region" aria-label="Component on the full page">
+                  <div key={run} className="relative grid size-full place-items-center overflow-auto p-6"><Preview slug={slug} /></div>
+                  <button type="button" onClick={() => setPage(false)} aria-label="Close full page" className="press fixed right-4 top-4 z-[70] grid size-10 place-items-center rounded-full border border-border bg-panel text-text-secondary hover-fine:text-text-primary">
+                    <X size={18} strokeWidth={1.6} />
+                  </button>
+                </div>
+              ) : vp === 'full' && !FRAMED.has(slug) ? (
                 <div key={run} className="relative grid min-h-[340px] w-full place-items-center"><Preview slug={slug} /></div>
               ) : (
                 <iframe

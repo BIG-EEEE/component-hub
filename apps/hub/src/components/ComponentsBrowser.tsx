@@ -35,7 +35,7 @@ export function ComponentsBrowser({ items }: { items: CatalogItem[] }) {
             </button>
           ))}
         </div>
-        <label className="relative block w-full sm:w-[260px]">
+        <label className="relative block w-full sm:w-[320px]">
           <Search size={14} strokeWidth={1.6} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter" aria-label="Filter components"
             className="h-9 w-full rounded-lg border border-border bg-surface pl-8 pr-3 text-[14px] outline-none placeholder:text-text-subtle focus:border-border-hover" />
