@@ -230,8 +230,8 @@ test('http: same-origin check refuses missing or foreign origins', () => {
   assert.equal(http.sameOrigin(mk(undefined)), false, 'a request with no Origin (a script) is refused');
   assert.equal(http.sameOrigin(mk('not a url')), false);
 });
-test('http: client address comes from the forwarded header, first hop only', () => {
-  assert.equal(http.clientIp(new Request('http://x/', { headers: { 'x-forwarded-for': '9.9.9.9, 10.0.0.1' } })), '9.9.9.9');
+test('http: client address comes from the proxy, never from the caller-controlled start of the forwarded list', () => {
+  assert.equal(http.clientIp(new Request('http://x/', { headers: { 'x-forwarded-for': '9.9.9.9, 10.0.0.1' } })), '10.0.0.1');
   assert.equal(http.clientIp(new Request('http://x/')), 'unknown');
 });
 test('http: JSON bodies are size-limited and must be objects', async () => {
@@ -265,4 +265,13 @@ test('email: with a provider it posts to Resend, and a refusal is reported as no
     globalThis.fetch = async () => { throw new Error('network down'); };
     assert.equal(await email.sendContactNotification({ name: 'Ada', email: 'ada@x.co', subject: 'Hi', message: 'Body here' }), false);
   } finally { globalThis.fetch = real; }
+});
+
+test('clientIp: the proxy-set X-Real-IP wins, and only the LAST X-Forwarded-For entry is trusted (the first is forgeable)', async () => {
+  const { clientIp } = await import(new URL('../../apps/hub/src/lib/http.ts', import.meta.url).href);
+  const req = (h) => new Request('http://x.test/', { headers: h });
+  assert.equal(clientIp(req({ 'x-real-ip': '198.51.100.7', 'x-forwarded-for': '6.6.6.6, 198.51.100.7' })), '198.51.100.7');
+  assert.equal(clientIp(req({ 'x-forwarded-for': '6.6.6.6, 203.0.113.9' })), '203.0.113.9', 'a forged first entry is ignored');
+  assert.equal(clientIp(req({ 'x-forwarded-for': '203.0.113.9' })), '203.0.113.9');
+  assert.equal(clientIp(req({})), 'unknown');
 });

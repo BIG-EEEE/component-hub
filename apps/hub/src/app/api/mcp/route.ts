@@ -1,3 +1,4 @@
+import { clientIp } from '@/lib/http';
 import { TOOLS, ToolError, callTool, originAllowed, rateLimited } from '@/lib/mcp';
 
 // A small stateless MCP server over HTTP (JSON-RPC 2.0, Streamable HTTP without streaming): one POST in, one JSON answer out.
@@ -54,9 +55,9 @@ export async function POST(req: Request) {
   const origin = req.headers.get('origin');
   if (!originAllowed(origin, req.headers.get('host'))) return Response.json(fail(null, -32000, 'Origin not allowed'), { status: 403 });
   const h = cors(origin);
-  const client = (req.headers.get('x-forwarded-for') ?? 'local').split(',')[0].trim();
-  if (rateLimited(client)) return Response.json(fail(null, -32000, 'Rate limit: 60 requests a minute'), { status: 429, headers: { ...h, 'retry-after': '60' } });
+  if (rateLimited(clientIp(req))) return Response.json(fail(null, -32000, 'Rate limit: 60 requests a minute'), { status: 429, headers: { ...h, 'retry-after': '60' } });
 
+  if (Number(req.headers.get('content-length') ?? '0') > MAX_BODY) return Response.json(fail(null, -32600, 'Request too large'), { status: 413, headers: h });
   const text = await req.text();
   if (text.length > MAX_BODY) return Response.json(fail(null, -32600, 'Request too large'), { status: 413, headers: h });
   let body: unknown;

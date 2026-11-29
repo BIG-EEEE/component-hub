@@ -1,10 +1,16 @@
 // Small helpers shared by the API routes: client address, same-origin check, JSON replies and a bounded body reader.
 
-/** The caller's address as the platform reports it. On a host that does not set these headers every caller shares one bucket. */
+/**
+ * The caller's address. Behind our nginx, X-Real-IP is set from the connection itself and cannot be forged by the caller, so it wins.
+ * X-Forwarded-For is a list the caller can start themselves; only its LAST entry (added by the nearest proxy) is trusted.
+ * Vercel sets both headers. With neither, every caller shares one bucket.
+ */
 export function clientIp(req: Request): string {
+  const real = req.headers.get('x-real-ip')?.trim();
+  if (real) return real.slice(0, 64);
   const fwd = req.headers.get('x-forwarded-for');
-  if (fwd) return fwd.split(',')[0]!.trim().slice(0, 64) || 'unknown';
-  return (req.headers.get('x-real-ip') ?? 'unknown').slice(0, 64);
+  if (fwd) { const last = fwd.split(',').pop()!.trim(); if (last) return last.slice(0, 64); }
+  return 'unknown';
 }
 
 /** CSRF defence for state-changing requests: the browser's Origin must be this site. A request with no Origin (a script, curl) is refused too. */
