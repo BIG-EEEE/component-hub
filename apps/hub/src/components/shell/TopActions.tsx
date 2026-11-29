@@ -25,7 +25,7 @@ export function TopActions({ onMenu }: { onMenu: () => void }) {
         <PanelLeft size={20} strokeWidth={1.6} />
       </button>
       <div className="flex min-w-0 flex-1 items-center justify-end gap-2 pl-2">
-        <button type="button" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search components and pages"
+        <button type="button" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search components, pages"
           className="press mr-1 flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-border px-3.5 text-left text-[14px] text-text-muted outline-none hover-fine:border-border-hover hover-fine:text-text-secondary sm:h-9 sm:w-[240px] sm:flex-none lg:w-[320px]">
           <Search size={16} strokeWidth={1.6} aria-hidden />
           <span className="flex-1 truncate">Search components, pages…</span>

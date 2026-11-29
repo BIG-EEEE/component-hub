@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
+import localFont from 'next/font/local';
 import Script from 'next/script';
-import { cookies } from 'next/headers';
 import './globals.css';
 import { site } from '@/site.config';
 import { absolute, ldJson, organizationLd, shareImage, websiteLd } from '@/lib/seo';
@@ -21,18 +20,21 @@ export const metadata: Metadata = {
 // Zoom stays allowed (accessibility); the page stops widening because fields are 16px on touch screens, see globals.css.
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
-// Dark is the default. The theme lives in a cookie, so the server renders it on the first byte and nothing flashes.
-// This script only migrates a choice saved before cookies existed (localStorage): it sets the cookie once, then reloads if it was light.
-const migrate = `try{if(document.cookie.indexOf('theme=')<0){var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.cookie='theme='+t+';path=/;max-age=31536000;samesite=lax';if(t==='light')location.reload()}}}catch(e){}`;
+// Geist Mono is the same file the geist package ships, but it is not preloaded: code and labels use it below the first paint, and preloading it
+// competes with the sans font and the page's own scripts on slow connections.
+const GeistMono = localFont({ src: '../../../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2', variable: '--font-geist-mono', preload: false, display: 'swap', adjustFontFallback: false, weight: '100 900', fallback: ['ui-monospace', 'SFMono-Regular', 'Roboto Mono', 'Menlo', 'Monaco', 'Liberation Mono', 'DejaVu Sans Mono', 'Courier New', 'monospace'] });
+
+// Dark is the default and is what the static HTML says. A tiny blocking script in <head> switches to light before the first paint when the visitor chose it
+// (cookie `theme`, or an older localStorage choice). Reading the cookie on the server instead would make every page render on demand, so it is done here.
+const THEME = `try{var m=document.cookie.match(/(?:^|; )theme=(light|dark)/),t=m?m[1]:localStorage.getItem('theme');if(t==='light'){var e=document.documentElement;e.classList.remove('dark');e.style.colorScheme='light'}}catch(_){}`;
 
 /** The bare document. The app shell lives in (app)/layout.tsx so embedded previews can render without it. */
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const light = (await cookies()).get('theme')?.value === 'light';
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${light ? '' : 'dark '}${GeistSans.variable} ${GeistMono.variable}`} style={{ colorScheme: light ? 'light' : 'dark' }} suppressHydrationWarning>
+    <html lang="en" className={`dark ${GeistSans.variable} ${GeistMono.variable}`} style={{ colorScheme: 'dark' }} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME }} /></head>
       {/* Browser extensions such as Grammarly add attributes to <body> before React loads, which logs a hydration warning. */}
       <body suppressHydrationWarning>
-        <Script id="theme-init" strategy="beforeInteractive">{migrate}</Script>
         {/* Who and what this site is, for search engines. Only facts the site states about itself. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(organizationLd()) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(websiteLd()) }} />

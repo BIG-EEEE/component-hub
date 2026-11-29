@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { pageMeta } from '@/lib/seo';
 import { ComponentsBrowser } from '@/components/ComponentsBrowser';
@@ -11,7 +10,7 @@ export default function ComponentsPage() {
   return (
     <>
       <PageHeader title="Components" lead={catalog.length + ' hand-picked components. Every card is the real component running live. Open one for its source, install command and licence.'} />
-      <Suspense><ComponentsBrowser items={catalog} /></Suspense>
+      <ComponentsBrowser items={catalog} />
     </>
   );
 }

@@ -1,15 +1,22 @@
 'use client';
 import { Search } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { ComponentCard } from './ComponentCard';
 import { cn } from '@/lib/cn';
 import type { CatalogItem } from '@hub/registry';
 
+/** The page the visitor sees. Until the URL's query is known, the full list is rendered on the server, so crawlers get every component link. */
 export function ComponentsBrowser({ items }: { items: CatalogItem[] }) {
+  return <Suspense fallback={<Browser items={items} source={null} catParam={null} />}><WithParams items={items} /></Suspense>;
+}
+
+function WithParams({ items }: { items: CatalogItem[] }) {
   const params = useSearchParams();
-  const source = params.get('source');
-  const catParam = params.get('category');
+  return <Browser items={items} source={params.get('source')} catParam={params.get('category')} />;
+}
+
+function Browser({ items, source, catParam }: { items: CatalogItem[]; source: string | null; catParam: string | null }) {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState(catParam ?? 'All');
   useEffect(() => setCat(catParam ?? 'All'), [catParam]);

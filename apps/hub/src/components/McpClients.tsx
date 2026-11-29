@@ -33,7 +33,7 @@ export function McpClients({ url }: { url: string }) {
             className={cn('press inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-signal', x.id === id ? 'bg-surface-hover font-medium text-text-primary' : 'text-text-muted hover-fine:text-text-primary')}>
             {x.logo && (x.colour
               // eslint-disable-next-line @next/next/no-img-element
-              ? <img src={x.logo} alt="" width={16} height={16} className="size-4" />
+              ? <img src={x.logo} alt="" width={16} height={16} loading="lazy" decoding="async" className="size-4" />
               : <span aria-hidden className="size-4 bg-current" style={{ maskImage: `url(${x.logo})`, WebkitMaskImage: `url(${x.logo})`, maskSize: 'contain', WebkitMaskSize: 'contain', maskRepeat: 'no-repeat', WebkitMaskRepeat: 'no-repeat', maskPosition: 'center', WebkitMaskPosition: 'center' }} />)}
             {x.name}
           </button>

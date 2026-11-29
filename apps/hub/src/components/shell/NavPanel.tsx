@@ -54,11 +54,10 @@ function Child({ href, label, count, active, soon }: { href?: string; label: str
   return href && !soon ? <Link href={href} className={cls} aria-current={active ? 'page' : undefined}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
-function Nav({ sources, categories, collapsed, onNavigate }: { sources: SourceCount[]; categories: CategoryCount[]; collapsed: boolean; onNavigate?: () => void }) {
-  const path = usePathname();
-  const params = useSearchParams();
-  const source = params.get('source');
-  const category = params.get('category');
+type NavProps = { sources: SourceCount[]; categories: CategoryCount[]; collapsed: boolean; onNavigate?: () => void };
+
+/** The sidebar links. `source` and `category` come from the URL's query; on the server (before the browser reports them) they are null, so the links are still in the static HTML. */
+function NavInner({ sources, categories, collapsed, onNavigate, path, source, category, topic }: NavProps & { path: string; source: string | null; category: string | null; topic: string | null }) {
   const inComponents = path.startsWith('/components');
   const total = categories.reduce((a, c) => a + c.count, 0);
   const flat = (href: string, icon: ReactNode, label: string, active: boolean) => (
@@ -89,11 +88,20 @@ function Nav({ sources, categories, collapsed, onNavigate }: { sources: SourceCo
       {flat('/status', <Activity strokeWidth={1.6} />, 'Status', path === '/status')}
 
       {!collapsed ? <p className="mt-4 px-2.5 pb-1 text-[12px] text-text-muted">Work with us</p> : <div className="mx-2.5 my-2 h-px bg-border" />}
-      {flat('/contact?topic=hire', <Briefcase strokeWidth={1.6} />, 'Hire us', path === '/contact' && params.get('topic') === 'hire')}
-      {flat('/contact?topic=work', <Handshake strokeWidth={1.6} />, 'Work with us', path === '/contact' && params.get('topic') === 'work')}
+      {flat('/contact?topic=hire', <Briefcase strokeWidth={1.6} />, 'Hire us', path === '/contact' && topic === 'hire')}
+      {flat('/contact?topic=work', <Handshake strokeWidth={1.6} />, 'Work with us', path === '/contact' && topic === 'work')}
       {flat('/submit', <Plus strokeWidth={1.6} />, 'Add a component', path === '/submit')}
     </nav>
   );
+}
+
+function Nav(props: NavProps) {
+  const params = useSearchParams();
+  return <NavInner {...props} path={usePathname()} source={params.get('source')} category={params.get('category')} topic={params.get('topic')} />;
+}
+/** Shown until the query string is known: same links, rendered on the server so crawlers and no-JS visitors get them. */
+function NavFallback(props: NavProps) {
+  return <NavInner {...props} path={usePathname()} source={null} category={null} topic={null} />;
 }
 
 /** The sidebar, after Keel AI: brand, grouped navigation with counts, the signed-in person and the collapse control. */
@@ -101,7 +109,7 @@ export function NavPanel({ sources, categories, collapsed, onToggle, onNavigate,
   return (
     <div className="flex h-full flex-col">
       <Brand collapsed={collapsed} />
-      <Suspense fallback={<div className="flex-1" />}><Nav sources={sources} categories={categories} collapsed={collapsed} onNavigate={onNavigate} /></Suspense>
+      <Suspense fallback={<NavFallback sources={sources} categories={categories} collapsed={collapsed} onNavigate={onNavigate} />}><Nav sources={sources} categories={categories} collapsed={collapsed} onNavigate={onNavigate} /></Suspense>
       <div className="border-t border-border p-2">
         <div className={cn('flex h-12 items-center gap-3 rounded-lg px-1.5', collapsed && 'justify-center px-0')}>
           <Avatar size={32} />
