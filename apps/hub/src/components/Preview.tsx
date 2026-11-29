@@ -1,7 +1,8 @@
 'use client';
 import dynamic from 'next/dynamic';
-import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { previews } from '@hub/registry/previews';
+import { demos } from '@hub/registry/demos';
 import { bySlug } from '@hub/registry';
 
 // Components are shown at their real size, exactly as they are on their own site: no scaling, no measuring, no re-centring.
@@ -12,7 +13,7 @@ const FRAMED_IN_CARD = new Set(['face-morph-hero', 'ink-orbit-pricing', 'product
 const SHADCN_DEMOS = new Set(['border-beam', 'dock', 'magic-card', 'shine-border']);
 
 /** Mounts a ported component only when it scrolls into view, so a grid of live demos stays light. */
-export function Preview({ slug, className = '', fit = false, hovered, autoplay = false }: { slug: string; className?: string; fit?: boolean; hovered?: boolean; autoplay?: boolean }) {
+export function Preview({ slug, className = '', fit = false, hovered, autoplay = false, detail = false }: { slug: string; className?: string; fit?: boolean; hovered?: boolean; autoplay?: boolean; detail?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   const [hoverSelf, setHoverSelf] = useState(false);
@@ -52,9 +53,10 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
   }, [slug]);
 
   const Cmp = useMemo<ComponentType<any> | null>(() => {
-    const load = previews[slug]; if (!load) return null;
+    // A component's page shows the same demo its own site shows there; cards show the small one.
+    const load = (detail && demos[slug]) || previews[slug]; if (!load) return null;
     return dynamic(load, { ssr: false, loading: () => <Skeleton /> });
-  }, [slug]);
+  }, [slug, detail]);
 
   // A card shows a component at its real size. Only when the component is bigger than the card is it scaled down to fit, never up,
   // and the amount comes from the component's own layout size (offset/scroll), not from measuring its children.
@@ -66,9 +68,12 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
     const run = () => {
       const root = inner.current?.firstElementChild as HTMLElement | null;
       if (!stage || !root) return;
-      const w = Math.max(root.offsetWidth, root.scrollWidth), h = Math.max(root.offsetHeight, root.scrollHeight);
+      // The component's own box, not what spills out of it: a clipped background with oversized text is still as wide as its box.
+      const w = root.offsetWidth, h = root.offsetHeight;
       if (w < 8 || h < 8) return;
-      const next = Math.min(1, Math.max(0.55, Math.min((stage.clientWidth - 8) / w, (stage.clientHeight - 8) / h)));
+      // Only a component that is wider than the card is scaled, and never below 0.55. Height never scales: a background or hero that is
+      // taller than the card fills it and is cropped, as it is on its own site.
+      const next = Math.min(1, Math.max(0.55, (stage.clientWidth - 8) / w));
       setK((prev) => (Math.abs(prev - next) > 0.02 ? next : prev));
     };
     const ids = [window.setTimeout(run, 700), window.setTimeout(run, 2600)];
@@ -92,18 +97,20 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
     );
   }
 
-  const demo = seen && Cmp ? <Cmp component={meta} isHovered={(hovered ?? hoverSelf) || auto} isInViewport /> : <Skeleton />;
+  const demo = seen && Cmp
+    ? <Suspense fallback={<Skeleton />}><Cmp component={meta} demoKey={0} inlineDemos={{}} isHovered={(hovered ?? hoverSelf) || auto} isInViewport /></Suspense>
+    : <Skeleton />;
 
   if (!fit) {
     return (
-      <div ref={host} className={'relative flex size-full items-center justify-center ' + className} {...handlers}>
+      <div ref={host} className={'relative flex size-full min-w-0 items-center justify-center [&>*]:min-w-0 ' + className} {...handlers}>
         {demo}
       </div>
     );
   }
   return (
     <div ref={host} className={'absolute inset-0 overflow-hidden ' + className} {...handlers}>
-      <div ref={inner} className="relative flex size-full items-center justify-center" style={k < 1 ? { transform: `scale(${k})` } : undefined}>{demo}</div>
+      <div ref={inner} className="relative flex size-full min-w-0 items-center justify-center [&>*]:min-w-0" style={k < 1 ? { transform: `scale(${k})` } : undefined}>{demo}</div>
     </div>
   );
 }

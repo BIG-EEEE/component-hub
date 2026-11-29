@@ -1,5 +1,5 @@
 'use client';
-import { Maximize2, Monitor, RotateCcw, Smartphone, Tablet, X } from 'lucide-react';
+import { Maximize2, RotateCcw, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Preview } from './Preview';
 import { CopyButton } from './CopyButton';
@@ -93,15 +93,11 @@ function Installation({ install }: { install: Install }) {
   );
 }
 
-/** Tablet and phone render the component in an iframe of that width, so its media queries respond like a real device. */
-const VIEWPORTS = { full: '100%', tablet: '768px', mobile: '390px' } as const;
-type Viewport = keyof typeof VIEWPORTS;
 /** Full-page heroes size themselves from the viewport, so they always render in their own frame. */
 const FRAMED = new Set(['face-morph-hero']);
 
 export function DetailTabs({ slug, files, demo, install }: { slug: string; files: F[]; demo: F | null; install: Install }) {
   const [tab, setTab] = useState<'preview' | 'usage' | 'code' | 'install'>('preview');
-  const [vp, setVp] = useState<Viewport>('full');
   const [run, setRun] = useState(0);
   // Full page: the component gets the whole viewport as its stage, so scrims, sheets and dialogs cover the entire site, not one box.
   const [page, setPage] = useState(false);
@@ -118,12 +114,7 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
         {tab === 'preview' && (
           <div className="overflow-hidden rounded-2xl border border-border bg-stage">
             <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2">
-              <Segmented label="Viewport" value={vp} onChange={setVp} options={[
-                { id: 'full', aria: 'Full width', label: <Monitor size={15} strokeWidth={1.6} /> },
-                { id: 'tablet', aria: 'Tablet width', label: <Tablet size={15} strokeWidth={1.6} /> },
-                { id: 'mobile', aria: 'Phone width', label: <Smartphone size={15} strokeWidth={1.6} /> },
-              ]} />
-              <div className="flex items-center gap-2">
+              <div className="ml-auto flex items-center gap-2">
                 <button type="button" onClick={() => setPage(true)} className="press inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 text-[12px] text-text-secondary hover:border-border-hover hover:text-text-primary">
                   <Maximize2 size={13} strokeWidth={1.6} /> <span className="whitespace-nowrap max-sm:sr-only">Full page</span>
                 </button>
@@ -132,24 +123,23 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
                 </button>
               </div>
             </div>
-            <div className="flex min-h-[380px] justify-center overflow-x-auto px-0 py-6 sm:p-6">
+            <div className="flex min-h-[380px] justify-center overflow-hidden px-2 py-6 sm:p-6">
               {page ? (
                 <div className="fixed inset-0 z-[60] bg-stage" role="region" aria-label="Component on the full page">
-                  <div key={run} className="relative grid size-full place-items-center overflow-auto p-6"><Preview slug={slug} /></div>
+                  <div key={run} className="relative grid size-full place-items-center overflow-auto p-6"><Preview slug={slug} detail /></div>
                   <button type="button" onClick={() => setPage(false)} aria-label="Close full page" className="press fixed right-4 top-4 z-[70] grid size-10 place-items-center rounded-full border border-border bg-panel text-text-secondary hover-fine:text-text-primary">
                     <X size={18} strokeWidth={1.6} />
                   </button>
                 </div>
-              ) : vp === 'full' && !FRAMED.has(slug) ? (
-                <div key={run} className="relative grid min-h-[340px] w-max min-w-full place-items-center"><Preview slug={slug} /></div>
+              ) : !FRAMED.has(slug) ? (
+                <div key={run} className="relative grid min-h-[340px] w-full min-w-0 place-items-center"><Preview slug={slug} detail /></div>
               ) : (
                 <iframe
-                  key={vp + run}
-                  title={'Preview at ' + vp + ' width'}
+                  key={run}
+                  title={slug + ' preview'}
                   src={'/preview/' + slug}
                   loading="lazy"
-                  className={(FRAMED.has(slug) ? 'h-[640px]' : 'h-[460px]') + ' rounded-xl border border-border bg-stage'}
-                  style={{ width: VIEWPORTS[vp], maxWidth: '100%' }}
+                  className="h-[640px] w-full rounded-xl border border-border bg-stage"
                 />
               )}
             </div>

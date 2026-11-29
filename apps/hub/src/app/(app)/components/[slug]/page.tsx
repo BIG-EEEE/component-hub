@@ -57,12 +57,12 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         <p className="mt-1.5 max-w-[68ch] text-[14px] leading-relaxed text-text-secondary">{item.description}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 xl:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="grid grid-cols-1 gap-8">
         <div className="min-w-0 space-y-8">
           <DetailTabs slug={slug} files={files} demo={demo} install={install} />
         </div>
 
-        <aside className="space-y-5">
+        <aside className="max-w-[560px] space-y-5">
           <dl className="rounded-2xl border border-border bg-surface text-[14px]">
             {meta.map(([k, v], i) => (
               <div key={k} className={'flex items-center justify-between px-4 py-3 ' + (i ? 'border-t border-border' : '')}>

@@ -15,7 +15,7 @@ export default async function EmbeddedPreview({ params }: { params: Promise<{ sl
   return (
     <div className="grid min-h-dvh w-full place-items-center bg-stage p-4">
       <div className="relative grid min-h-[320px] w-full place-items-center">
-        <Preview slug={slug} />
+        <Preview slug={slug} detail />
       </div>
     </div>
   );

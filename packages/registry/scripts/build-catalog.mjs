@@ -56,4 +56,10 @@ fs.writeFileSync('src/catalog.generated.ts',
 fs.writeFileSync('src/previews.generated.ts',
   header + "import type { ComponentType } from 'react';\nexport const previews: Record<string, () => Promise<{ default: ComponentType<any> }>> = {\n"
   + out.map((o) => `  '${o.slug}': () => import('./${o.source}/components/registry/previews/items/${o.slug}'),`).join('\n') + '\n};\n');
+// Detail-page demos. easyui keeps a second, fuller demo per component for its docs page; the card uses the small one above.
+const detail = out.filter((o) => fs.existsSync(`src/${o.source}/components/docs/detail/demos/items/${o.slug}.demo.tsx`));
+fs.writeFileSync('src/demos.generated.ts',
+  header + "import type { ComponentType } from 'react';\nexport const demos: Record<string, () => Promise<{ default: ComponentType<any> }>> = {\n"
+  + detail.map((o) => `  '${o.slug}': () => import('./${o.source}/components/docs/detail/demos/items/${o.slug}.demo'),`).join('\n') + '\n};\n');
+console.log('detail demos:', detail.length);
 console.log('catalog:', out.length, 'components (' + SOURCES.map((s) => s.id + ' ' + out.filter((o) => o.source === s.id).length).join(', ') + ')');
