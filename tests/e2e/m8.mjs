@@ -412,6 +412,28 @@ check('the navigation has no Portfolio group and offers Hire us, Work with us an
   for (const label of ['Hire us', 'Work with us', 'Add a component']) if (!t.includes(label)) throw new Error('nav lacks ' + label);
 });
 
+// ---------- support page and security fixes ----------
+check('support page: donation link and QR code are real, memberships and shop say "coming soon", nothing is invented', async () => {
+  const t = await (await call('/support')).text();
+  if (!t.includes('https://buymeacoffee.com/nexxbuild')) throw new Error('no donation link');
+  if (!/rel="noopener noreferrer"/.test(t)) throw new Error('external links lack rel=noopener noreferrer');
+  if (!t.includes('/support/buymeacoffee-qr.png')) throw new Error('QR image is not on the page');
+  const qr = await call('/support/buymeacoffee-qr.png');
+  if (qr.status !== 200 || !/image[/]png/.test(qr.headers.get('content-type') ?? '')) throw new Error('QR image answered ' + qr.status);
+  if ((await qr.arrayBuffer()).byteLength < 20000) throw new Error('QR image looks too small to scan');
+  if ((t.match(/Coming soon/g) ?? []).length < 2) throw new Error('memberships and shop should say coming soon');
+  const visible = t.split('<script').map((part, i) => (i === 0 ? part : part.slice(part.indexOf('</script>') + 9))).join('');
+  if (/[$] ?[0-9]/.test(visible)) throw new Error('a price appears on the page');
+  if (!/rel="canonical" href="[^"]*[/]support"/.test(t) || /noindex/.test(t)) throw new Error('support page canonical or indexability wrong');
+});
+check('rate limits cannot be dodged by forging X-Forwarded-For (the proxy-set X-Real-IP decides)', async () => {
+  const codes = [];
+  const realIp = '198.18.' + Math.floor(Math.random() * 250) + '.' + Math.floor(Math.random() * 250);
+  for (let i = 0; i < 6; i++) codes.push((await call('/api/contact', { method: 'POST', headers: { origin: base, 'content-type': 'application/json', 'x-real-ip': realIp, 'x-forwarded-for': '10.0.0.' + (i + 1) }, body: JSON.stringify({ name: '', email: 'x', subject: '', message: '', website: '', t: '' }) })).status);
+  if (codes.every((c) => c === 503)) skip('the form is off on this server');
+  if (codes.indexOf(429) !== 5) throw new Error('forged forwarded addresses gave separate buckets: ' + codes.join(','));
+});
+
 // ---------- brute force (last: it uses up a limit) ----------
 check('sign-in: repeated requests for one address are rate limited', async () => {
   const email = `limit-${Date.now()}@example.org`;
