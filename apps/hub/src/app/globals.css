@@ -51,20 +51,10 @@ html, body { height: 100%; overflow: hidden; }
 /* Hover only where a real pointer exists, so a tapped row never stays tinted on a touch screen (same idea as Keel hover-fine). */
 @custom-variant hover-fine { @media (hover: hover) and (pointer: fine) { &:hover { @slot; } } }
 
-/* Liquid glass for the phone drawer: translucent, blurred and saturated, with a bright inset rim instead of a shadow. */
-.glass-panel {
-  background: color-mix(in oklab, color-mix(in oklab, var(--text-primary) 9%, var(--panel)) 40%, transparent);
-  -webkit-backdrop-filter: blur(28px) saturate(1.7);
-  backdrop-filter: blur(28px) saturate(1.7);
-  border: 1px solid color-mix(in oklab, var(--text-primary) 16%, transparent);
-  box-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--text-primary) 22%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--text-primary) 5%, transparent);
+/* Liquid glass is the scrim a popup creates behind it (the layer over the page), not the popup panel itself. */
+.glass-scrim {
+  background: color-mix(in oklab, var(--text-primary) 8%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
 }
-/* Every popup surface gets the same glass, including ones from ported components we do not edit: dialogs, menus, listboxes, tooltips. */
-[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"] {
-  background: color-mix(in oklab, color-mix(in oklab, var(--text-primary) 9%, var(--panel)) 40%, transparent) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(1.7);
-  backdrop-filter: blur(28px) saturate(1.7);
-  border: 1px solid color-mix(in oklab, var(--text-primary) 16%, transparent) !important;
-  box-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--text-primary) 22%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--text-primary) 5%, transparent) !important;
-}
-.glass-panel .border-border { border-color: color-mix(in oklab, var(--text-primary) 12%, transparent); }
+.popup-panel { background: var(--panel); border: 1px solid var(--border); }

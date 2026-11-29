@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { catalog } from '@hub/registry';
 import { site } from '@/site.config';
 
-const PAGES = ['', '/components', '/collections', '/themes', '/references', '/mcp', '/about', '/projects', '/contact'];
+const PAGES = ['', '/components', '/collections', '/notes', '/themes', '/references', '/mcp', '/about', '/projects', '/contact'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

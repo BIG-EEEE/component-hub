@@ -74,7 +74,7 @@ export function ProfileMenu({ dark, onToggleTheme }: { dark: boolean; onToggleTh
         <Avatar size={36} />
       </button>
       {open && (
-        <div role="menu" aria-label="Profile" className="absolute right-0 top-[calc(100%+10px)] z-30 w-[300px] rounded-[22px] p-2">
+        <div role="menu" aria-label="Profile" className="popup-panel absolute right-0 top-[calc(100%+10px)] z-30 w-[300px] rounded-[22px] p-2">
           <div className="mb-1 flex items-center justify-between gap-3 rounded-2xl border border-border/60 px-4 py-3.5">
             <div className="min-w-0">
               <p className="truncate text-[16px] font-semibold leading-tight">{site.owner}</p>

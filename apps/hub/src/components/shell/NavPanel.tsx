@@ -1,5 +1,5 @@
 'use client';
-import { Bookmark, Briefcase, Cable, ChevronDown, CircleUser, House, Mail, PanelLeft, Palette, Shapes, Telescope, X } from 'lucide-react';
+import { Bookmark, Briefcase, Cable, ChevronDown, CircleUser, House, Mail, NotebookPen, PanelLeft, Palette, Shapes, Telescope, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState, type ReactNode } from 'react';
@@ -83,6 +83,7 @@ function Nav({ sources, categories, collapsed, onNavigate }: { sources: SourceCo
 
       {!collapsed ? <p className="mt-4 px-2.5 pb-1 text-[12px] text-text-muted">Resources</p> : <div className="mx-2.5 my-2 h-px bg-border" />}
       {flat('/collections', <Bookmark strokeWidth={1.6} />, 'Collections', path === '/collections')}
+      {flat('/notes', <NotebookPen strokeWidth={1.6} />, 'Notes', path === '/notes')}
       {flat('/themes', <Palette strokeWidth={1.6} />, 'Themes', path === '/themes')}
       {flat('/references', <Telescope strokeWidth={1.6} />, 'References', path === '/references')}
       {flat('/mcp', <Cable strokeWidth={1.6} />, 'MCP server', path === '/mcp')}
