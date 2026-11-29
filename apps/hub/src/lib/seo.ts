@@ -7,14 +7,18 @@ import { site } from '@/site.config';
 /** An absolute URL on this site for a path like "/components". No trailing slash, so each page has one address. */
 export const absolute = (path: string): string => site.url.replace(/\/+$/, '') + (path === '/' ? '' : path);
 
+/** The link-preview image (app/opengraph-image.tsx). Pages that set their own openGraph replace the file-based image, so every page names it here. */
+const SHARE_IMAGE = { url: '/opengraph-image', width: 1200, height: 630 };
+export const shareImage = (alt: string) => ({ ...SHARE_IMAGE, url: absolute(SHARE_IMAGE.url), alt });
+
 /** Metadata for a public page: canonical, Open Graph and Twitter built from the same title and description. */
 export function pageMeta(o: { title: string; description: string; path: string }): Metadata {
   return {
     title: o.title,
     description: o.description,
     alternates: { canonical: absolute(o.path) },
-    openGraph: { type: 'website', url: absolute(o.path), siteName: site.name, title: o.title, description: o.description },
-    twitter: { card: 'summary_large_image', title: o.title, description: o.description },
+    openGraph: { type: 'website', url: absolute(o.path), siteName: site.name, title: o.title, description: o.description, images: [shareImage(o.title)] },
+    twitter: { card: 'summary_large_image', title: o.title, description: o.description, images: [absolute('/opengraph-image')] },
   };
 }
 

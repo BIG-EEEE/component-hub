@@ -5,7 +5,7 @@ import Script from 'next/script';
 import { cookies } from 'next/headers';
 import './globals.css';
 import { site } from '@/site.config';
-import { ldJson, organizationLd, websiteLd } from '@/lib/seo';
+import { absolute, ldJson, organizationLd, shareImage, websiteLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   title: { default: site.name, template: `%s · ${site.name}` },
   description: site.tagline,
-  openGraph: { type: 'website', siteName: site.name, title: site.name, description: site.tagline },
-  twitter: { card: 'summary_large_image', title: site.name, description: site.tagline },
+  openGraph: { type: 'website', siteName: site.name, title: site.name, description: site.tagline, images: [shareImage(site.name)] },
+  twitter: { card: 'summary_large_image', title: site.name, description: site.tagline, images: [absolute('/opengraph-image')] },
 };
 
 // Zoom stays allowed (accessibility); the page stops widening because fields are 16px on touch screens, see globals.css.
