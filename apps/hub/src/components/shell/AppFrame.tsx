@@ -31,7 +31,7 @@ export function AppFrame({ sources, categories, palette, children }: { sources: 
   }, []);
 
   return (
-    <div className="flex h-dvh gap-3 p-2 md:p-3">
+    <div className="flex min-h-dvh gap-3 md:h-dvh md:p-3">
       <aside
         className="hidden shrink-0 overflow-hidden rounded-xl border border-border bg-panel transition-[width] duration-200 ease-out md:block motion-reduce:transition-none"
         style={{ width: collapsed ? COLLAPSED : EXPANDED }}
@@ -48,10 +48,10 @@ export function AppFrame({ sources, categories, palette, children }: { sources: 
         </div>
       )}
 
-      <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-panel">
+      <div className="relative flex min-w-0 flex-1 flex-col bg-panel md:overflow-hidden md:rounded-xl md:border md:border-border">
         <TopActions onMenu={() => setMobileOpen(true)} />
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <main className="mx-auto w-full max-w-[1240px] px-5 pb-12 pt-3 md:px-8">{children}</main>
+        <div className="md:min-h-0 md:flex-1 md:overflow-y-auto">
+          <main className="mx-auto w-full max-w-[1240px] px-4 pb-12 pt-3 md:px-8">{children}</main>
         </div>
       </div>
       <CommandPalette items={palette} />

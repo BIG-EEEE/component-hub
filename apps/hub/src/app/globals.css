@@ -65,7 +65,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 button, a, [role="button"], input, textarea, select { touch-action: manipulation; }
 
 /* The page never scrolls; the main panel does (Keel AI shell). */
-html, body { height: 100%; overflow: hidden; }
+/* Desktop keeps the fixed two-panel shell. On phones the page is an ordinary document: Safari then collapses its toolbar and scrolls
+   smoothly, which an inner scroll panel sized in dvh does not (the toolbar resizes it and the page flickers). */
+@media (min-width: 768px) { html, body { height: 100%; overflow: hidden; } }
+html, body { overflow-x: clip; }
 
 /* Syntax highlighting (shiki, dual theme): colours come from CSS variables so light and dark switch with the page. */
 .code-block pre.shiki { margin: 0; padding: 1rem; background: transparent !important; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; overflow-x: auto; }

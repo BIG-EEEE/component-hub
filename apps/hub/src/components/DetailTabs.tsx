@@ -116,7 +116,7 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
       <Segmented label="View" value={tab} onChange={setTab} options={[{ id: 'preview', label: 'Preview' }, { id: 'usage', label: 'Usage' }, { id: 'code', label: 'Code' }, { id: 'install', label: 'Installation' }]} />
       <div className="mt-4">
         {tab === 'preview' && (
-          <div className="rounded-2xl border border-border bg-stage sm:overflow-hidden">
+          <div className="overflow-hidden rounded-2xl border border-border bg-stage">
             <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2">
               <Segmented label="Viewport" value={vp} onChange={setVp} options={[
                 { id: 'full', aria: 'Full width', label: <Monitor size={15} strokeWidth={1.6} /> },
@@ -132,7 +132,7 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
                 </button>
               </div>
             </div>
-            <div className="flex min-h-[380px] justify-center p-3 sm:p-6">
+            <div className="flex min-h-[380px] justify-center overflow-x-auto px-0 py-6 sm:p-6">
               {page ? (
                 <div className="fixed inset-0 z-[60] bg-stage" role="region" aria-label="Component on the full page">
                   <div key={run} className="relative grid size-full place-items-center overflow-auto p-6"><Preview slug={slug} /></div>
@@ -141,7 +141,7 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
                   </button>
                 </div>
               ) : vp === 'full' && !FRAMED.has(slug) ? (
-                <div key={run} className="relative grid min-h-[340px] w-full place-items-center"><Preview slug={slug} /></div>
+                <div key={run} className="relative grid min-h-[340px] w-max min-w-full place-items-center"><Preview slug={slug} /></div>
               ) : (
                 <iframe
                   key={vp + run}

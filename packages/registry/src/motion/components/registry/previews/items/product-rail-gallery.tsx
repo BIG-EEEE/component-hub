@@ -1,4 +1,5 @@
 'use client';
+import { useEffect } from 'react';
 import { ClothingRailHero, type RailGarment } from '../../../ui/ProductRailGallery';
 
 // Photos are the site owner's own hoodies, cut out and placed on one shared canvas per piece (public/clothes in the hub).
@@ -13,6 +14,15 @@ const ITEMS: RailGarment[] = [
 ];
 
 export default function Preview() {
+  // Load and decode every front and back photo up front, so turning a piece never shows a photo that is still arriving.
+  useEffect(() => {
+    for (const item of ITEMS) for (const src of [item.image, item.backImage]) {
+      if (!src) continue;
+      const img = new Image();
+      img.src = src;
+      img.decode?.().catch(() => {});
+    }
+  }, []);
   return (
     <div className="w-full">
       <ClothingRailHero items={ITEMS} eyebrow="New season" heading="Hoodies" caption="Brush along the rail, slide a hanger, lift a piece to see the back." autoplay className="rounded-[2rem]" />
