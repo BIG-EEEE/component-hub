@@ -24,15 +24,14 @@ export function TopActions({ onMenu }: { onMenu: () => void }) {
       <button type="button" onClick={onMenu} aria-label="Open navigation" className="press grid size-9 place-items-center rounded-lg text-text-muted hover-fine:bg-surface-hover md:invisible">
         <PanelLeft size={20} strokeWidth={1.6} />
       </button>
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 flex-1 items-center justify-end gap-2 pl-2">
         <button type="button" onClick={() => window.dispatchEvent(new Event('open-palette'))} aria-label="Search components and pages"
-          className="press mr-1 hidden h-9 w-[240px] items-center gap-2 rounded-full border border-border px-3.5 text-left text-[14px] text-text-muted outline-none hover-fine:border-border-hover hover-fine:text-text-secondary sm:flex lg:w-[320px]">
+          className="press mr-1 flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-border px-3.5 text-left text-[14px] text-text-muted outline-none hover-fine:border-border-hover hover-fine:text-text-secondary sm:h-9 sm:w-[240px] sm:flex-none lg:w-[320px]">
           <Search size={16} strokeWidth={1.6} aria-hidden />
           <span className="flex-1 truncate">Search components, pages…</span>
           <kbd className="tnum rounded-md border border-border px-1.5 py-px font-mono text-[11px] text-text-muted max-lg:hidden">Ctrl K</kbd>
         </button>
-        <span className="sm:hidden"><RoundButton label="Search" onClick={() => window.dispatchEvent(new Event('open-palette'))}><Search size={17} strokeWidth={1.6} /></RoundButton></span>
-        <RoundButton label="GitHub" href={site.github}><GithubIcon /></RoundButton>
+        <span className="max-sm:hidden"><RoundButton label="GitHub" href={site.github}><GithubIcon /></RoundButton></span>
         <ThemeToggle />
         <ProfileMenu dark={dark} onToggleTheme={toggle} />
       </div>

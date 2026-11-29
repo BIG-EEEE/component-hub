@@ -44,6 +44,23 @@
 @media (pointer: coarse) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select { font-size: 16px !important; }
 }
+/* Product Rail detail view (a portal on <body>), tuned for phones without touching the ported file.
+   1) Its content was taller than what Safari leaves visible, so Front / Back sat under the floating toolbar: size to the dynamic viewport and keep clear of the bar.
+   2) A backdrop blur behind a 3D flip makes WebKit flicker: on touch screens the scrim is a plain tint, and the faces get their own layer.
+   3) Front / Back are real 44px targets. */
+@media (max-width: 767px) {
+  body > [role="dialog"]:has(.aspect-\[200\/310\]) { height: 100dvh; align-items: flex-start; padding-bottom: calc(env(safe-area-inset-bottom) + 104px); }
+  body > [role="dialog"]:has(.aspect-\[200\/310\]) .aspect-\[200\/310\] { height: min(35dvh, 340px); }
+  body > [role="dialog"]:has(.aspect-\[200\/310\]) .max-w-5xl { gap: 14px; padding-top: 32px; }
+}
+@media (hover: none) {
+  body > [role="dialog"]:has(.aspect-\[200\/310\]) .backdrop-blur-xl { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in oklab, var(--bg) 96%, transparent); }
+  body > [role="dialog"]:has(.aspect-\[200\/310\]) .\[backface-visibility\:hidden\] { -webkit-backface-visibility: hidden; will-change: transform; }
+}
+body > [role="dialog"]:has(.aspect-\[200\/310\]) [role="group"] button { min-height: 44px; min-width: 64px; padding-inline: 8px; }
+
+/* In shadcn, "accent" is the hover fill; in the hub it is the near-black brand colour. Demos built on shadcn primitives get shadcn's meaning inside this scope. */
+.shadcn-scope { --accent: var(--surface-hover); }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 button, a, [role="button"], input, textarea, select { touch-action: manipulation; }
 

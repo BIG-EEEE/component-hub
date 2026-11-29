@@ -4,51 +4,20 @@ import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { previews } from '@hub/registry/previews';
 import { bySlug } from '@hub/registry';
 
-// Demos were written for frames of different sizes. In `fit` mode each one is laid out on a fixed virtual canvas,
-// then measured and scaled to fill the stage and centred, so nothing clips and nothing is left tiny.
-const CANVAS_W = 560;
-const CANVAS_H = 360;
-const PAD = 22;
-const MIN = 0.3;
-const MAX = 1.2;
-
-type Fit = { k: number; tx: number; ty: number };
-
-// Demos made of very wide, spinning or full-bleed pieces cannot be measured sensibly. They get a fixed, centred scale.
-/** Full-page heroes are laid out on a bigger virtual canvas so the whole page shows in the card. */
-const BIG: Record<string, [number, number]> = { 'face-morph-hero': [1280, 800], 'ink-orbit-pricing': [1200, 760] };
-const FIXED: Record<string, number> = { marquee: 0.55, 'border-beam': 0.95, 'animated-gradient-text': 0.85, meteors: 0.6, 'avatar-circles': 1, 'spinning-text': 0.8, globe: 0.55, 'product-rail-gallery': 0.4, 'face-morph-hero': 0.17, 'ink-orbit-pricing': 0.24 };
-
-/** Union of what is actually drawn inside the canvas, in unscaled canvas units. Fixed overlays and invisible nodes are ignored. */
-function measure(canvas: HTMLElement, k: number) {
-  const cr = canvas.getBoundingClientRect();
-  let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
-  canvas.querySelectorAll<HTMLElement>('*').forEach((el) => {
-    const cs = getComputedStyle(el);
-    if (cs.position === 'fixed' || cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) < 0.05) return;
-    const rc = el.getBoundingClientRect();
-    if (rc.width < 2 || rc.height < 2) return;
-    // an element that merely fills the canvas is a container, not content
-    if (rc.width >= cr.width - 2 && rc.height >= cr.height - 2) return;
-    const L = Math.max(rc.left, cr.left), T = Math.max(rc.top, cr.top), R = Math.min(rc.right, cr.right), B = Math.min(rc.bottom, cr.bottom);
-    if (R - L < 2 || B - T < 2) return;
-    l = Math.min(l, (L - cr.left) / k); t = Math.min(t, (T - cr.top) / k);
-    r = Math.max(r, (R - cr.left) / k); b = Math.max(b, (B - cr.top) / k);
-  });
-  if (!isFinite(l)) return null;
-  return { l, t, r, b };
-}
+// Components are shown at their real size, exactly as they are on their own site: no scaling, no measuring, no re-centring.
+// Scaling a demo breaks everything that measures itself (animated beams, orbits, anything with getBoundingClientRect).
+// Full-page sections cannot fit a card at real size, so those render in a frame as wide as the card and respond like they would on a phone.
+const FRAMED_IN_CARD = new Set(['face-morph-hero', 'ink-orbit-pricing', 'product-rail-gallery']);
+/** Magic UI's own demos for these use shadcn's button, card, input and tooltip. */
+const SHADCN_DEMOS = new Set(['border-beam', 'dock', 'magic-card', 'shine-border']);
 
 /** Mounts a ported component only when it scrolls into view, so a grid of live demos stays light. */
 export function Preview({ slug, className = '', fit = false, hovered, autoplay = false }: { slug: string; className?: string; fit?: boolean; hovered?: boolean; autoplay?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   const [hoverSelf, setHoverSelf] = useState(false);
-  const [cw, ch] = BIG[slug] ?? [CANVAS_W, CANVAS_H];
   const [visible, setVisible] = useState(false);
   const [auto, setAuto] = useState(false);
-  const [f, setF] = useState<Fit>({ k: 0.7, tx: 0, ty: 0 });
 
   useEffect(() => {
     const el = host.current; if (!el) return;
@@ -67,6 +36,15 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
     return () => { clearTimeout(t); setAuto(false); };
   }, [autoplay, visible, seen]);
 
+  // Hover on a phone: a tap turns it on and it stays on until the next tap elsewhere, like the sticky hover on iOS.
+  // (pointerleave fires the moment a finger lifts, which made demos close again unless you held your finger down.)
+  useEffect(() => {
+    if (!hoverSelf) return;
+    const away = (e: PointerEvent) => { if (e.pointerType !== 'mouse' && !host.current?.contains(e.target as Node)) setHoverSelf(false); };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [hoverSelf]);
+
   /** easyui demos receive their catalog entry as a prop; some read its id. */
   const meta = useMemo(() => {
     const c = bySlug(slug);
@@ -78,51 +56,54 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
     return dynamic(load, { ssr: false, loading: () => <Skeleton /> });
   }, [slug]);
 
-  // measure after the demo has mounted and settled, then once more after its intro motion
+  // A card shows a component at its real size. Only when the component is bigger than the card is it scaled down to fit, never up,
+  // and the amount comes from the component's own layout size (offset/scroll), not from measuring its children.
+  const inner = useRef<HTMLDivElement>(null);
+  const [k, setK] = useState(1);
   useEffect(() => {
-    if (!fit || !seen) return;
-    if (FIXED[slug]) { setF({ k: FIXED[slug], tx: 0, ty: 0 }); return; }
-    const stage = host.current, cv = canvas.current;
-    if (!stage || !cv) return;
-    let current = 0.7;
+    if (!fit || !seen || FRAMED_IN_CARD.has(slug)) return;
+    const stage = host.current;
     const run = () => {
-      const sr = stage.getBoundingClientRect();
-      const box = measure(cv, current);
-      if (!box || sr.width < 20) return;
-      const bw = Math.max(box.r - box.l, 24), bh = Math.max(box.b - box.t, 24);
-      const k = Math.min(MAX, Math.max(MIN, Math.min((sr.width - PAD * 2) / bw, (sr.height - PAD * 2) / bh)));
-      const ox = (box.l + box.r) / 2 - cw / 2, oy = (box.t + box.b) / 2 - ch / 2;
-      const next = { k, tx: -k * ox, ty: -k * oy };
-      if (Math.abs(next.k - current) / current > 0.04 || Math.abs(next.tx) > 1 || Math.abs(next.ty) > 1) { current = k; setF(next); }
+      const root = inner.current?.firstElementChild as HTMLElement | null;
+      if (!stage || !root) return;
+      const w = Math.max(root.offsetWidth, root.scrollWidth), h = Math.max(root.offsetHeight, root.scrollHeight);
+      if (w < 8 || h < 8) return;
+      const next = Math.min(1, Math.max(0.55, Math.min((stage.clientWidth - 8) / w, (stage.clientHeight - 8) / h)));
+      setK((prev) => (Math.abs(prev - next) > 0.02 ? next : prev));
     };
-    const ids = [window.setTimeout(run, 900), window.setTimeout(run, 3200)];
-    const ro = new ResizeObserver(() => run());
-    ro.observe(stage);
+    const ids = [window.setTimeout(run, 700), window.setTimeout(run, 2600)];
+    const ro = new ResizeObserver(run);
+    if (stage) ro.observe(stage);
     return () => { ids.forEach(clearTimeout); ro.disconnect(); };
   }, [fit, seen, slug]);
+
+  if (SHADCN_DEMOS.has(slug)) className += ' shadcn-scope';
+  const handlers = {
+    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setHoverSelf(true); },
+    onPointerLeave: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setHoverSelf(false); },
+    onPointerDown: (e: React.PointerEvent) => { if (e.pointerType !== 'mouse') setHoverSelf(true); },
+  };
+
+  if (fit && FRAMED_IN_CARD.has(slug)) {
+    return (
+      <div ref={host} className={'absolute inset-0 overflow-hidden ' + className}>
+        {seen && <iframe title={meta.name + ' preview'} src={'/preview/' + slug} loading="lazy" tabIndex={-1} aria-hidden className="pointer-events-none size-full border-0" />}
+      </div>
+    );
+  }
 
   const demo = seen && Cmp ? <Cmp component={meta} isHovered={(hovered ?? hoverSelf) || auto} isInViewport /> : <Skeleton />;
 
   if (!fit) {
     return (
-      <div ref={host} className={'relative size-full ' + className} onPointerEnter={() => setHoverSelf(true)} onPointerLeave={() => setHoverSelf(false)}>
+      <div ref={host} className={'relative flex size-full items-center justify-center ' + className} {...handlers}>
         {demo}
       </div>
     );
   }
   return (
-    <div ref={host} className={'absolute inset-0 overflow-hidden ' + className} onPointerEnter={() => setHoverSelf(true)} onPointerLeave={() => setHoverSelf(false)}>
-      <div
-        ref={canvas}
-        className="absolute left-1/2 top-1/2 grid place-items-center"
-        style={{
-          width: cw, height: ch, marginLeft: -cw / 2, marginTop: -ch / 2,
-          transform: `translate(${f.tx}px, ${f.ty}px) scale(${f.k})`, transformOrigin: 'center',
-          transition: 'transform 260ms cubic-bezier(0.23, 1, 0.32, 1)',
-        }}
-      >
-        <div className="relative grid size-full place-items-center">{demo}</div>
-      </div>
+    <div ref={host} className={'absolute inset-0 overflow-hidden ' + className} {...handlers}>
+      <div ref={inner} className="relative flex size-full items-center justify-center" style={k < 1 ? { transform: `scale(${k})` } : undefined}>{demo}</div>
     </div>
   );
 }

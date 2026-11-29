@@ -99,4 +99,6 @@
 /* Panels and cards, after Keel AI: the page ground carries floating panels, panels carry cards. Neutral, no brand colour. */
 :root { --panel: #FFFFFF; --card: #FBFBFB; --card-border: #DDDDE1; }
 .dark { --panel: #101012; --card: #141416; --card-border: #2E2E33; }
+/* Names the shadcn primitives (button, card, input, tooltip) expect, mapped onto the hub's neutral tokens. Magic UI's real demos use them. */
+@theme inline { --color-primary: var(--text-primary); --color-primary-foreground: var(--bg); --color-secondary: var(--surface); --color-secondary-foreground: var(--text-primary); --color-muted: var(--surface-hover); --color-popover: var(--panel); --color-popover-foreground: var(--text-primary); --color-input: var(--border); --color-destructive: #E5484D; --color-accent-foreground: var(--text-primary); }
 @theme inline { --color-foreground: var(--text-primary); --color-muted-foreground: var(--text-muted); --color-card-foreground: var(--text-primary); --color-ring: var(--signal); --color-panel: var(--panel); --color-card: var(--card); --color-card-border: var(--card-border); }
