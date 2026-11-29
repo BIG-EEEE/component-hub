@@ -1993,6 +1993,25 @@ export const catalog: CatalogItem[] = [
     "credit": "By kokonutUI (MIT). Source: https://github.com/kokonut-labs/kokonutui. Also on 21st.dev: https://21st.dev/@kokonutd/components/morph-popover"
   },
   {
+    "slug": "glass-folder-cards",
+    "source": "21st",
+    "title": "Glass Folder Cards",
+    "description": "Frosted-glass folders that assemble on scroll, lean toward the pointer, open to fan out their files as clickable items, and take new files with a drop-in animation. Keyboard and menu support built in. React only, no images or fonts to ship.",
+    "category": "Cards & display",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/glass-folder-cards.tsx",
+        "target": "components/ui/glass-folder-cards.tsx"
+      }
+    ],
+    "license": "Not stated by the author",
+    "author": "kedhareswer (21st.dev)",
+    "authorUrl": "https://21st.dev/@kedhareswer",
+    "origin": "https://21st.dev/@kedhareswer/components/glass-folder-cards",
+    "credit": "By kedhareswer, copied from 21st.dev with a link back: https://21st.dev/@kedhareswer/components/glass-folder-cards. The author states no licence; included on 21st.dev’s terms."
+  },
+  {
     "slug": "stagger-ripple",
     "source": "motion",
     "title": "Stagger Ripple",

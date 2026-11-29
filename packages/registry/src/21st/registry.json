@@ -128,6 +128,23 @@
           "target": "lib/utils.ts"
         }
       ]
+    },
+    {
+      "name": "glass-folder-cards",
+      "title": "Glass Folder Cards",
+      "description": "Frosted-glass folders that assemble on scroll, lean toward the pointer, open to fan out their files as clickable items, and take new files with a drop-in animation. Keyboard and menu support built in. React only, no images or fonts to ship.",
+      "dependencies": [],
+      "credit": "By kedhareswer, copied from 21st.dev with a link back: https://21st.dev/@kedhareswer/components/glass-folder-cards. The author states no licence; included on 21st.dev’s terms.",
+      "origin": "https://21st.dev/@kedhareswer/components/glass-folder-cards",
+      "files": [
+        {
+          "path": "src/components/ui/glass-folder-cards.tsx",
+          "target": "components/ui/glass-folder-cards.tsx"
+        }
+      ],
+      "license": "Not stated by the author",
+      "author": "kedhareswer (21st.dev)",
+      "authorUrl": "https://21st.dev/@kedhareswer"
     }
   ]
 }

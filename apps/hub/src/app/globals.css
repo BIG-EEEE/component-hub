@@ -59,6 +59,15 @@
 }
 body > [role="dialog"]:has(.aspect-\[200\/310\]) [role="group"] button { min-height: 44px; min-width: 64px; padding-inline: 8px; }
 
+/* On phones code wraps instead of scrolling sideways. */
+@media (max-width: 767px) {
+  .code-block pre.shiki { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
+}
+
+/* Lists that scroll without showing a scrollbar. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
 /* In shadcn, "accent" is the hover fill; in the hub it is the near-black brand colour. Demos built on shadcn primitives get shadcn's meaning inside this scope. */
 .shadcn-scope { --accent: var(--surface-hover); }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

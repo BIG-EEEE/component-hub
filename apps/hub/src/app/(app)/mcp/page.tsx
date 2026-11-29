@@ -39,7 +39,7 @@ export default function McpPage() {
       <section className="mb-10">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-[16px] font-medium tracking-[-0.01em]">Connect your agent</h2>
-          <span className="hidden items-center gap-2 text-[12px] text-text-muted sm:flex"><code className="font-mono">{url}</code><CopyButton text={url} /></span>
+          <span className="hidden items-center gap-2 text-[12px] text-text-muted sm:flex"><code className="font-mono">{url}</code><CopyButton text={url} iconOnly /></span>
         </div>
         <McpClients url={url} />
       </section>
@@ -51,7 +51,7 @@ export default function McpPage() {
           {prompts.map((p) => (
             <li key={p} className="flex items-start justify-between gap-3 rounded-2xl border border-border bg-surface p-4">
               <p className="text-[14px] leading-relaxed text-text-secondary">{p}</p>
-              <CopyButton text={p} />
+              <CopyButton text={p} iconOnly />
             </li>
           ))}
         </ul>

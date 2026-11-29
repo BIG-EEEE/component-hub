@@ -60,7 +60,7 @@ function CodeBlock({ files }: { files: F[] }) {
 function Cmd({ text }: { text: string }) {
   return (
     <div className="flex items-center justify-between gap-3 rounded-xl bg-stage px-4 py-3">
-      <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-[12.5px] text-text-secondary">{text}</code>
+      <code className="min-w-0 whitespace-normal break-all font-mono text-[12.5px] text-text-secondary md:overflow-x-auto md:whitespace-nowrap md:break-normal">{text}</code>
       <CopyButton text={text} />
     </div>
   );

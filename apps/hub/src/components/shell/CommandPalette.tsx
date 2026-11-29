@@ -36,7 +36,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
   return (
     <div className="fixed inset-0 z-50 grid place-items-start justify-center glass-scrim px-4 pt-[14vh]" onMouseDown={() => setOpen(false)}>
       <div role="dialog" aria-label="Search" onMouseDown={(e) => e.stopPropagation()}
-        className="w-full max-w-[560px] popup-panel overflow-hidden rounded-2xl">
+        className="w-[min(720px,calc(100vw-2rem))] popup-panel overflow-hidden rounded-2xl">
         <div className="flex items-center gap-2.5 border-b border-border px-4">
           <Search size={16} className="text-text-muted" strokeWidth={1.6} />
           <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search components, pages…"
@@ -48,7 +48,7 @@ export function CommandPalette({ items }: { items: PaletteItem[] }) {
             className="h-12 flex-1 bg-transparent text-[14px] outline-none placeholder:text-text-subtle" />
           <kbd className="mono-label rounded border border-border px-1.5 py-0.5">esc</kbd>
         </div>
-        <ul className="max-h-[340px] overflow-auto p-1.5">
+        <ul className="no-scrollbar max-h-[min(460px,60dvh)] overflow-y-auto p-1.5">
           {results.length === 0 && <li className="px-3 py-8 text-center text-[13px] text-text-muted">Nothing matches “{q}”.</li>}
           {results.map((r, n) => (
             <li key={r.id}>

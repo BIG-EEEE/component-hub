@@ -82,6 +82,7 @@ export const previews: Record<string, () => Promise<{ default: ComponentType<any
   'status-island': () => import('./21st/components/registry/previews/items/status-island'),
   'receipt-printer': () => import('./21st/components/registry/previews/items/receipt-printer'),
   'morph-popover': () => import('./21st/components/registry/previews/items/morph-popover'),
+  'glass-folder-cards': () => import('./21st/components/registry/previews/items/glass-folder-cards'),
   'stagger-ripple': () => import('./motion/components/registry/previews/items/stagger-ripple'),
   'wire-globe': () => import('./motion/components/registry/previews/items/wire-globe'),
   'particle-burst': () => import('./motion/components/registry/previews/items/particle-burst'),

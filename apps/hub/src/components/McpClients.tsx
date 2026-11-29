@@ -27,7 +27,7 @@ export function McpClients({ url }: { url: string }) {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-card-border bg-card">
-      <div role="tablist" aria-label="Coding agent" className="flex gap-1 overflow-x-auto border-b border-border p-2 [scrollbar-width:none]">
+      <div role="tablist" aria-label="Coding agent" className="flex flex-wrap gap-1 border-b border-border p-2">
         {clients.map((x) => (
           <button key={x.id} role="tab" type="button" aria-selected={x.id === id} onClick={() => setId(x.id)}
             className={cn('press inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-signal', x.id === id ? 'bg-surface-hover font-medium text-text-primary' : 'text-text-muted hover-fine:text-text-primary')}>
@@ -48,9 +48,9 @@ export function McpClients({ url }: { url: string }) {
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] font-medium">{s.t}</p>
                 {s.code && (
-                  <div className="mt-2 rounded-xl bg-stage">
-                    <div className="flex items-center justify-between px-3 pt-2"><span className="mono-label">{s.lang}</span><CopyButton text={s.code} /></div>
-                    <pre className="overflow-x-auto px-3 pb-3 pt-1 font-mono text-[12px] leading-relaxed text-text-secondary">{s.code}</pre>
+                  <div className="mt-3 rounded-2xl bg-stage">
+                    <div className="flex items-center justify-between px-4 pt-3"><span className="mono-label">{s.lang}</span><CopyButton text={s.code} iconOnly /></div>
+                    <pre className="min-h-16 whitespace-pre-wrap break-words px-4 pb-5 pt-3 font-mono text-[13px] leading-7 text-text-secondary md:overflow-x-auto md:whitespace-pre md:break-normal">{s.code}</pre>
                   </div>
                 )}
               </div>

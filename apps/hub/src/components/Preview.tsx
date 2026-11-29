@@ -62,6 +62,8 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
   // and the amount comes from the component's own layout size (offset/scroll), not from measuring its children.
   const inner = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(1);
+  // text-reveal is driven by the page's scroll and is taller than any card, so it fills and crops like a background.
+  const fills = bySlug(slug)?.category === 'Backgrounds' || slug === 'animated-beam' || slug === 'text-reveal';
   useEffect(() => {
     if (!fit || !seen || FRAMED_IN_CARD.has(slug)) return;
     const stage = host.current;
@@ -71,16 +73,27 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
       // The component's own box, not what spills out of it: a clipped background with oversized text is still as wide as its box.
       const w = root.offsetWidth, h = root.offsetHeight;
       if (w < 8 || h < 8) return;
-      // Only a component that is wider than the card is scaled, and never below 0.55. Height never scales: a background or hero that is
-      // taller than the card fills it and is cropped, as it is on its own site.
-      const next = Math.min(1, Math.max(0.55, (stage.clientWidth - 8) / w));
+      // A component is shown whole: if it is bigger than the card it is scaled down to fit, never up, never below 0.4.
+      // Backgrounds fill the card and are cropped, as they are on their own site, and the beam draws from measured positions, so those never scale.
+      const sw = stage.clientWidth, sh = stage.clientHeight;
+      const fitW = w <= sw + 2 ? 1 : (sw - 8) / w, fitH = h <= sh + 2 ? 1 : (sh - 8) / h;
+      const next = fills ? 1 : Math.min(1, Math.max(0.3, Math.min(fitW, fitH)));
       setK((prev) => (Math.abs(prev - next) > 0.02 ? next : prev));
     };
-    const ids = [window.setTimeout(run, 700), window.setTimeout(run, 2600)];
+    // Measure after mount and again as the component settles; many animate in or load their content late.
+    // The component's own box is watched too (offset sizes ignore the scale we apply, so there is no feedback loop).
     const ro = new ResizeObserver(run);
     if (stage) ro.observe(stage);
-    return () => { ids.forEach(clearTimeout); ro.disconnect(); };
-  }, [fit, seen, slug]);
+    // The first child is a placeholder until the demo loads, so keep looking for the real root, and keep watching it.
+    let watched: Element | null = null, ticks = 0;
+    const watch = window.setInterval(() => {
+      const root = inner.current?.firstElementChild ?? null;
+      if (root && root !== watched) { if (watched) ro.unobserve(watched); ro.observe(root); watched = root; }
+      run();
+      if (++ticks > 20) window.clearInterval(watch);
+    }, 600);
+    return () => { window.clearInterval(watch); ro.disconnect(); };
+  }, [fit, seen, slug, fills]);
 
   if (SHADCN_DEMOS.has(slug)) className += ' shadcn-scope';
   const handlers = {

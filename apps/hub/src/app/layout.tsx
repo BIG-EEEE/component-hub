@@ -26,7 +26,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const light = (await cookies()).get('theme')?.value === 'light';
   return (
     <html lang="en" className={`${light ? '' : 'dark '}${GeistSans.variable} ${GeistMono.variable}`} style={{ colorScheme: light ? 'light' : 'dark' }} suppressHydrationWarning>
-      <body>
+      {/* Browser extensions such as Grammarly add attributes to <body> before React loads, which logs a hydration warning. */}
+      <body suppressHydrationWarning>
         <Script id="theme-init" strategy="beforeInteractive">{migrate}</Script>
         {children}
       </body>
