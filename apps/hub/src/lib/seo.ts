@@ -76,4 +76,4 @@ export const componentLd = (c: CatalogItem) => ({
 });
 
 /** Every public page that belongs in the sitemap. */
-export const PUBLIC_PAGES = ['', '/components', '/collections', '/themes', '/references', '/mcp', '/about', '/projects', '/guides', '/contact', '/submit', '/privacy'] as const;
+export const PUBLIC_PAGES = ['', '/components', '/collections', '/themes', '/references', '/mcp', '/about', '/projects', '/guides', '/contact', '/submit', '/support', '/privacy'] as const;

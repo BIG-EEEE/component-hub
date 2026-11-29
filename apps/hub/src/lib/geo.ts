@@ -66,6 +66,7 @@ export function llmsTxt(): string {
     `- [MCP server](${abs('/mcp')}): connect Claude Code, Cursor, Codex or Windsurf to search and install components.`,
     `- [Collections](${abs('/collections')}): save components into your own sets.`,
     `- [Add a component](${abs('/submit')}): submit a component, or ask us to generalise one.`,
+    `- [Support us](${abs('/support')}): how to help keep the library free.`,
     `- [About](${abs('/about')}): who builds this and why.`,
     '',
     '## Guides',

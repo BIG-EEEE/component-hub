@@ -10,6 +10,9 @@ export const site = {
   // Explicit setting wins; on Vercel the production address is provided at build time; otherwise local.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3100'),
   github: 'https://github.com/BIG-EEEE',
-  /** Where the "Buy us a coffee" row goes. Leave empty until a page exists: the row then shows Soon and links nowhere. */
-  support: '',
+  /**
+   * Buy Me a Coffee is the only place money is handled: NexxBuild stores no payment details. Memberships and the shop are not set up on
+   * the account yet (checked 2026-11-29), so their URLs are null and /support says "coming soon". Fill them in once they exist.
+   */
+  support: { url: 'https://buymeacoffee.com/nexxbuild', membershipUrl: null as string | null, shopUrl: null as string | null },
 } as const;

@@ -83,8 +83,7 @@ export function ProfileMenu({ dark, onToggleTheme }: { dark: boolean; onToggleTh
           <Row icon={<BadgeCheck strokeWidth={1.6} />} label="About us" href="/about" onClick={() => close()} />
           <Row icon={<FolderKanban strokeWidth={1.6} />} label="Projects" href="/projects" onClick={() => close()} />
           <Row icon={<Mail strokeWidth={1.6} />} label="Contact" href="/contact" onClick={() => close()} />
-          <Row icon={<CoffeeMark />} label="Buy us a coffee" href={site.support || undefined} external={Boolean(site.support)} disabled={!site.support}
-            chip={site.support ? <span className={chipCls}>$2</span> : <span className={chipCls}>Soon</span>} />
+          <Row icon={<CoffeeMark />} label="Buy us a coffee" href="/support" onClick={() => close()} />
           <div className="mx-2 my-1.5 h-px bg-border/70" role="separator" />
           <Row icon={<MessagesSquare strokeWidth={1.6} />} label="Community" href={site.github} external chip={<span className="grid size-6 place-items-center rounded-full bg-surface-hover text-text-secondary"><Plus size={14} strokeWidth={1.8} /></span>} />
           <Row icon={<ToggleLeft strokeWidth={1.6} />} label="Theme" onClick={(e) => onToggleTheme({ x: e.clientX, y: e.clientY })} chip={<span className={chipCls}>{dark ? "Dark" : "Light"}</span>} />
