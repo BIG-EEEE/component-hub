@@ -7,6 +7,7 @@ const EASYUI_PICKS = `activity-heatmap advanced-data-table ai-response airport-m
 const SOURCES = [
   { id: 'easyui', picks: EASYUI_PICKS, license: 'MIT', author: 'Suraj Maurya', authorUrl: 'https://github.com/Surajmaurya1', origin: (slug) => 'https://easyui.site/components/' + slug, credit: () => undefined },
   { id: 'magicui', picks: null, license: 'MIT', author: 'Magic UI', authorUrl: 'https://github.com/magicuidesign/magicui', origin: (_slug, it) => it.origin, credit: () => undefined },
+  { id: '21st', picks: null, license: 'Not stated by the author', author: 'kedhareswer (21st.dev)', authorUrl: 'https://21st.dev/@kedhareswer', origin: (_slug, it) => it.origin, credit: (it) => it.credit },
   { id: 'motion', picks: null, license: 'MIT', author: 'Component Hub', authorUrl: 'https://github.com/BIG-EEEE', origin: (_slug, it) => it.origin, credit: (it) => it.credit },
 ];
 

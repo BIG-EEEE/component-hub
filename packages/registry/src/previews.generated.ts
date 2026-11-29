@@ -76,6 +76,7 @@ export const previews: Record<string, () => Promise<{ default: ComponentType<any
   'avatar-circles': () => import('./magicui/components/registry/previews/items/avatar-circles'),
   'spinning-text': () => import('./magicui/components/registry/previews/items/spinning-text'),
   'animated-circular-progress-bar': () => import('./magicui/components/registry/previews/items/animated-circular-progress-bar'),
+  'ink-orbit-pricing': () => import('./21st/components/registry/previews/items/ink-orbit-pricing'),
   'stagger-ripple': () => import('./motion/components/registry/previews/items/stagger-ripple'),
   'wire-globe': () => import('./motion/components/registry/previews/items/wire-globe'),
   'particle-burst': () => import('./motion/components/registry/previews/items/particle-burst'),

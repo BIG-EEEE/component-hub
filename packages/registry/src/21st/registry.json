@@ -1,0 +1,19 @@
+{
+  "name": "component-hub-21st",
+  "items": [
+    {
+      "name": "ink-orbit-pricing",
+      "title": "Ink Orbit Pricing",
+      "description": "A pricing section with a monthly/yearly toggle. A sliding pill switches the period, plan prices count to the new amount, a yearly-saving line and discount chip update, and the featured plan is inverted with corner brackets. Light and dark, reduced motion respected, no dependencies.",
+      "dependencies": [],
+      "credit": "By kedhareswer, copied from 21st.dev with a link back: https://21st.dev/@kedhareswer/components/ink-orbit-pricing. The author states no licence; included on 21st.dev’s terms.",
+      "origin": "https://21st.dev/@kedhareswer/components/ink-orbit-pricing",
+      "files": [
+        {
+          "path": "src/components/ui/InkOrbitPricing.tsx",
+          "target": "components/ui/ink-orbit-pricing.tsx"
+        }
+      ]
+    }
+  ]
+}

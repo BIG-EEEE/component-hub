@@ -1,0 +1,15 @@
+21st picks: components copied from 21st.dev
+
+Each component in this folder was written by someone else and published on 21st.dev. It stays theirs.
+Each one carries its author's name and a link back to its original page, in its file header and in its catalog entry,
+as 21st.dev's terms (https://21st.dev/terms) require when a component is copied.
+
+Where the author states a licence, it is named on the component. Where the author states none, the component is
+included on 21st.dev's terms only and is removed on the author's request. Check the original page before you reuse
+one outside this site.
+
+Considered and not included (checked before adding):
+- Prompt Input by aadixc0de: the code is chatcn's (https://chatcn.dev). chatcn is free for personal and commercial use
+  but asks that its components are not repackaged as a kit, which a component library would be.
+- Pricing Toggle by sarmaasis: from Caliper UI (MIT for free parts, paid parts may not be resold as a kit). It could
+  not be confirmed that this one is a free part.

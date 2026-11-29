@@ -1853,6 +1853,25 @@ export const catalog: CatalogItem[] = [
     "origin": "https://magicui.design/docs/components/animated-circular-progress-bar"
   },
   {
+    "slug": "ink-orbit-pricing",
+    "source": "21st",
+    "title": "Ink Orbit Pricing",
+    "description": "A pricing section with a monthly/yearly toggle. A sliding pill switches the period, plan prices count to the new amount, a yearly-saving line and discount chip update, and the featured plan is inverted with corner brackets. Light and dark, reduced motion respected, no dependencies.",
+    "category": "Cards & display",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/InkOrbitPricing.tsx",
+        "target": "components/ui/ink-orbit-pricing.tsx"
+      }
+    ],
+    "license": "Not stated by the author",
+    "author": "kedhareswer (21st.dev)",
+    "authorUrl": "https://21st.dev/@kedhareswer",
+    "origin": "https://21st.dev/@kedhareswer/components/ink-orbit-pricing",
+    "credit": "By kedhareswer, copied from 21st.dev with a link back: https://21st.dev/@kedhareswer/components/ink-orbit-pricing. The author states no licence; included on 21st.dev’s terms."
+  },
+  {
     "slug": "stagger-ripple",
     "source": "motion",
     "title": "Stagger Ripple",

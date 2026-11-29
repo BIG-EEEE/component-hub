@@ -16,8 +16,8 @@ type Fit = { k: number; tx: number; ty: number };
 
 // Demos made of very wide, spinning or full-bleed pieces cannot be measured sensibly. They get a fixed, centred scale.
 /** Full-page heroes are laid out on a bigger virtual canvas so the whole page shows in the card. */
-const BIG: Record<string, [number, number]> = { 'face-morph-hero': [1280, 800] };
-const FIXED: Record<string, number> = { marquee: 0.55, 'border-beam': 0.95, 'animated-gradient-text': 0.85, meteors: 0.6, 'avatar-circles': 1, 'spinning-text': 0.8, globe: 0.55, 'product-rail-gallery': 0.4, 'face-morph-hero': 0.17 };
+const BIG: Record<string, [number, number]> = { 'face-morph-hero': [1280, 800], 'ink-orbit-pricing': [1200, 760] };
+const FIXED: Record<string, number> = { marquee: 0.55, 'border-beam': 0.95, 'animated-gradient-text': 0.85, meteors: 0.6, 'avatar-circles': 1, 'spinning-text': 0.8, globe: 0.55, 'product-rail-gallery': 0.4, 'face-morph-hero': 0.17, 'ink-orbit-pricing': 0.24 };
 
 /** Union of what is actually drawn inside the canvas, in unscaled canvas units. Fixed overlays and invisible nodes are ignored. */
 function measure(canvas: HTMLElement, k: number) {

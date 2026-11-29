@@ -21,6 +21,8 @@ const checks = [
   ['server renders light with a light cookie (no flash)', async () => { const h = await (await fetch(base + '/about', { headers: { cookie: 'theme=light' } })).text(); return /<html[^>]*class="(?!dark)/.test(h) && !/<html[^>]*class="dark/.test(h); }],
   ['server renders dark by default', async () => /<html[^>]*class="dark/.test(await (await fetch(base + '/about')).text())],
   ['GET /components/theme-toggle is 200', async () => (await status('/components/theme-toggle')) === 200],
+  ['GET /components/ink-orbit-pricing is 200', async () => (await status('/components/ink-orbit-pricing')) === 200],
+  ['MCP: a 21st pick is searchable and carries its credit link', async () => { const c = (await call('get_component', { slug: 'ink-orbit-pricing' })).structuredContent; return c.source === '21st' && c.origin.includes('21st.dev/@kedhareswer') && c.files[0].content.includes('https://21st.dev/@kedhareswer/components/ink-orbit-pricing'); }],
   // MCP server
   ['MCP: tools/list names the four tools', async () => { const r = await rpc({ jsonrpc: '2.0', id: 1, method: 'tools/list' }); return ['search_components', 'get_component', 'list_collections', 'install_component'].every((n) => r.result.tools.some((t) => t.name === n)); }],
   ['MCP: search finds the globe', async () => (await call('search_components', { query: 'globe' })).structuredContent.results.some((x) => x.slug === 'tech-globe')],
