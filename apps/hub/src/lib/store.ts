@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { open, seal } from './secrets.ts';
 
 export type Storage = { dir: string; durable: boolean; reason: string };
 
@@ -119,6 +120,22 @@ export const readHealth = (): HealthEntry[] => read<HealthEntry[]>('health.json'
 
 export const saveAudit = (audit: unknown): Promise<void> => serial('audit', () => { write('audit.json', audit); });
 export const readAudit = <T>(): T | null => read<T | null>('audit.json', null);
+
+// ---- integration settings an admin saved in the dashboard (encrypted at rest; see secrets.ts) ----
+export type IntegrationValues = Record<string, string>;
+export function readIntegrationValues(): IntegrationValues {
+  const file = read<{ sealed?: string } | null>('integrations.json', null);
+  if (!file?.sealed) return {};
+  const v = open<IntegrationValues>(file.sealed);
+  return v && typeof v === 'object' ? v : {};
+}
+/** Sets the given names (an empty string removes one) and keeps the rest. */
+export const saveIntegrationValues = (patch: IntegrationValues): Promise<void> =>
+  serial('integrations', () => {
+    const next = { ...readIntegrationValues() };
+    for (const [k, v] of Object.entries(patch)) { if (v) next[k] = v; else delete next[k]; }
+    write('integrations.json', { sealed: seal(next), updatedAt: new Date().toISOString() });
+  });
 
 // ---- GEO: the last technical audit, and the manually verified AI visibility log ----
 export type GeoLogRecord = { id: string; date: string; engine: string; prompt: string; outcome: 'cited' | 'mentioned' | 'not-found'; note: string; by: string };

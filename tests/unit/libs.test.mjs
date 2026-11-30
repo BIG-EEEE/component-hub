@@ -222,6 +222,70 @@ test('integrations: date ranges end two days ago (Search Console lags) and fall 
   assert.equal(integ.rangeDates('90d').days, 90);
 });
 
+// ---------- integrations saved in the admin ----------
+const secrets = await import(lib('secrets.ts'));
+test('secrets: sealed values round-trip, are not readable on disk, and fail if changed or sealed under another secret', () => {
+  const s = secrets.seal({ PLAUSIBLE_API_KEY: 'pk_live_abc' });
+  assert.ok(!s.includes('pk_live_abc'));
+  assert.deepEqual(secrets.open(s), { PLAUSIBLE_API_KEY: 'pk_live_abc' });
+  assert.equal(secrets.open(s.slice(0, -2) + 'AA'), null, 'a changed value is refused');
+  assert.equal(secrets.open('garbage'), null);
+  process.env.ADMIN_SESSION_SECRET = 'x'.repeat(48);
+  assert.equal(secrets.open(s), null, 'another secret cannot read it');
+});
+test('integrations: values saved in the admin win over the environment, are encrypted in the file, and can be removed', async () => {
+  fs.rmSync(path.join(tmp, 'integrations.json'), { force: true });
+  process.env.PLAUSIBLE_API_KEY = 'from-env'; process.env.PLAUSIBLE_SITE_ID = 'env.example';
+  assert.equal(integ.val('PLAUSIBLE_API_KEY'), 'from-env'); assert.equal(integ.source('PLAUSIBLE_API_KEY'), 'server');
+  await store.saveIntegrationValues({ PLAUSIBLE_API_KEY: 'from-admin-123' });
+  assert.equal(integ.val('PLAUSIBLE_API_KEY'), 'from-admin-123'); assert.equal(integ.source('PLAUSIBLE_API_KEY'), 'admin');
+  assert.equal(integ.val('PLAUSIBLE_SITE_ID'), 'env.example', 'unsaved fields still come from the environment');
+  const raw = fs.readFileSync(path.join(tmp, 'integrations.json'), 'utf8');
+  assert.ok(!raw.includes('from-admin-123'), 'the key is not on disk in clear text');
+  const state = JSON.stringify(integ.integrationState('plausible'));
+  assert.ok(!state.includes('from-admin-123') && !state.includes('from-env'), 'secrets never appear in what the browser receives');
+  await store.saveIntegrationValues({ PLAUSIBLE_API_KEY: '' });
+  assert.equal(integ.val('PLAUSIBLE_API_KEY'), 'from-env', 'removing the saved value falls back to the environment');
+  delete process.env.PLAUSIBLE_API_KEY; delete process.env.PLAUSIBLE_SITE_ID;
+});
+test('integrations: a Plausible host must be a public https address', () => {
+  assert.equal(integ.safeHost('https://stats.example.org/path'), 'https://stats.example.org');
+  for (const bad of ['http://stats.example.org', 'https://localhost', 'https://127.0.0.1', 'https://169.254.169.254', 'https://10.0.0.5', 'https://[::1]', 'https://user:pw@stats.example.org', 'https://intranet', 'https://box.internal', 'ftp://x.example.org', 'nonsense'])
+    assert.equal(integ.safeHost(bad), null, bad);
+});
+test('integrations: testing Plausible explains each way it can fail, and a good key reports the visitors', async () => {
+  const cfg = (o) => (n) => o[n];
+  const good = { PLAUSIBLE_API_KEY: 'k', PLAUSIBLE_SITE_ID: 'nexxbuild.org' };
+  const reply = (status, body) => async () => new Response(JSON.stringify(body), { status });
+  assert.match((await integ.testPlausible(cfg({ PLAUSIBLE_SITE_ID: 'a.com' }))).message, /Enter the Stats API key/);
+  const ok = await integ.testPlausible(cfg(good), reply(200, { results: [{ metrics: [7], dimensions: [] }] }));
+  assert.equal(ok.ok, true); assert.match(ok.message, /7 visitors/);
+  assert.equal((await integ.testPlausible(cfg(good), reply(200, { results: [{ metrics: [0] }] }))).hint !== undefined, true);
+  assert.match((await integ.testPlausible(cfg(good), reply(401, {}))).message, /did not accept the API key/);
+  const bad = await integ.testPlausible(cfg(good), reply(400, { error: 'Invalid site' }));
+  assert.match(bad.message, /Invalid site/); assert.match(bad.hint, /spelled exactly/);
+  assert.match((await integ.testPlausible(cfg({ ...good, PLAUSIBLE_HOST: 'http://10.0.0.1' }))).message, /public address/);
+  assert.match((await integ.testPlausible(cfg(good), async () => { throw new Error('down'); })).message, /Could not reach/);
+});
+test('integrations: testing Search Console points to the exact step that is missing', async () => {
+  const { privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const json = JSON.stringify({ type: 'service_account', client_email: 'svc@p.iam.gserviceaccount.com', private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }) });
+  const cfg = { GSC_SERVICE_ACCOUNT_JSON: json, GSC_SITE_URL: 'sc-domain:nexxbuild.org' };
+  const c = (o) => (n) => o[n];
+  const api = (status, body) => async (url) => (String(url).includes('oauth2') ? Response.json({ access_token: 't', expires_in: 3600 }) : new Response(JSON.stringify(body), { status }));
+  assert.match((await integ.testGsc(c({ GSC_SITE_URL: 'x' }))).message, /service-account key/);
+  assert.match((await integ.testGsc(c({ GSC_SERVICE_ACCOUNT_JSON: json }))).message, /property/);
+  const ok = await integ.testGsc(c(cfg), api(200, { rows: [{ keys: ['2026-11-20'], clicks: 1 }] }));
+  assert.equal(ok.ok, true);
+  const noUser = await integ.testGsc(c(cfg), api(403, { error: { message: 'User does not have sufficient permission for site' } }));
+  assert.match(noUser.message, /not a user of that property/); assert.match(noUser.hint, /svc@p\.iam\.gserviceaccount\.com/);
+  assert.match((await integ.testGsc(c(cfg), api(403, { error: { message: 'Google Search Console API has not been used in project 1 before or it is disabled' } }))).message, /switched off/);
+  assert.match((await integ.testGsc(c(cfg), api(404, {}))).message, /does not know that property/);
+  const refused = await integ.testGsc(c(cfg), async () => new Response(JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid JWT Signature.' }), { status: 400 }));
+  assert.match(refused.message, /did not accept this service account/);
+  assert.match((await integ.testGsc(c({ ...cfg, GSC_SERVICE_ACCOUNT_JSON: JSON.stringify({ client_email: 'a@b.c', private_key: 'not a key' }) }), api(200, {}))).message, /private key/);
+});
+
 // ---------- http helpers ----------
 test('http: same-origin check refuses missing or foreign origins', () => {
   const mk = (origin, host = 'site.test') => new Request('http://site.test/x', { method: 'POST', headers: { ...(origin ? { origin } : {}), host } });
