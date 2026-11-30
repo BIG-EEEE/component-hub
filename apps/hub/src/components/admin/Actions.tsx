@@ -27,6 +27,20 @@ export function RunButton({ url, label, working }: { url: string; label: string;
   );
 }
 
+/** Forgets the recorded health history. Asks once, inline. */
+export function ClearHealthButton() {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [sure, setSure] = useState(false);
+  const clear = async () => { setBusy(true); const r = await call('/api/admin/health', 'DELETE'); setBusy(false); setSure(false); if (r.ok) router.refresh(); };
+  return sure ? (
+    <span className="inline-flex items-center gap-2 text-[13px]">Clear the history?
+      <button type="button" disabled={busy} className={cn(btn, 'h-8 border-red-500/40 text-red-500')} onClick={clear}>Yes, clear</button>
+      <button type="button" className={cn(btn, 'h-8')} onClick={() => setSure(false)}>Cancel</button>
+    </span>
+  ) : <button type="button" className={cn(btn, 'h-8')} onClick={() => setSure(true)}><Trash2 size={13} strokeWidth={1.6} />Clear history</button>;
+}
+
 /** Marks a message read the first time an admin opens it. */
 export function AutoRead({ id, unread }: { id: string; unread: boolean }) {
   const router = useRouter();

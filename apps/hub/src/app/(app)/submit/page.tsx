@@ -5,7 +5,7 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata: Metadata = pageMeta({
   title: 'Add a component',
-  description: 'Built a UI component, or want one generalised so more people can use it? Send it to us. We review every submission and add the good ones to the free collection, with credit to the author.',
+  description: 'Built a UI component, or want one generalised? Send it to us. We review every submission and add good ones to the free collection, with author credit.',
   path: '/submit',
 });
 

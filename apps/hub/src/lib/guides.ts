@@ -10,6 +10,8 @@ export type Guide = {
   question: string;
   /** The direct answer, shown first and used as the page description. */
   answer: string;
+  /** Optional shorter text for the meta description (aim for 120 to 160 characters) when the answer is longer. */
+  description?: string;
   published: string;
   updated: string;
   sections: GuideSection[];
@@ -27,6 +29,7 @@ export const GUIDES: Guide[] = [
     title: 'Free React and Tailwind CSS components with source code',
     question: 'Where can I find free React components with source code?',
     answer: `NexxBuild lists ${catalog.length} free React components styled with Tailwind CSS. Each one has a live preview, the full source, its dependencies and the original author's credit, and none needs an account.`,
+    description: `NexxBuild lists ${catalog.length} free React and Tailwind CSS components. Each has a live preview, full source, dependencies and author credit, and needs no account.`,
     published: '2026-11-29',
     updated: '2026-11-29',
     sections: [
@@ -87,6 +90,7 @@ export const GUIDES: Guide[] = [
     title: 'How to build a responsive product gallery in React',
     question: 'How can I build a responsive product gallery with front and back views in React?',
     answer: 'Start from a rail of product cards that scroll horizontally on small screens and sit in a grid on large ones, and flip each card between its front and back image on hover or tap. The Product Rail Gallery component does this and you can use it as a starting point.',
+    description: 'Build a responsive product gallery in React: a swipeable rail on phones, a grid on large screens, and cards that flip between front and back views.',
     published: '2026-11-29',
     updated: '2026-11-29',
     sections: [

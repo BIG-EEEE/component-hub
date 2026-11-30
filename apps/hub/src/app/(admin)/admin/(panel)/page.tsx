@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/auth';
 import { getChecks, resolveOrigin } from '@/lib/health';
 import { analyticsStatus, gscQuery, gscStatus, plausibleQuery, rangeDates, type GscRow } from '@/lib/integrations';
 import { mailStatus } from '@/lib/email';
+import { ClearHealthButton } from '@/components/admin/Actions';
 import { listMessages, messageCounts, readAudit, readHealth, storage } from '@/lib/store';
 import type { Audit } from '@/lib/audit';
 import { Card, Empty, PageHead, StateBadge, Stat, when } from '@/components/admin/ui';
@@ -32,7 +33,11 @@ export default async function Overview() {
   const byId = Object.fromEntries(checks.map((c) => [c.id, c]));
   const counts = messageCounts();
   const recent = listMessages({ status: 'all' }).slice(0, 5);
-  const events = readHealth().filter((h) => h.state === 'down' || h.state === 'degraded').slice(0, 6);
+  const hist = readHealth();
+  // An event counts as recovered once a later check of the same service passed, so an old blip is not shown as a live problem.
+  const events = hist.filter((h) => h.state === 'down' || h.state === 'degraded').slice(0, 6)
+    .map((e) => ({ ...e, recoveredAt: hist.filter((h) => h.id === e.id && h.state === 'operational' && h.checkedAt > e.checkedAt).at(-1)?.checkedAt }));
+  const open = events.filter((e) => !e.recoveredAt).length;
   const searchSrc = `Source: Google Search Console, ${range}`;
   const trafficSrc = `Source: Plausible, ${range}`;
 
@@ -100,9 +105,17 @@ export default async function Overview() {
             </ul>
           )}
         </Card>
-        <Card title="Recent health events" source="Checks that found a problem, newest first. This list is kept only as long as the storage allows.">
+        <Card title="Recent health events" action={events.length > 0 ? <ClearHealthButton /> : undefined} source="Checks that found a problem, newest first. A problem that a later check found fixed is marked Recovered. This list is kept only as long as the storage allows.">
           {events.length === 0 ? <p className="text-[13px] text-text-muted">No problems recorded.</p> : (
-            <ul className="divide-y divide-border">{events.map((e, i) => <li key={i} className="flex items-center justify-between gap-3 py-2.5 text-[14px]"><span>{e.label}</span><span className="flex items-center gap-3"><span className="text-[12px] text-text-muted">{when(e.checkedAt)}</span><StateBadge state={e.state} /></span></li>)}</ul>
+            <>
+              {open === 0 && <p className="mb-2 text-[13px] text-emerald-600 dark:text-emerald-400">Everything is working now. These problems have all recovered.</p>}
+              <ul className="divide-y divide-border">{events.map((e, i) => (
+                <li key={i} className="flex items-center justify-between gap-3 py-2.5 text-[14px]">
+                  <span className={e.recoveredAt ? 'text-text-secondary' : ''}>{e.label}</span>
+                  <span className="flex items-center gap-3"><span className="text-[12px] text-text-muted">{when(e.checkedAt)}</span>
+                    {e.recoveredAt ? <span className="text-[12px] text-emerald-600 dark:text-emerald-400">Recovered {when(e.recoveredAt)}</span> : <StateBadge state={e.state} />}</span>
+                </li>))}</ul>
+            </>
           )}
         </Card>
       </div>

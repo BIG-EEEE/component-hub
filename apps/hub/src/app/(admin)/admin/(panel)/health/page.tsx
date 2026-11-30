@@ -2,7 +2,7 @@ import { headers } from 'next/headers';
 import { requireAdmin } from '@/lib/auth';
 import { getChecks, resolveOrigin } from '@/lib/health';
 import { readHealth } from '@/lib/store';
-import { RunButton } from '@/components/admin/Actions';
+import { ClearHealthButton, RunButton } from '@/components/admin/Actions';
 import { Card, PageHead, StateBadge, when } from '@/components/admin/ui';
 import { site } from '@/site.config';
 
@@ -32,7 +32,7 @@ export default async function Health() {
           ))}
         </ul>
       </div>
-      <Card className="mt-4" title="Recent check history" source="Each manual or page-triggered run is kept. On a host without persistent storage this list resets.">
+      <Card className="mt-4" title="Recent check history" action={history.length > 0 ? <ClearHealthButton /> : undefined} source="Each manual or page-triggered run is kept. On a host without persistent storage this list resets.">
         {history.length === 0 ? <p className="text-[13px] text-text-muted">No history yet.</p> : (
           <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {history.map((h, i) => <li key={i} className="flex items-center justify-between gap-3 border-b border-border py-2 text-[13px] last:border-0"><span className="truncate">{h.label}</span><span className="flex items-center gap-3"><span className="text-[12px] text-text-muted">{when(h.checkedAt)}</span><StateBadge state={h.state} /></span></li>)}

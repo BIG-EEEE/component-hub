@@ -117,6 +117,7 @@ export type HealthEntry = { id: string; label: string; state: string; latencyMs:
 export const appendHealth = (rows: HealthEntry[]): Promise<void> =>
   serial('health', () => { write('health.json', [...rows, ...read<HealthEntry[]>('health.json', [])].slice(0, 400)); });
 export const readHealth = (): HealthEntry[] => read<HealthEntry[]>('health.json', []);
+export const clearHealth = (): Promise<void> => serial('health', () => { write('health.json', []); });
 
 export const saveAudit = (audit: unknown): Promise<void> => serial('audit', () => { write('audit.json', audit); });
 export const readAudit = <T>(): T | null => read<T | null>('audit.json', null);
