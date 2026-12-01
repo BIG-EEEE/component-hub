@@ -78,6 +78,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             </div>
           </dl>
           <p className="px-1 text-[12px] leading-relaxed text-text-muted">{item.credit ?? 'Ported from the open-source easyui by ' + item.author + ' under the MIT licence.'} The licence text ships with the source.</p>
+          <div className="rounded-2xl border border-border bg-surface p-4">
+            <p className="text-[14px] font-medium">Free to use, kept going by support</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-text-secondary">Every component here is free. If this one saved you time, a coffee helps us port more.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <a href={site.support.url} target="_blank" rel="noopener noreferrer" className="press inline-flex h-9 items-center gap-1.5 rounded-full bg-accent px-4 text-[13px] font-medium text-on-accent">Buy us a coffee <ExternalLink size={12} /></a>
+              <Link href="/support" className="press inline-flex h-9 items-center rounded-full border border-border px-4 text-[13px] hover-fine:bg-surface-hover">Other ways to help</Link>
+            </div>
+          </div>
         </aside>
       </div>
 
