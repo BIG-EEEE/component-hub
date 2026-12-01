@@ -24,7 +24,7 @@ export type CountryPickerProps = {
   countries?: Country[];
   /** Where a flag image comes from. The NexxBuild hub serves its own copies; the default uses flagcdn.com. */
   flagSrc?: (code: string) => string;
-  /** How long a country must sit on the pointer before it is chosen. Default 3000 ms. */
+  /** How long a country must sit on the pointer before it is chosen. Default 1500 ms. */
   dwellMs?: number;
   /** Country the wheel opens on when nothing is selected yet. Default "GH". */
   startCode?: string;
@@ -340,14 +340,14 @@ function Wheel({ countries, flagSrc, dwellMs, startIndex, onPick, onClose }: { c
           <img className="nxcp-flag" src={flagSrc(done.code)} alt="" /> {done.name} selected
         </div>
       ) : (
-        <p className="nxcp-hint">Scroll or drag, then hold a country on the pointer for {Math.round(dwellMs / 1000)} seconds to select it. Press Enter to choose now.</p>
+        <p className="nxcp-hint">Scroll or drag, then hold a country on the pointer for {Number((dwellMs / 1000).toFixed(1))} seconds to select it. Press Enter to choose now.</p>
       )}
       <div ref={live} className="nxcp-sr" aria-live="polite" />
     </div>
   );
 }
 
-export function CountryPicker({ value, defaultValue = null, onChange, countries = COUNTRIES, flagSrc = defaultFlag, dwellMs = 3000, startCode = 'GH', label = 'Select your country', className }: CountryPickerProps) {
+export function CountryPicker({ value, defaultValue = null, onChange, countries = COUNTRIES, flagSrc = defaultFlag, dwellMs = 1500, startCode = 'GH', label = 'Select your country', className }: CountryPickerProps) {
   const [inner, setInner] = useState<string | null>(defaultValue);
   const code = value !== undefined ? value : inner;
   const selected = useMemo(() => countries.find((c) => c.code === code) ?? null, [countries, code]);

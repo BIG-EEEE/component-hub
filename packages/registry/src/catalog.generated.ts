@@ -2609,7 +2609,7 @@ export const catalog: CatalogItem[] = [
     "slug": "country-picker",
     "source": "nexxbuild",
     "title": "Country picker: arc wheel with flags",
-    "description": "A Select your country button with a globe that opens a full-screen arc wheel. Scroll or drag a country onto the pointer, hold it for three seconds and it is selected with a burst of green particles. Flags for 249 countries, keyboard and screen-reader support, light and dark.",
+    "description": "A Select your country button with a globe that opens a full-screen arc wheel. Scroll or drag a country onto the pointer, hold it for a second and a half and it is selected with a burst of green particles. Flags for 249 countries, keyboard and screen-reader support, light and dark.",
     "category": "Inputs",
     "dependencies": [
       "lucide-react"
