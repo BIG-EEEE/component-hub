@@ -2581,5 +2581,24 @@ export const catalog: CatalogItem[] = [
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE",
     "credit": "Ported unchanged from the Bizma POS receipt (printer animation after EasyUI PaymentReceiptPrinter, MIT)."
+  },
+  {
+    "slug": "mockup-devices",
+    "source": "nexxbuild",
+    "title": "Device mockups: iPhone 11 to iPhone 17, Duo and MacBook",
+    "description": "Pure CSS device frames you can put any screen inside: iPhone 11 through iPhone 17 Pro Max and Air, a dual-screen iPhone Duo, and MacBook Air and Pro. Five colours, real point sizes, no images.",
+    "category": "Mockups",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/devices/device-frame.tsx",
+        "target": "components/devices/device-frame.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Drawn from scratch by NexxBuild as CSS, so there are no third-party device images or licences to worry about. Apple device names are used only to say which size each frame matches."
   }
 ];

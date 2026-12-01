@@ -106,4 +106,5 @@ export const previews: Record<string, () => Promise<{ default: ComponentType<any
   'email-branded': () => import('./nexxbuild/components/registry/previews/items/email-branded'),
   'nexx-icons': () => import('./nexxbuild/components/registry/previews/items/nexx-icons'),
   'pos-receipt': () => import('./nexxbuild/components/registry/previews/items/pos-receipt'),
+  'mockup-devices': () => import('./nexxbuild/components/registry/previews/items/mockup-devices'),
 };
