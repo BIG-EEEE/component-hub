@@ -2585,20 +2585,24 @@ export const catalog: CatalogItem[] = [
   {
     "slug": "mockup-devices",
     "source": "nexxbuild",
-    "title": "Device mockups: iPhone 11 to iPhone 17, Duo and MacBook",
-    "description": "Pure CSS device frames you can put any screen inside: iPhone 11 through iPhone 17 Pro Max and Air, a dual-screen iPhone Duo, and MacBook Air and Pro. Five colours, real point sizes, no images.",
+    "title": "Device mockups: iPhone 11 to 17, iPhone Duo and MacBook",
+    "description": "Accurate, vector Apple device mockups with an empty, replaceable screen: iPhone 11 to 17 Pro Max and Air, the foldable iPhone Duo (open, closed and in between) and MacBook Air and Pro with a real keyboard deck. Upload, position and clip your own screens, export a transparent PNG.",
     "category": "Mockups",
     "dependencies": [],
     "files": [
       {
         "path": "components/ui/devices/device-frame.tsx",
         "target": "components/devices/device-frame.tsx"
+      },
+      {
+        "path": "components/ui/devices/device-specs.ts",
+        "target": "components/devices/device-specs.ts"
       }
     ],
     "license": "MIT",
     "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE",
-    "credit": "Drawn from scratch by NexxBuild as CSS, so there are no third-party device images or licences to worry about. Apple device names are used only to say which size each frame matches."
+    "credit": "Drawn from scratch as vectors from the sizes, resolutions and densities Apple publishes (sources are in device-specs.ts). Unofficial and not endorsed by Apple; Apple, iPhone and MacBook are trademarks of Apple Inc. No Apple artwork is included."
   }
 ];
