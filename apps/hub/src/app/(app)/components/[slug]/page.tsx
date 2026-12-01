@@ -57,15 +57,15 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.03em]">{item.title}</h1>
           <SaveButton slug={item.slug} title={item.title} />
         </div>
-        <p className="mt-1.5 max-w-[68ch] text-[14px] leading-relaxed text-text-secondary">{item.description}</p>
-      </div>
+        <p className="mt-1.5 max-w-[68ch] text-[14px] leading-relaxed text-text-secondary">{item.description}</p>      </div>
 
       <div className="grid grid-cols-1 gap-8">
         <div className="min-w-0 space-y-8">
           <DetailTabs slug={slug} files={files} demo={demo} install={install} />
         </div>
 
-        <aside className="max-w-[560px] space-y-5">
+        <aside className="grid items-start gap-5 md:grid-cols-[minmax(0,560px)_minmax(0,360px)]">
+         <div className="space-y-5">
           <dl className="rounded-2xl border border-border bg-surface text-[14px]">
             {meta.map(([k, v], i) => (
               <div key={k} className={'flex items-center justify-between px-4 py-3 ' + (i ? 'border-t border-border' : '')}>
@@ -78,10 +78,11 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             </div>
           </dl>
           <p className="px-1 text-[12px] leading-relaxed text-text-muted">{item.credit ?? 'Ported from the open-source easyui by ' + item.author + ' under the MIT licence.'} The licence text ships with the source.</p>
-          <div className="rounded-2xl border border-border bg-surface p-4">
-            <p className="text-[14px] font-medium">Free to use, kept going by support</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-text-secondary">Every component here is free. If this one saved you time, a coffee helps us port more.</p>
-            <div className="mt-3 flex flex-wrap gap-2">
+         </div>
+          <div className="rounded-2xl border border-border bg-surface p-5">
+            <p className="text-[15px] font-medium">Free to use, kept going by support</p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-text-secondary">Every component here is free. If this one saved you time, a coffee helps us port more.</p>
+            <div className="mt-4 flex flex-wrap gap-2">
               <a href={site.support.url} target="_blank" rel="noopener noreferrer" className="press inline-flex h-9 items-center gap-1.5 rounded-full bg-accent px-4 text-[13px] font-medium text-on-accent">Buy us a coffee <ExternalLink size={12} /></a>
               <Link href="/support" className="press inline-flex h-9 items-center rounded-full border border-border px-4 text-[13px] hover-fine:bg-surface-hover">Other ways to help</Link>
             </div>

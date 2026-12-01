@@ -104,6 +104,15 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
     onPointerDown: (e: React.PointerEvent) => { if (e.pointerType !== 'mouse') setHoverSelf(true); },
   };
 
+  // Full-page auth screens are drawn at a desktop size in a frame and scaled down to the card, so the card shows the real split layout.
+  if (fit && slug.startsWith('auth-')) {
+    return (
+      <div ref={host} className={'absolute inset-0 overflow-hidden ' + className}>
+        {seen && <ScaledFrame slug={slug} title={meta.name + ' preview'} />}
+      </div>
+    );
+  }
+
   if (fit && FRAMED_IN_CARD.has(slug)) {
     return (
       <div ref={host} className={'absolute inset-0 overflow-hidden ' + className}>
@@ -126,6 +135,25 @@ export function Preview({ slug, className = '', fit = false, hovered, autoplay =
   return (
     <div ref={host} className={'absolute inset-0 overflow-hidden ' + className} {...handlers}>
       <div ref={inner} className="relative flex size-full min-w-0 items-center justify-center [&>*]:min-w-0" style={k < 1 ? { transform: `scale(${k})` } : undefined}>{demo}</div>
+    </div>
+  );
+}
+
+/** A 1280x800 page in an iframe, scaled to the width of its card. */
+function ScaledFrame({ slug, title }: { slug: string; title: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [s, setS] = useState(0.3);
+  const [h, setH] = useState(800);
+  useEffect(() => {
+    const el = box.current; if (!el) return;
+    const run = () => { const k = el.clientWidth / 1280; setS(k); setH(Math.max(400, el.clientHeight / k)); };
+    run();
+    const ro = new ResizeObserver(run); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="absolute inset-0 overflow-hidden">
+      <iframe title={title} src={'/preview/' + slug} loading="lazy" tabIndex={-1} aria-hidden className="pointer-events-none absolute left-0 top-0 border-0" style={{ width: 1280, height: h, transform: `scale(${s})`, transformOrigin: '0 0' }} />
     </div>
   );
 }

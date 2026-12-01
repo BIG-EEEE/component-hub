@@ -1,0 +1,20 @@
+[
+  {
+    "name": "nexx-icons",
+    "title": "Icons: NexxBuild icon set (300)",
+    "description": "300 original SVG icons on a 24px grid with one consistent stroke style, across interface, arrows, communication, commerce, files, media, devices, business, nature, security and developer. One component, any size, any colour.",
+    "dependencies": [],
+    "credit": "Original icons drawn for NexxBuild.",
+    "origin": "https://nexxbuild.org/icons",
+    "files": [
+      {
+        "path": "src/components/ui/icons/nexx-icon.tsx",
+        "target": "components/icons/nexx-icon.tsx"
+      },
+      {
+        "path": "src/components/ui/icons/nexx-icons-data.ts",
+        "target": "components/icons/nexx-icons-data.ts"
+      }
+    ]
+  }
+]

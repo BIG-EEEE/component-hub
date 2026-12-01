@@ -1,5 +1,5 @@
 'use client';
-import { Maximize2, RotateCcw, X } from 'lucide-react';
+import { Download, Maximize2, RotateCcw, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Preview } from './Preview';
 import { CopyButton } from './CopyButton';
@@ -115,6 +115,11 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
           <div className="overflow-hidden rounded-2xl border border-border bg-stage">
             <div className="flex items-center justify-between gap-3 border-b border-border px-3 py-2">
               <div className="ml-auto flex items-center gap-2">
+                {slug.startsWith('pdf-') && (
+                  <a href={'/downloads/' + slug + '.pdf'} download className="press inline-flex h-8 items-center gap-1.5 rounded-lg border border-transparent bg-accent px-2.5 text-[12px] font-medium text-on-accent">
+                    <Download size={13} strokeWidth={1.8} /> <span className="whitespace-nowrap">Download PDF</span>
+                  </a>
+                )}
                 <button type="button" onClick={() => setPage(true)} className="press inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 text-[12px] text-text-secondary hover:border-border-hover hover:text-text-primary">
                   <Maximize2 size={13} strokeWidth={1.6} /> <span className="whitespace-nowrap max-sm:sr-only">Full page</span>
                 </button>

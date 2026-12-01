@@ -2027,7 +2027,7 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/juliangarnier/anime",
     "credit": "Original component built with anime.js (MIT licence)."
@@ -2048,7 +2048,7 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/mrdoob/three.js",
     "credit": "Original component built with three.js (MIT licence)."
@@ -2069,7 +2069,7 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/drawcall/Proton",
     "credit": "Original component built with Proton (MIT licence)."
@@ -2090,7 +2090,7 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/konvajs/konva",
     "credit": "Original component built with Konva (MIT licence)."
@@ -2111,7 +2111,7 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/jonobr1/two.js",
     "credit": "Original component built with two.js (MIT licence)."
@@ -2130,7 +2130,7 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://21st.dev/@dhxwhy/components/product-rail-gallery",
     "credit": "Component by dhxwhy, copied from 21st.dev with a link back: https://21st.dev/@dhxwhy/components/product-rail-gallery. Demo photos are the site owner's own."
@@ -2151,7 +2151,7 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE/component-hub",
     "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own."
@@ -2170,7 +2170,7 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE/component-hub",
     "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own."
@@ -2207,7 +2207,7 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE/component-hub",
     "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own. Technique studied from a public hero and written fresh."
@@ -2228,9 +2228,358 @@ export const catalog: CatalogItem[] = [
       }
     ],
     "license": "MIT",
-    "author": "Component Hub",
+    "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE/component-hub",
     "credit": "Original component for this library."
+  },
+  {
+    "slug": "auth-sign-in",
+    "source": "nexxbuild",
+    "title": "Auth: Sign in",
+    "description": "A split-screen sign-in page: e-mail, password with a show button, keep me signed in, forgot password, and a product-picture panel that follows the light and dark theme.",
+    "category": "Auth screens",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/auth/sign-in.tsx",
+        "target": "components/auth/sign-in.tsx"
+      },
+      {
+        "path": "components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props."
+  },
+  {
+    "slug": "auth-sign-up",
+    "source": "nexxbuild",
+    "title": "Auth: Create account",
+    "description": "A split-screen sign-up page with name, e-mail, a confirmed password with a rule hint, terms checkbox and field-level errors. Light and dark.",
+    "category": "Auth screens",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/auth/sign-up.tsx",
+        "target": "components/auth/sign-up.tsx"
+      },
+      {
+        "path": "components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props."
+  },
+  {
+    "slug": "auth-check-email",
+    "source": "nexxbuild",
+    "title": "Auth: Check your email",
+    "description": "The confirmation screen after sign-up. It says the same thing for every address so accounts cannot be probed.",
+    "category": "Auth screens",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/auth/check-email.tsx",
+        "target": "components/auth/check-email.tsx"
+      },
+      {
+        "path": "components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props."
+  },
+  {
+    "slug": "auth-forgot-password",
+    "source": "nexxbuild",
+    "title": "Auth: Forgot password",
+    "description": "Asks for an e-mail address, then shows a check-your-inbox confirmation that is identical for every address.",
+    "category": "Auth screens",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/auth/forgot-password.tsx",
+        "target": "components/auth/forgot-password.tsx"
+      },
+      {
+        "path": "components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props."
+  },
+  {
+    "slug": "auth-reset-password",
+    "source": "nexxbuild",
+    "title": "Auth: Reset password",
+    "description": "Set a new password from the e-mailed link, with a confirm field and the password rule as a hint.",
+    "category": "Auth screens",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/auth/reset-password.tsx",
+        "target": "components/auth/reset-password.tsx"
+      },
+      {
+        "path": "components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props."
+  },
+  {
+    "slug": "auth-password-updated",
+    "source": "nexxbuild",
+    "title": "Auth: Password updated",
+    "description": "The success screen after a password reset, with one clear button back to sign in.",
+    "category": "Auth screens",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/auth/password-updated.tsx",
+        "target": "components/auth/password-updated.tsx"
+      },
+      {
+        "path": "components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props."
+  },
+  {
+    "slug": "auth-two-step-verification",
+    "source": "nexxbuild",
+    "title": "Auth: Two-step verification",
+    "description": "The second sign-in step: a 6-digit authenticator code, with a switch to a recovery code.",
+    "category": "Auth screens",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/auth/two-step-verification.tsx",
+        "target": "components/auth/two-step-verification.tsx"
+      },
+      {
+        "path": "components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props."
+  },
+  {
+    "slug": "auth-email-verified",
+    "source": "nexxbuild",
+    "title": "Auth: Email verified",
+    "description": "Where the e-mail verification link lands: a verified screen, or a link-did-not-work screen.",
+    "category": "Auth screens",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "files": [
+      {
+        "path": "components/ui/auth/email-verified.tsx",
+        "target": "components/auth/email-verified.tsx"
+      },
+      {
+        "path": "components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props."
+  },
+  {
+    "slug": "pdf-quote-summary",
+    "source": "nexxbuild",
+    "title": "PDF: Quote request summary",
+    "description": "A clean A4 quote-request summary: logo, reference, buyer facts, a line-item table, delivery notes and a pinned footer. Print the page to save it as a PDF.",
+    "category": "PDF templates",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/documents/quote-summary-pdf.tsx",
+        "target": "components/documents/quote-summary-pdf.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://afrimallgroup.com",
+    "credit": "Ported unchanged from the Afrimall quote-request PDF (modern layout)."
+  },
+  {
+    "slug": "pdf-business-summary",
+    "source": "nexxbuild",
+    "title": "PDF: Business summary report",
+    "description": "A clean A4 business report: brand header, branch and period, a four-figure summary strip, hairline tables with right-aligned numbers and a pinned footer.",
+    "category": "PDF templates",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/documents/business-summary-pdf.tsx",
+        "target": "components/documents/business-summary-pdf.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Ported unchanged from the Bizma business-summary PDF."
+  },
+  {
+    "slug": "email-branded",
+    "source": "nexxbuild",
+    "title": "Email: Branded transactional",
+    "description": "A table-based, inline-styled transactional e-mail that renders in Gmail, Outlook and Apple Mail: logo, greeting, reference, details table, button, note and a legal footer.",
+    "category": "Email templates",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/documents/branded-email.tsx",
+        "target": "components/documents/branded-email.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://afrimallgroup.com",
+    "credit": "Ported unchanged from the Afrimall branded e-mail (modern layout)."
+  },
+  {
+    "slug": "nexx-icons",
+    "source": "nexxbuild",
+    "title": "Icons: NexxBuild icon set (300)",
+    "description": "300 original SVG icons on a 24px grid with one consistent stroke style, across interface, arrows, communication, commerce, files, media, devices, business, nature, security and developer. One component, any size, any colour.",
+    "category": "Icons",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/icons/nexx-icon.tsx",
+        "target": "components/icons/nexx-icon.tsx"
+      },
+      {
+        "path": "components/ui/icons/nexx-icons-data.ts",
+        "target": "components/icons/nexx-icons-data.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://nexxbuild.org/icons",
+    "credit": "Original icons drawn for NexxBuild."
+  },
+  {
+    "slug": "pos-receipt",
+    "source": "nexxbuild",
+    "title": "Receipt: POS receipt printer",
+    "description": "A point-of-sale receipt: an animated printer that feeds out a serrated paper receipt, the plain 80mm thermal version that really prints, and a scannable Code 128 barcode for the receipt number.",
+    "category": "Receipts",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/receipt/pos-receipt.tsx",
+        "target": "components/receipt/pos-receipt.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Ported unchanged from the Bizma POS receipt (printer animation after EasyUI PaymentReceiptPrinter, MIT)."
   }
 ];

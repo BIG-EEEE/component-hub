@@ -1,0 +1,44 @@
+[
+  {
+    "name": "pdf-quote-summary",
+    "title": "PDF: Quote request summary",
+    "description": "A clean A4 quote-request summary: logo, reference, buyer facts, a line-item table, delivery notes and a pinned footer. Print the page to save it as a PDF.",
+    "credit": "Ported unchanged from the Afrimall quote-request PDF (modern layout).",
+    "origin": "https://afrimallgroup.com",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "src/components/ui/documents/quote-summary-pdf.tsx",
+        "target": "components/documents/quote-summary-pdf.tsx"
+      }
+    ]
+  },
+  {
+    "name": "pdf-business-summary",
+    "title": "PDF: Business summary report",
+    "description": "A clean A4 business report: brand header, branch and period, a four-figure summary strip, hairline tables with right-aligned numbers and a pinned footer.",
+    "credit": "Ported unchanged from the Bizma business-summary PDF.",
+    "origin": "https://github.com/BIG-EEEE",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "src/components/ui/documents/business-summary-pdf.tsx",
+        "target": "components/documents/business-summary-pdf.tsx"
+      }
+    ]
+  },
+  {
+    "name": "email-branded",
+    "title": "Email: Branded transactional",
+    "description": "A table-based, inline-styled transactional e-mail that renders in Gmail, Outlook and Apple Mail: logo, greeting, reference, details table, button, note and a legal footer.",
+    "credit": "Ported unchanged from the Afrimall branded e-mail (modern layout).",
+    "origin": "https://afrimallgroup.com",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "src/components/ui/documents/branded-email.tsx",
+        "target": "components/documents/branded-email.tsx"
+      }
+    ]
+  }
+]

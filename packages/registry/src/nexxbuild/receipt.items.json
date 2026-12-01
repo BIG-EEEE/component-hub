@@ -1,0 +1,18 @@
+[
+  {
+    "name": "pos-receipt",
+    "title": "Receipt: POS receipt printer",
+    "description": "A point-of-sale receipt: an animated printer that feeds out a serrated paper receipt, the plain 80mm thermal version that really prints, and a scannable Code 128 barcode for the receipt number.",
+    "credit": "Ported unchanged from the Bizma POS receipt (printer animation after EasyUI PaymentReceiptPrinter, MIT).",
+    "origin": "https://github.com/BIG-EEEE",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "src/components/ui/receipt/pos-receipt.tsx",
+        "target": "components/receipt/pos-receipt.tsx"
+      }
+    ]
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "name": "auth-sign-in",
+    "title": "Auth: Sign in",
+    "description": "A split-screen sign-in page: e-mail, password with a show button, keep me signed in, forgot password, and a product-picture panel that follows the light and dark theme.",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "files": [
+      {
+        "path": "src/components/ui/auth/sign-in.tsx",
+        "target": "components/auth/sign-in.tsx"
+      },
+      {
+        "path": "src/components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "src/styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ]
+  },
+  {
+    "name": "auth-sign-up",
+    "title": "Auth: Create account",
+    "description": "A split-screen sign-up page with name, e-mail, a confirmed password with a rule hint, terms checkbox and field-level errors. Light and dark.",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "files": [
+      {
+        "path": "src/components/ui/auth/sign-up.tsx",
+        "target": "components/auth/sign-up.tsx"
+      },
+      {
+        "path": "src/components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "src/styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ]
+  },
+  {
+    "name": "auth-check-email",
+    "title": "Auth: Check your email",
+    "description": "The confirmation screen after sign-up. It says the same thing for every address so accounts cannot be probed.",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "files": [
+      {
+        "path": "src/components/ui/auth/check-email.tsx",
+        "target": "components/auth/check-email.tsx"
+      },
+      {
+        "path": "src/components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "src/styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ]
+  },
+  {
+    "name": "auth-forgot-password",
+    "title": "Auth: Forgot password",
+    "description": "Asks for an e-mail address, then shows a check-your-inbox confirmation that is identical for every address.",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "files": [
+      {
+        "path": "src/components/ui/auth/forgot-password.tsx",
+        "target": "components/auth/forgot-password.tsx"
+      },
+      {
+        "path": "src/components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "src/styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ]
+  },
+  {
+    "name": "auth-reset-password",
+    "title": "Auth: Reset password",
+    "description": "Set a new password from the e-mailed link, with a confirm field and the password rule as a hint.",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "files": [
+      {
+        "path": "src/components/ui/auth/reset-password.tsx",
+        "target": "components/auth/reset-password.tsx"
+      },
+      {
+        "path": "src/components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "src/styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ]
+  },
+  {
+    "name": "auth-password-updated",
+    "title": "Auth: Password updated",
+    "description": "The success screen after a password reset, with one clear button back to sign in.",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "files": [
+      {
+        "path": "src/components/ui/auth/password-updated.tsx",
+        "target": "components/auth/password-updated.tsx"
+      },
+      {
+        "path": "src/components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "src/styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ]
+  },
+  {
+    "name": "auth-two-step-verification",
+    "title": "Auth: Two-step verification",
+    "description": "The second sign-in step: a 6-digit authenticator code, with a switch to a recovery code.",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "files": [
+      {
+        "path": "src/components/ui/auth/two-step-verification.tsx",
+        "target": "components/auth/two-step-verification.tsx"
+      },
+      {
+        "path": "src/components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "src/styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ]
+  },
+  {
+    "name": "auth-email-verified",
+    "title": "Auth: Email verified",
+    "description": "Where the e-mail verification link lands: a verified screen, or a link-did-not-work screen.",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+    "origin": "https://github.com/BIG-EEEE/keel-ai",
+    "files": [
+      {
+        "path": "src/components/ui/auth/email-verified.tsx",
+        "target": "components/auth/email-verified.tsx"
+      },
+      {
+        "path": "src/components/ui/auth/auth-kit.tsx",
+        "target": "components/auth/auth-kit.tsx"
+      },
+      {
+        "path": "src/styles/keel-auth.css",
+        "target": "styles/keel-auth.css"
+      }
+    ]
+  }
+]

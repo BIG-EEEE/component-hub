@@ -13,7 +13,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     ...catalog.map((c) => ({ id: c.slug, label: c.title, hint: c.category, href: `/components/${c.slug}` })),
   ];
   // Only our own work is listed as a source. Third-party libraries are credited on each component's page, not in the nav.
-  const sourceCounts = [{ id: 'motion', label: site.name, live: true, count: countBySource('motion') }];
+  const sourceCounts = [{ id: 'motion', label: site.name, live: true, count: countBySource('motion') }, { id: 'nexxbuild', label: site.name + ' kits', live: true, count: countBySource('nexxbuild') }];
   return (
     <>
       <Script src={site.analytics.plausibleSrc} strategy="afterInteractive" />

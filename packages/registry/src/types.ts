@@ -1,6 +1,6 @@
 export type CatalogItem = {
   slug: string;
-  source: 'easyui' | 'motion' | 'magicui' | '21st' | 'omnistore';
+  source: 'easyui' | 'motion' | 'magicui' | '21st' | 'omnistore' | 'nexxbuild';
   title: string;
   description: string;
   category: string;

@@ -12,6 +12,8 @@ export function generateStaticParams() { return catalog.map((c) => ({ slug: c.sl
 export default async function EmbeddedPreview({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!bySlug(slug)) notFound();
+  // Auth screens are full pages: no stage padding, they fill the frame.
+  if (slug.startsWith('auth-')) return <div className="h-dvh"><Preview slug={slug} detail /></div>;
   return (
     <div className="grid min-h-dvh w-full place-items-center bg-stage p-4">
       <div className="relative grid min-h-[320px] w-full place-items-center">

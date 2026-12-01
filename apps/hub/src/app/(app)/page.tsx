@@ -23,7 +23,7 @@ const SourceIcon = ({ id }: { id: string }) => SOURCE_LOGO[id]
   // eslint-disable-next-line @next/next/no-img-element
   ? <img src={SOURCE_LOGO[id]} alt="" width={24} height={24} loading="lazy" decoding="async" className="size-6 rounded-md" />
   : <Mark size={24} />;
-const SOURCE_LABEL: Record<string, string> = { easyui: 'easyui', magicui: 'Magic UI', motion: 'Original motion', '21st': '21st', omnistore: 'Clothing line' };
+const SOURCE_LABEL: Record<string, string> = { easyui: 'easyui', magicui: 'Magic UI', motion: 'Original motion', '21st': '21st', omnistore: 'Clothing line', nexxbuild: 'NexxBuild kits' };
 
 function Panel({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (

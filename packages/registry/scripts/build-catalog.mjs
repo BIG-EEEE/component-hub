@@ -9,9 +9,11 @@ const SOURCES = [
   { id: 'magicui', picks: null, license: 'MIT', author: 'Magic UI', authorUrl: 'https://github.com/magicuidesign/magicui', origin: (_slug, it) => it.origin, credit: () => undefined },
   { id: '21st', picks: null, license: 'Not stated by the author', author: 'kedhareswer (21st.dev)', authorUrl: 'https://21st.dev/@kedhareswer', origin: (_slug, it) => it.origin, credit: (it) => it.credit },
   { id: 'motion', picks: null, license: 'MIT', author: 'NexxBuild', authorUrl: 'https://github.com/BIG-EEEE', origin: (_slug, it) => it.origin, credit: (it) => it.credit },
+  { id: 'nexxbuild', picks: null, license: 'MIT', author: 'NexxBuild', authorUrl: 'https://github.com/BIG-EEEE', origin: (_slug, it) => it.origin, credit: (it) => it.credit },
 ];
 
 const category = (slug, id) => {
+  if (id === 'nexxbuild') return slug.startsWith('auth-') ? 'Auth screens' : slug.startsWith('pdf-') ? 'PDF templates' : slug.startsWith('email-') ? 'Email templates' : slug.startsWith('pos-') ? 'Receipts' : 'Icons';
   if (id === 'motion') return /rail|garment|product|cart/.test(slug) ? 'Commerce' : 'Motion';
   if (id === 'magicui') {
     if (/text|typing|word|hyper|morphing|aurora|sparkles|shiny|gradient-text|spinning/.test(slug)) return 'Text effects';

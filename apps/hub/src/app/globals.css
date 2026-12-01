@@ -3,6 +3,7 @@
 @import "../../../../packages/design-system/tokens.css";
 @import "../../../../packages/registry/src/magicui/magicui.generated.css";
 @import "../../../../packages/registry/src/motion/face-morph.css";
+@import "../../../../packages/registry/src/nexxbuild/styles/keel-auth.css";
 /* Tailwind must scan the ported components too: they live in the registry package. */
 @source "../../../../packages/registry/src";
 

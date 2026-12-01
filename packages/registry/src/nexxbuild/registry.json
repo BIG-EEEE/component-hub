@@ -1,0 +1,289 @@
+{
+  "name": "nexxbuild",
+  "items": [
+    {
+      "name": "auth-sign-in",
+      "title": "Auth: Sign in",
+      "description": "A split-screen sign-in page: e-mail, password with a show button, keep me signed in, forgot password, and a product-picture panel that follows the light and dark theme.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+      "origin": "https://github.com/BIG-EEEE/keel-ai",
+      "files": [
+        {
+          "path": "src/components/ui/auth/sign-in.tsx",
+          "target": "components/auth/sign-in.tsx"
+        },
+        {
+          "path": "src/components/ui/auth/auth-kit.tsx",
+          "target": "components/auth/auth-kit.tsx"
+        },
+        {
+          "path": "src/styles/keel-auth.css",
+          "target": "styles/keel-auth.css"
+        }
+      ]
+    },
+    {
+      "name": "auth-sign-up",
+      "title": "Auth: Create account",
+      "description": "A split-screen sign-up page with name, e-mail, a confirmed password with a rule hint, terms checkbox and field-level errors. Light and dark.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+      "origin": "https://github.com/BIG-EEEE/keel-ai",
+      "files": [
+        {
+          "path": "src/components/ui/auth/sign-up.tsx",
+          "target": "components/auth/sign-up.tsx"
+        },
+        {
+          "path": "src/components/ui/auth/auth-kit.tsx",
+          "target": "components/auth/auth-kit.tsx"
+        },
+        {
+          "path": "src/styles/keel-auth.css",
+          "target": "styles/keel-auth.css"
+        }
+      ]
+    },
+    {
+      "name": "auth-check-email",
+      "title": "Auth: Check your email",
+      "description": "The confirmation screen after sign-up. It says the same thing for every address so accounts cannot be probed.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+      "origin": "https://github.com/BIG-EEEE/keel-ai",
+      "files": [
+        {
+          "path": "src/components/ui/auth/check-email.tsx",
+          "target": "components/auth/check-email.tsx"
+        },
+        {
+          "path": "src/components/ui/auth/auth-kit.tsx",
+          "target": "components/auth/auth-kit.tsx"
+        },
+        {
+          "path": "src/styles/keel-auth.css",
+          "target": "styles/keel-auth.css"
+        }
+      ]
+    },
+    {
+      "name": "auth-forgot-password",
+      "title": "Auth: Forgot password",
+      "description": "Asks for an e-mail address, then shows a check-your-inbox confirmation that is identical for every address.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+      "origin": "https://github.com/BIG-EEEE/keel-ai",
+      "files": [
+        {
+          "path": "src/components/ui/auth/forgot-password.tsx",
+          "target": "components/auth/forgot-password.tsx"
+        },
+        {
+          "path": "src/components/ui/auth/auth-kit.tsx",
+          "target": "components/auth/auth-kit.tsx"
+        },
+        {
+          "path": "src/styles/keel-auth.css",
+          "target": "styles/keel-auth.css"
+        }
+      ]
+    },
+    {
+      "name": "auth-reset-password",
+      "title": "Auth: Reset password",
+      "description": "Set a new password from the e-mailed link, with a confirm field and the password rule as a hint.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+      "origin": "https://github.com/BIG-EEEE/keel-ai",
+      "files": [
+        {
+          "path": "src/components/ui/auth/reset-password.tsx",
+          "target": "components/auth/reset-password.tsx"
+        },
+        {
+          "path": "src/components/ui/auth/auth-kit.tsx",
+          "target": "components/auth/auth-kit.tsx"
+        },
+        {
+          "path": "src/styles/keel-auth.css",
+          "target": "styles/keel-auth.css"
+        }
+      ]
+    },
+    {
+      "name": "auth-password-updated",
+      "title": "Auth: Password updated",
+      "description": "The success screen after a password reset, with one clear button back to sign in.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+      "origin": "https://github.com/BIG-EEEE/keel-ai",
+      "files": [
+        {
+          "path": "src/components/ui/auth/password-updated.tsx",
+          "target": "components/auth/password-updated.tsx"
+        },
+        {
+          "path": "src/components/ui/auth/auth-kit.tsx",
+          "target": "components/auth/auth-kit.tsx"
+        },
+        {
+          "path": "src/styles/keel-auth.css",
+          "target": "styles/keel-auth.css"
+        }
+      ]
+    },
+    {
+      "name": "auth-two-step-verification",
+      "title": "Auth: Two-step verification",
+      "description": "The second sign-in step: a 6-digit authenticator code, with a switch to a recovery code.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+      "origin": "https://github.com/BIG-EEEE/keel-ai",
+      "files": [
+        {
+          "path": "src/components/ui/auth/two-step-verification.tsx",
+          "target": "components/auth/two-step-verification.tsx"
+        },
+        {
+          "path": "src/components/ui/auth/auth-kit.tsx",
+          "target": "components/auth/auth-kit.tsx"
+        },
+        {
+          "path": "src/styles/keel-auth.css",
+          "target": "styles/keel-auth.css"
+        }
+      ]
+    },
+    {
+      "name": "auth-email-verified",
+      "title": "Auth: Email verified",
+      "description": "Where the e-mail verification link lands: a verified screen, or a link-did-not-work screen.",
+      "dependencies": [
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "credit": "Ported unchanged from the Keel AI sign-in screens (BIG-EEEE/keel-ai). Brand, headline and pictures are props.",
+      "origin": "https://github.com/BIG-EEEE/keel-ai",
+      "files": [
+        {
+          "path": "src/components/ui/auth/email-verified.tsx",
+          "target": "components/auth/email-verified.tsx"
+        },
+        {
+          "path": "src/components/ui/auth/auth-kit.tsx",
+          "target": "components/auth/auth-kit.tsx"
+        },
+        {
+          "path": "src/styles/keel-auth.css",
+          "target": "styles/keel-auth.css"
+        }
+      ]
+    },
+    {
+      "name": "pdf-quote-summary",
+      "title": "PDF: Quote request summary",
+      "description": "A clean A4 quote-request summary: logo, reference, buyer facts, a line-item table, delivery notes and a pinned footer. Print the page to save it as a PDF.",
+      "credit": "Ported unchanged from the Afrimall quote-request PDF (modern layout).",
+      "origin": "https://afrimallgroup.com",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/documents/quote-summary-pdf.tsx",
+          "target": "components/documents/quote-summary-pdf.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pdf-business-summary",
+      "title": "PDF: Business summary report",
+      "description": "A clean A4 business report: brand header, branch and period, a four-figure summary strip, hairline tables with right-aligned numbers and a pinned footer.",
+      "credit": "Ported unchanged from the Bizma business-summary PDF.",
+      "origin": "https://github.com/BIG-EEEE",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/documents/business-summary-pdf.tsx",
+          "target": "components/documents/business-summary-pdf.tsx"
+        }
+      ]
+    },
+    {
+      "name": "email-branded",
+      "title": "Email: Branded transactional",
+      "description": "A table-based, inline-styled transactional e-mail that renders in Gmail, Outlook and Apple Mail: logo, greeting, reference, details table, button, note and a legal footer.",
+      "credit": "Ported unchanged from the Afrimall branded e-mail (modern layout).",
+      "origin": "https://afrimallgroup.com",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/documents/branded-email.tsx",
+          "target": "components/documents/branded-email.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nexx-icons",
+      "title": "Icons: NexxBuild icon set (300)",
+      "description": "300 original SVG icons on a 24px grid with one consistent stroke style, across interface, arrows, communication, commerce, files, media, devices, business, nature, security and developer. One component, any size, any colour.",
+      "dependencies": [],
+      "credit": "Original icons drawn for NexxBuild.",
+      "origin": "https://nexxbuild.org/icons",
+      "files": [
+        {
+          "path": "src/components/ui/icons/nexx-icon.tsx",
+          "target": "components/icons/nexx-icon.tsx"
+        },
+        {
+          "path": "src/components/ui/icons/nexx-icons-data.ts",
+          "target": "components/icons/nexx-icons-data.ts"
+        }
+      ]
+    },
+    {
+      "name": "pos-receipt",
+      "title": "Receipt: POS receipt printer",
+      "description": "A point-of-sale receipt: an animated printer that feeds out a serrated paper receipt, the plain 80mm thermal version that really prints, and a scannable Code 128 barcode for the receipt number.",
+      "credit": "Ported unchanged from the Bizma POS receipt (printer animation after EasyUI PaymentReceiptPrinter, MIT).",
+      "origin": "https://github.com/BIG-EEEE",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/receipt/pos-receipt.tsx",
+          "target": "components/receipt/pos-receipt.tsx"
+        }
+      ]
+    }
+  ]
+}

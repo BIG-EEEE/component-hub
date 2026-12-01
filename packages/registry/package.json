@@ -10,6 +10,7 @@
     "./otp-input": "./src/easyui/components/ui/OtpInput.tsx",
     "./status-island": "./src/21st/components/ui/status-island.tsx",
     "./server": "./src/server.ts",
+    "./icons": "./src/nexxbuild/icons/icons.ts",
     "./magicui/avatar-circles": "./src/magicui/components/ui/avatar-circles.tsx",
     "./motion/theme-toggle": "./src/motion/components/ui/ThemeToggle.tsx"
   },

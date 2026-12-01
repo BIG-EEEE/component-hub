@@ -25,7 +25,7 @@ export function pageMeta(o: { title: string; description: string; path: string }
 /** For pages that must stay out of search results: admin, status. They are also blocked in robots.txt and by header. */
 export const privatePage: Metadata = { robots: { index: false, follow: false, nocache: true } };
 
-const SOURCE_LABEL: Record<string, string> = { easyui: 'easyui', magicui: 'Magic UI', '21st': '21st.dev', motion: site.name };
+const SOURCE_LABEL: Record<string, string> = { easyui: 'easyui', magicui: 'Magic UI', '21st': '21st.dev', motion: site.name, nexxbuild: site.name };
 
 /** "Animated Tabs · React component". The layout appends the site name. */
 export const componentTitle = (c: CatalogItem): string => `${c.title} · React component`;
@@ -76,4 +76,4 @@ export const componentLd = (c: CatalogItem) => ({
 });
 
 /** Every public page that belongs in the sitemap. */
-export const PUBLIC_PAGES = ['', '/components', '/collections', '/themes', '/references', '/mcp', '/about', '/projects', '/guides', '/contact', '/submit', '/support', '/privacy'] as const;
+export const PUBLIC_PAGES = ['', '/components', '/collections', '/themes', '/icons', '/references', '/mcp', '/about', '/projects', '/guides', '/contact', '/submit', '/support', '/privacy'] as const;

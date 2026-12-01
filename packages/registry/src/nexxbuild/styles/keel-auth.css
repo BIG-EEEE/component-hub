@@ -1,0 +1,78 @@
+/* Styles for the ported Keel auth screens. Import this once after your Tailwind import, for example:
+     @import "tailwindcss";
+     @import "./keel-auth.css";
+   Tailwind v4 needs the dark variant to follow a class: @custom-variant dark (&:where(.dark, .dark *));
+   Everything is scoped to .kauth, so it does not touch the rest of your page. */
+:root {
+  --kauth-background: oklch(0.985 0 0);
+  --kauth-panel: oklch(1 0 0);
+  --kauth-foreground: oklch(0.2478 0 0);
+  --kauth-muted: oklch(0.97 0 0);
+  --kauth-muted-foreground: oklch(0.556 0 0);
+  --kauth-border: oklch(0.922 0 0);
+  --kauth-primary-solid: #ccff00;
+  --kauth-primary-foreground: oklch(0.2478 0 0);
+  --kauth-destructive: oklch(0.505 0.213 27.518);
+  --kauth-ring: oklch(0.708 0 0);
+  --kauth-auth-panel: #a3e635;
+  --kauth-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dark {
+  --kauth-background: oklch(0.145 0 0);
+  --kauth-panel: oklch(0.205 0 0);
+  --kauth-foreground: oklch(0.985 0 0);
+  --kauth-muted: oklch(0.269 0 0);
+  --kauth-muted-foreground: oklch(0.708 0 0);
+  --kauth-border: oklch(1 0 0 / 10%);
+  --kauth-destructive: oklch(0.704 0.191 22.216);
+  --kauth-ring: oklch(0.556 0 0);
+  --kauth-auth-panel: #ccff00;
+}
+@theme inline {
+  --color-kauth-background: var(--kauth-background);
+  --color-kauth-panel: var(--kauth-panel);
+  --color-kauth-foreground: var(--kauth-foreground);
+  --color-kauth-muted: var(--kauth-muted);
+  --color-kauth-muted-foreground: var(--kauth-muted-foreground);
+  --color-kauth-border: var(--kauth-border);
+  --color-kauth-primary-solid: var(--kauth-primary-solid);
+  --color-kauth-primary-foreground: var(--kauth-primary-foreground);
+  --color-kauth-destructive: var(--kauth-destructive);
+  --color-kauth-ring: var(--kauth-ring);
+}
+.kauth, .kauth * { border-color: var(--kauth-border); }
+.kauth { font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.kauth :focus-visible { outline: 2px solid var(--kauth-ring); outline-offset: 2px; }
+.kauth .press { transition: transform 160ms var(--kauth-ease-out), background-color 160ms ease, opacity 160ms ease; }
+.kauth .press:active:not(:disabled) { transform: scale(0.97); }
+.kauth .field-input { outline: none; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.kauth .field-input:focus-visible { border-color: var(--kauth-foreground); box-shadow: 0 0 0 3px color-mix(in oklab, var(--kauth-foreground) 12%, transparent); }
+@media (pointer: coarse) {
+  .kauth .tap { min-width: 44px; min-height: 44px; }
+  .kauth .tap-link { display: inline-block; padding: 12px 6px; margin: -12px -6px; }
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .kauth input:not([type="checkbox"]):not([type="radio"]) { font-size: 16px; }
+}
+.kauth .auth-rise {
+  transition: opacity 320ms var(--kauth-ease-out), transform 320ms var(--kauth-ease-out);
+  transition-delay: calc(var(--i, 0) * 55ms);
+  @starting-style { opacity: 0; transform: translateY(8px); }
+}
+.kauth .auth-tilt {
+  transform: perspective(1400px) rotateX(7deg) rotateY(-13deg) rotateZ(2deg);
+  transform-origin: 30% 40%;
+  transition: opacity 520ms var(--kauth-ease-out), transform 520ms var(--kauth-ease-out);
+  @starting-style { opacity: 0; transform: perspective(1400px) rotateX(7deg) rotateY(-13deg) rotateZ(2deg) translateY(28px); }
+}
+@keyframes kauth-integration-scroll { to { transform: translateX(-50%); } }
+.kauth .integration-track { animation: kauth-integration-scroll 45s linear infinite; }
+.kauth [data-auth-form] { scrollbar-width: none; }
+.kauth [data-auth-form]::-webkit-scrollbar { display: none; }
+.kauth button:not(:disabled), .kauth a[href], .kauth label[for], .kauth input[type="checkbox"]:not(:disabled) { cursor: pointer; }
+.kauth button:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  .kauth .auth-rise, .kauth .auth-tilt { transition: opacity 150ms linear; transition-delay: 0s; }
+  .kauth .integration-track { animation: none; }
+  .kauth .press:active:not(:disabled) { transform: none; }
+}
