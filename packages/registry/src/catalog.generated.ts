@@ -2604,5 +2604,53 @@ export const catalog: CatalogItem[] = [
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE",
     "credit": "Drawn from scratch as vectors from the sizes, resolutions and densities Apple publishes (sources are in device-specs.ts). Unofficial and not endorsed by Apple; Apple, iPhone and MacBook are trademarks of Apple Inc. No Apple artwork is included."
+  },
+  {
+    "slug": "country-picker",
+    "source": "nexxbuild",
+    "title": "Country picker: arc wheel with flags",
+    "description": "A Select your country button with a globe that opens a full-screen arc wheel. Scroll or drag a country onto the pointer, hold it for three seconds and it is selected with a burst of green particles. Flags for 249 countries, keyboard and screen-reader support, light and dark.",
+    "category": "Inputs",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/country-picker/country-picker.tsx",
+        "target": "components/country-picker/country-picker.tsx"
+      },
+      {
+        "path": "components/ui/country-picker/country-data.ts",
+        "target": "components/country-picker/country-data.ts"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Original NexxBuild component. The preview uses flags from the MIT-licensed flag-icons set (served from the hub); installed copies default to flagcdn.com and accept any flagSrc."
+  },
+  {
+    "slug": "search-action-bar",
+    "source": "nexxbuild",
+    "title": "Search Action Bar",
+    "description": "A search button that opens into a search field, four tabs and a glowing add button. Grows out of the button, closes on Escape or an outside press, works by keyboard, light and dark.",
+    "category": "Navigation",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/search-action-bar/search-action-bar.tsx",
+        "target": "components/search-action-bar/search-action-bar.tsx"
+      },
+      {
+        "path": "components/ui/search-action-bar/quick-action-bar.tsx",
+        "target": "components/search-action-bar/quick-action-bar.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Drawn from scratch: the icons, layout and motion are original to NexxBuild. No third-party artwork is included."
   }
 ];

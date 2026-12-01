@@ -302,6 +302,44 @@
           "target": "components/devices/device-specs.ts"
         }
       ]
+    },
+    {
+      "name": "country-picker",
+      "title": "Country picker: arc wheel with flags",
+      "description": "A Select your country button with a globe that opens a full-screen arc wheel. Scroll or drag a country onto the pointer, hold it for three seconds and it is selected with a burst of green particles. Flags for 249 countries, keyboard and screen-reader support, light and dark.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "credit": "Original NexxBuild component. The preview uses flags from the MIT-licensed flag-icons set (served from the hub); installed copies default to flagcdn.com and accept any flagSrc.",
+      "origin": "https://github.com/BIG-EEEE",
+      "files": [
+        {
+          "path": "src/components/ui/country-picker/country-picker.tsx",
+          "target": "components/country-picker/country-picker.tsx"
+        },
+        {
+          "path": "src/components/ui/country-picker/country-data.ts",
+          "target": "components/country-picker/country-data.ts"
+        }
+      ]
+    },
+    {
+      "name": "search-action-bar",
+      "title": "Search Action Bar",
+      "description": "A search button that opens into a search field, four tabs and a glowing add button. Grows out of the button, closes on Escape or an outside press, works by keyboard, light and dark.",
+      "dependencies": [],
+      "credit": "Drawn from scratch: the icons, layout and motion are original to NexxBuild. No third-party artwork is included.",
+      "origin": "https://github.com/BIG-EEEE",
+      "files": [
+        {
+          "path": "src/components/ui/search-action-bar/search-action-bar.tsx",
+          "target": "components/search-action-bar/search-action-bar.tsx"
+        },
+        {
+          "path": "src/components/ui/search-action-bar/quick-action-bar.tsx",
+          "target": "components/search-action-bar/quick-action-bar.tsx"
+        }
+      ]
     }
   ]
 }

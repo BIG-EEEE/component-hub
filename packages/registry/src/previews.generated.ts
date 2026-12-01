@@ -107,4 +107,6 @@ export const previews: Record<string, () => Promise<{ default: ComponentType<any
   'nexx-icons': () => import('./nexxbuild/components/registry/previews/items/nexx-icons'),
   'pos-receipt': () => import('./nexxbuild/components/registry/previews/items/pos-receipt'),
   'mockup-devices': () => import('./nexxbuild/components/registry/previews/items/mockup-devices'),
+  'country-picker': () => import('./nexxbuild/components/registry/previews/items/country-picker'),
+  'search-action-bar': () => import('./nexxbuild/components/registry/previews/items/search-action-bar'),
 };

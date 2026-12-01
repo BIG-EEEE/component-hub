@@ -41,4 +41,5 @@ export const demos: Record<string, () => Promise<{ default: ComponentType<any> }
   'stretch-switch': () => import('./easyui/components/docs/detail/demos/items/stretch-switch.demo'),
   'metric-hud': () => import('./easyui/components/docs/detail/demos/items/metric-hud.demo'),
   'torque-dial': () => import('./easyui/components/docs/detail/demos/items/torque-dial.demo'),
+  'search-action-bar': () => import('./nexxbuild/components/docs/detail/demos/items/search-action-bar.demo'),
 };
