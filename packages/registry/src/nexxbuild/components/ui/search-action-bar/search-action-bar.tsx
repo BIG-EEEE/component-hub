@@ -75,15 +75,23 @@ export function SearchActionBar({
         id={panelId}
         inert={!open}
         data-state={open ? 'open' : 'closed'}
-        className={`col-start-1 row-start-1 flex w-full justify-center motion-reduce:[clip-path:none] motion-reduce:transition-[opacity] ${
+        className={`col-start-1 row-start-1 flex w-full justify-center motion-reduce:[clip-path:none] motion-reduce:transition-[opacity] motion-reduce:[transition-duration:200ms] ${
           instant ? '!transition-none' : ''
         } ${
+          // Smooth ease-in-out (slow-fast-slow). It opens a little slower than it closes; the fade finishes before the growth does.
           open
-            ? 'visible opacity-100 transition-[clip-path,opacity] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] [clip-path:inset(-100px_-100px_-100px_-100px_round_140px)]'
-            : 'invisible opacity-0 transition-[clip-path,opacity,visibility] duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)] [clip-path:inset(calc(50%_-_28px)_calc(50%_-_28px)_calc(50%_-_28px)_calc(50%_-_28px)_round_28px)]'
+            ? 'visible opacity-100 transition-[clip-path,opacity] [transition-duration:480ms,360ms] [transition-timing-function:cubic-bezier(0.65,0,0.35,1),cubic-bezier(0.4,0,0.2,1)] [clip-path:inset(-100px_-100px_-100px_-100px_round_140px)]'
+            : 'invisible opacity-0 transition-[clip-path,opacity,visibility] [transition-duration:340ms,260ms,340ms] [transition-timing-function:cubic-bezier(0.65,0,0.35,1),cubic-bezier(0.4,0,0.2,1),linear] [clip-path:inset(calc(50%_-_28px)_calc(50%_-_28px)_calc(50%_-_28px)_calc(50%_-_28px)_round_28px)]'
         }`}
       >
-        <QuickActionBar {...barProps} />
+        {/* The card settles in from slightly smaller while the opening grows around it. */}
+        <div
+          className={`flex w-full justify-center transition-transform ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transform-none ${
+            instant ? '!transition-none' : ''
+          } ${open ? 'scale-100 [transition-duration:480ms]' : 'scale-[0.94] [transition-duration:340ms]'}`}
+        >
+          <QuickActionBar {...barProps} />
+        </div>
       </div>
 
       <button
@@ -93,9 +101,14 @@ export function SearchActionBar({
         aria-label={triggerLabel}
         aria-expanded={open}
         aria-controls={panelId}
-        className={`col-start-1 row-start-1 grid size-14 place-items-center rounded-full border border-[#e2e4e8] bg-white text-neutral-900 shadow-[0_12px_30px_-12px_rgba(15,23,42,0.3)] outline-none transition-[opacity,transform,visibility] ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97] motion-reduce:transform-none motion-reduce:transition-[opacity] dark:border-white/10 dark:bg-[#17181b] dark:text-white dark:focus-visible:ring-lime-300 dark:focus-visible:ring-offset-[#1a1a1e] ${
+        className={`col-start-1 row-start-1 grid size-14 place-items-center rounded-full border border-[#e2e4e8] bg-white text-neutral-900 shadow-[0_12px_30px_-12px_rgba(15,23,42,0.3)] outline-none transition-[opacity,transform,visibility] ease-[cubic-bezier(0.4,0,0.2,1)] focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97] motion-reduce:transform-none motion-reduce:transition-[opacity] dark:border-white/10 dark:bg-[#17181b] dark:text-white dark:focus-visible:ring-lime-300 dark:focus-visible:ring-offset-[#1a1a1e] ${
           instant ? '!transition-none' : ''
-        } ${open ? 'invisible scale-90 opacity-0 duration-[120ms]' : 'visible scale-100 opacity-100 duration-[160ms]'}`}
+        } ${
+          // The button fades away as the card grows out of it, and returns just as the card shrinks back into it.
+          open
+            ? 'invisible scale-90 opacity-0 [transition-duration:220ms]'
+            : 'visible scale-100 opacity-100 [transition-duration:300ms]'
+        }`}
       >
         <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7.5" />

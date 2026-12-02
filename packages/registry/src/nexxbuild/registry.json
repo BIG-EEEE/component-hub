@@ -340,6 +340,22 @@
           "target": "components/search-action-bar/quick-action-bar.tsx"
         }
       ]
+    },
+    {
+      "name": "upload-files",
+      "title": "Upload files: animated trial upload card",
+      "description": "An Upload Files card. Click the box or drop a PDF or Word file and the row fills while small green sparkles ride the edge, longer for bigger files. Delete sends a red cut across the row in one second with red sparkles and a Deleted label. Files stay in the browser: nothing is saved or sent.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "credit": "Original NexxBuild component. No third-party artwork or animation library.",
+      "origin": "https://github.com/BIG-EEEE",
+      "files": [
+        {
+          "path": "src/components/ui/upload-files/upload-files.tsx",
+          "target": "components/upload-files/upload-files.tsx"
+        }
+      ]
     }
   ]
 }

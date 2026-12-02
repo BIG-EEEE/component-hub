@@ -13,7 +13,7 @@ const SOURCES = [
 ];
 
 const category = (slug, id) => {
-  if (id === 'nexxbuild') return slug.startsWith('auth-') ? 'Auth screens' : slug.startsWith('pdf-') ? 'PDF templates' : slug.startsWith('email-') ? 'Email templates' : slug.startsWith('pos-') ? 'Receipts' : slug.startsWith('mockup-') ? 'Mockups' : slug.startsWith('country-') ? 'Inputs' : slug.startsWith('search-') ? 'Navigation' : 'Icons';
+  if (id === 'nexxbuild') return slug.startsWith('auth-') ? 'Auth screens' : slug.startsWith('pdf-') ? 'PDF templates' : slug.startsWith('email-') ? 'Email templates' : slug.startsWith('pos-') ? 'Receipts' : slug.startsWith('mockup-') ? 'Mockups' : slug.startsWith('country-') ? 'Inputs' : slug.startsWith('search-') ? 'Navigation' : slug.startsWith('upload-') ? 'Inputs' : 'Icons';
   if (id === 'motion') return /rail|garment|product|cart/.test(slug) ? 'Commerce' : 'Motion';
   if (id === 'magicui') {
     if (/text|typing|word|hyper|morphing|aurora|sparkles|shiny|gradient-text|spinning/.test(slug)) return 'Text effects';

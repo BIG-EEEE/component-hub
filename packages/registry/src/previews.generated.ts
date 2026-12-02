@@ -109,4 +109,5 @@ export const previews: Record<string, () => Promise<{ default: ComponentType<any
   'mockup-devices': () => import('./nexxbuild/components/registry/previews/items/mockup-devices'),
   'country-picker': () => import('./nexxbuild/components/registry/previews/items/country-picker'),
   'search-action-bar': () => import('./nexxbuild/components/registry/previews/items/search-action-bar'),
+  'upload-files': () => import('./nexxbuild/components/registry/previews/items/upload-files'),
 };

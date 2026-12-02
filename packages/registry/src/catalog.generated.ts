@@ -2652,5 +2652,26 @@ export const catalog: CatalogItem[] = [
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE",
     "credit": "Drawn from scratch: the icons, layout and motion are original to NexxBuild. No third-party artwork is included."
+  },
+  {
+    "slug": "upload-files",
+    "source": "nexxbuild",
+    "title": "Upload files: animated trial upload card",
+    "description": "An Upload Files card. Click the box or drop a PDF or Word file and the row fills while small green sparkles ride the edge, longer for bigger files. Delete sends a red cut across the row in one second with red sparkles and a Deleted label. Files stay in the browser: nothing is saved or sent.",
+    "category": "Inputs",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/upload-files/upload-files.tsx",
+        "target": "components/upload-files/upload-files.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Original NexxBuild component. No third-party artwork or animation library."
   }
 ];
