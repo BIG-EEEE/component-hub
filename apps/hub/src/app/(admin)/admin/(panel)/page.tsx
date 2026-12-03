@@ -7,7 +7,10 @@ import { mailStatus } from '@/lib/email';
 import { ClearHealthButton } from '@/components/admin/Actions';
 import { listMessages, messageCounts, readAudit, readHealth, storage } from '@/lib/store';
 import type { Audit } from '@/lib/audit';
-import { Card, Empty, PageHead, StateBadge, Stat, when } from '@/components/admin/ui';
+import { Card, DemoBanner, Empty, PageHead, Panel, StateBadge, Stat, when } from '@/components/admin/ui';
+import { BarChart } from '@/components/admin/viz/BarChart';
+import { SeoGauge } from '@/components/admin/viz/SeoGauge';
+import { groupedData, loadTraffic } from '@/lib/admin-traffic';
 import { site } from '@/site.config';
 
 const n = (v: number) => Math.round(v).toLocaleString('en-GB');
@@ -29,6 +32,8 @@ export default async function Overview() {
     try { const r = (await plausibleQuery({ metrics: ['visitors', 'visits', 'pageviews'], range: [d.startDate, d.endDate], limit: 1 })).results[0]?.metrics ?? [0, 0, 0]; traffic = { visitors: r[0]!, visits: r[1]!, pageviews: r[2]! }; }
     catch (e) { trafficError = (e as Error).message; }
   }
+
+  const series = analytics.connected ? await loadTraffic() : null;
 
   const byId = Object.fromEntries(checks.map((c) => [c.id, c]));
   const counts = messageCounts();
@@ -59,6 +64,7 @@ export default async function Overview() {
         <Stat label="Page views" value={traffic ? n(traffic.pageviews) : null} source={analytics.connected ? trafficSrc : 'Analytics is not connected'} />
       </div>
       {!analytics.connected && <div className="mt-4"><Empty title="Website analytics is not connected" text="Connect Plausible to count visitors, sessions and page views without cookies." href="/admin/integrations" cta="Set up analytics" /></div>}
+      {series && <div className="mt-4"><Panel flush title="Traffic" source="Source: Plausible. Last 7 days by day; longer ranges by week." className="h-[320px]"><BarChart ranges={groupedData(series.days)} series={[{ name: 'Visitors', color: 'var(--viz-1)' }, { name: 'Sessions', color: 'var(--viz-2)' }, { name: 'Page views', color: 'var(--viz-3)' }]} defaultRange="28D" /></Panel></div>}
 
       <div className="mt-8 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card title="Technical health" source={`Checked ${when(new Date(at).toISOString())}, from this server. Sitemap, robots.txt and the endpoints are measured now; the score comes from the last audit.`}
@@ -84,10 +90,7 @@ export default async function Overview() {
         <Card title="SEO health" action={<Link href="/admin/technical" className="text-[13px] text-text-muted hover:text-text-primary">Open audit</Link>}
           source={audit ? `From ${audit.pages} pages and ${audit.linksChecked} links crawled ${when(audit.ranAt)}. Score = 100 minus 6 per high, 3 per medium, 1 per low finding.` : 'No audit has been run yet.'}>
           {audit ? (
-            <div>
-              <p className="tnum text-[44px] font-semibold leading-none tracking-[-0.04em]">{audit.score}<span className="text-[18px] text-text-muted"> / 100</span></p>
-              <p className="mt-3 text-[13px] text-text-secondary">{audit.counts.high} high, {audit.counts.medium} medium, {audit.counts.low} low findings.</p>
-            </div>
+            <div className="min-h-[320px]"><SeoGauge score={audit.score} high={audit.counts.high} medium={audit.counts.medium} low={audit.counts.low} /></div>
           ) : <Empty title="Not audited yet" text="Run the technical audit to get a score based on real checks of your pages." href="/admin/technical" cta="Run the audit" />}
         </Card>
       </div>

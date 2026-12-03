@@ -112,7 +112,7 @@ export function AdminFrame({ email, role, unread, children }: { email: string; r
           </div>
         </header>
         <div className="md:min-h-0 md:flex-1 md:overflow-y-auto">
-          <main className="mx-auto w-full max-w-[1240px] px-4 pb-12 pt-3 md:px-8">{children}</main>
+          <main className="admin-flat mx-auto w-full max-w-[1240px] px-4 pb-12 pt-3 md:px-8">{children}</main>
         </div>
       </div>
     </div>

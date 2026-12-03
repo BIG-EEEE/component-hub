@@ -12,6 +12,7 @@
 //   PLAUSIBLE_SITE_ID             the site as registered in Plausible; defaults to this site's own domain
 //   PLAUSIBLE_HOST                defaults to https://plausible.io; set it for a self-hosted instance (https, public address only)
 import crypto from 'node:crypto';
+import { demoGsc, demoOn, demoPlausible } from './demo-data';
 import { readIntegrationValues } from './store.ts';
 
 export type Integration = { id: 'gsc' | 'analytics'; name: string; connected: boolean; missing: string[]; note: string };
@@ -63,6 +64,7 @@ const siteHost = () => { try { return new URL(process.env.NEXT_PUBLIC_SITE_URL ?
 const plausibleSite = (cfg: Cfg) => cfg('PLAUSIBLE_SITE_ID') ?? cfg('NEXT_PUBLIC_PLAUSIBLE_DOMAIN') ?? siteHost();
 
 export function gscStatus(): Integration {
+  if (demoOn()) return { id: 'gsc', name: 'Google Search Console', connected: true, missing: [], note: 'DEMO DATA (development only).' };
   const missing: string[] = [];
   if (!val('GSC_SITE_URL')) missing.push('GSC_SITE_URL');
   if (!gscCredentials(val)) missing.push('GSC_SERVICE_ACCOUNT_JSON (or GSC_CLIENT_EMAIL and GSC_PRIVATE_KEY)');
@@ -70,6 +72,7 @@ export function gscStatus(): Integration {
 }
 
 export function analyticsStatus(): Integration {
+  if (demoOn()) return { id: 'analytics', name: 'Website analytics (Plausible)', connected: true, missing: [], note: 'DEMO DATA (development only).' };
   const missing: string[] = [];
   if (!val('PLAUSIBLE_API_KEY')) missing.push('PLAUSIBLE_API_KEY');
   if (!plausibleSite(val)) missing.push('PLAUSIBLE_SITE_ID');
@@ -126,7 +129,7 @@ async function gscRequest(o: { startDate: string; endDate: string; dimensions: G
 }
 
 /** One Search Analytics query. Dates are YYYY-MM-DD. Throws with a safe message; never includes credentials. */
-export const gscQuery = (o: { startDate: string; endDate: string; dimensions: GscDimension[]; rowLimit?: number }, f: Fetch = fetch): Promise<GscRow[]> => gscRequest(o, f, val);
+export const gscQuery = (o: { startDate: string; endDate: string; dimensions: GscDimension[]; rowLimit?: number }, f: Fetch = fetch): Promise<GscRow[]> => (demoOn() ? Promise.resolve(demoGsc(o)) : gscRequest(o, f, val));
 
 // ---- Plausible ----
 export type PlausibleResult = { results: { metrics: number[]; dimensions: string[] }[] };
@@ -147,7 +150,7 @@ async function plausibleRequest(o: { metrics: string[]; dimensions?: string[]; r
 }
 
 /** One Stats API v2 query. `range` is Plausible's own: "7d", "30d", "month" or [start, end]. */
-export const plausibleQuery = (o: { metrics: string[]; dimensions?: string[]; range: string | [string, string]; limit?: number }, f: Fetch = fetch): Promise<PlausibleResult> => plausibleRequest(o, f, val);
+export const plausibleQuery = (o: { metrics: string[]; dimensions?: string[]; range: string | [string, string]; limit?: number }, f: Fetch = fetch): Promise<PlausibleResult> => (demoOn() ? Promise.resolve(demoPlausible(o)) : plausibleRequest(o, f, val));
 
 // ---- testing a connection (used by Admin > Integrations before and after saving) ----
 export type TestResult = { ok: boolean; message: string; hint?: string };

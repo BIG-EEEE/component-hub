@@ -96,3 +96,22 @@ html, body { overflow-x: clip; }
   backdrop-filter: blur(18px) saturate(1.6);
 }
 .popup-panel { background: var(--panel); border: 1px solid var(--border); }
+
+/* Admin: flat. No shadows anywhere in the admin, and scroll areas have no scrollbar and fade softly at their edges instead of cutting. */
+.admin-flat *{box-shadow:none!important;text-shadow:none!important}
+.no-scrollbar{scrollbar-width:none;-ms-overflow-style:none}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.scroll-fade{padding-top:10px;padding-bottom:26px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10px,#000 calc(100% - 26px),transparent 100%)}
+:root{--viz-1:#257de0}
+.dark{--viz-1:#338ced}
+@keyframes admin-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.admin-line-draw{animation:admin-line .9s cubic-bezier(.23,1,.32,1) both}
+@media (prefers-reduced-motion: reduce){.admin-line-draw{animation:none}}
+@keyframes admin-bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.admin-bar-grow{animation:admin-bar .6s cubic-bezier(.23,1,.32,1) both}
+@media (prefers-reduced-motion: reduce){.admin-bar-grow{animation:none}}
+@keyframes admin-bar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.admin-bar-grow{animation:admin-bar .6s cubic-bezier(.23,1,.32,1) both}
+@media (prefers-reduced-motion: reduce){.admin-bar-grow{animation:none}}
+:root{--viz-2:#d4690f;--viz-3:#1f8f63;--gauge-red:#d92d20;--gauge-yellow:#e0a100;--gauge-green:#1f8f63}
+.dark{--viz-2:#df7a1f;--viz-3:#34ab80;--gauge-red:#f0605a;--gauge-yellow:#e8b323;--gauge-green:#34ab80}

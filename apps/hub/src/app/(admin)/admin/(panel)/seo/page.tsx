@@ -1,21 +1,20 @@
 import { requireAdmin } from '@/lib/auth';
-import { analyticsStatus, plausibleQuery, rangeDates } from '@/lib/integrations';
-import { AreaChart, BarList, RangePicker } from '@/components/admin/Charts';
-import { Card, Empty, PageHead, Stat } from '@/components/admin/ui';
+import { analyticsStatus } from '@/lib/integrations';
+import { readAudit } from '@/lib/store';
+import type { Audit } from '@/lib/audit';
+import { areaData, kpiOf, loadTraffic } from '@/lib/admin-traffic';
+import { LineChart } from '@/components/admin/viz/LineChart';
+import { RankedList } from '@/components/admin/viz/RankedList';
+import { DemoBanner, Empty, PageHead, Panel, Stat } from '@/components/admin/ui';
 
 export const metadata = { title: 'SEO Analytics' };
 
 const n = (v: number) => Math.round(v).toLocaleString('en-GB');
-type Rows = { metrics: number[]; dimensions: string[] }[];
-const ask = async (o: Parameters<typeof plausibleQuery>[0]): Promise<{ rows: Rows; error?: string }> => {
-  try { return { rows: (await plausibleQuery(o)).results }; } catch (e) { return { rows: [], error: (e as Error).message }; }
-};
+const delta = (cur: number, prev: number) => (prev > 0 ? `${cur >= prev ? '+' : ''}${(((cur - prev) / prev) * 100).toFixed(0)}% vs the 28 days before` : undefined);
 
-export default async function SeoAnalytics({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
+export default async function SeoAnalytics() {
   await requireAdmin();
-  const d = rangeDates((await searchParams).range ?? '28d');
   const status = analyticsStatus();
-  const src = `Source: Plausible, ${d.startDate} to ${d.endDate}.`;
 
   if (!status.connected) {
     return (<>
@@ -24,36 +23,50 @@ export default async function SeoAnalytics({ searchParams }: { searchParams: Pro
     </>);
   }
 
-  const range: [string, string] = [d.startDate, d.endDate];
-  const [total, series, pages, sources, devices, countries] = await Promise.all([
-    ask({ metrics: ['visitors', 'visits', 'pageviews', 'bounce_rate'], range, limit: 1 }),
-    ask({ metrics: ['visitors'], dimensions: ['time:day'], range, limit: 100 }),
-    ask({ metrics: ['pageviews'], dimensions: ['event:page'], range, limit: 12 }),
-    ask({ metrics: ['visitors'], dimensions: ['visit:source'], range, limit: 10 }),
-    ask({ metrics: ['visitors'], dimensions: ['visit:device'], range, limit: 5 }),
-    ask({ metrics: ['visitors'], dimensions: ['visit:country_name'], range, limit: 10 }),
-  ]);
-  const t = total.rows[0]?.metrics;
-  const err = [total, series].find((r) => r.error)?.error;
-  const list = (r: { rows: Rows }) => r.rows.map((x) => ({ label: x.dimensions[0] || '(none)', value: x.metrics[0]! }));
+  const t = await loadTraffic();
+  if (!t) return null;
+  const visitors = kpiOf(t.days, (d) => d.visitors), visits = kpiOf(t.days, (d) => d.visits), views = kpiOf(t.days, (d) => d.pageviews);
+  const bounce = kpiOf(t.days.filter((d) => d.visits > 0), (d) => d.bounce, 'avg');
+  const src = 'Source: Plausible, last 28 days.';
+  const audit = readAudit<Audit>();
 
   return (
     <>
-      <PageHead title="SEO Analytics" lead="Visitors, page views and where they come from. Organic search appears under sources." actions={<RangePicker base="/admin/seo" current={d.key} />} />
-      {err && <p role="alert" className="mb-4 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px]">Plausible answered with an error: {err}.</p>}
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <Stat label="Visitors" value={t ? n(t[0]!) : null} source={src} />
-        <Stat label="Sessions" value={t ? n(t[1]!) : null} source={src} />
-        <Stat label="Page views" value={t ? n(t[2]!) : null} source={src} />
-        <Stat label="Bounce rate" value={t ? Math.round(t[3]!) + '%' : null} source={src} />
+      <DemoBanner />
+      <PageHead title="SEO Analytics" lead="Visitors, page views and where they come from." />
+      {t.error && <p role="alert" className="mb-3 rounded-xl border border-border bg-surface px-4 py-2.5 text-[13px]">Plausible answered with an error: {t.error}.</p>}
+
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <Stat label="Visitors" value={n(visitors.value)} hint={delta(visitors.value, visitors.previous)} source={src} />
+        <Stat label="Sessions" value={n(visits.value)} hint={delta(visits.value, visits.previous)} source={src} />
+        <Stat label="Page views" value={n(views.value)} hint={delta(views.value, views.previous)} source={src} />
+        <Stat label="Bounce rate" value={Math.round(bounce.value) + '%'} source={src} />
       </div>
-      <div className="mt-4"><Card title="Visitors per day" source={src}><AreaChart label="Visitors per day" points={series.rows.map((r) => ({ x: r.dimensions[0]!.slice(0, 10), y: r.metrics[0]! }))} /></Card></div>
-      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <Card title="Top pages" source={src}><BarList rows={list(pages)} /></Card>
-        <Card title="Traffic sources" source={src}><BarList rows={list(sources)} /></Card>
-        <Card title="Devices" source={src}><BarList rows={list(devices)} /></Card>
-        <Card title="Countries" source={src}><BarList rows={list(countries)} /></Card>
+
+      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <Panel flush title="Visitors" source="Source: Plausible, daily." className="lg:col-span-2"><LineChart ranges={areaData(t.days, (d) => d.visitors)} unit="visitors" defaultRange="28D" color="var(--viz-1)" /></Panel>
+        <Panel title="Traffic sources" source={src}><RankedList rows={t.sources} kind="source" tone="accent" empty="No visits recorded yet." /></Panel>
       </div>
+
+      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <Panel title="Countries" source={src}><RankedList rows={t.countries} kind="country" tone="accent" empty="No visits recorded yet." /></Panel>
+        <Panel title="Top pages" source="Source: Plausible, page views, last 28 days."><RankedList rows={t.pages} kind="text" tone="accent" empty="No page views recorded yet." /></Panel>
+        <Panel title="Devices" source={src}><RankedList rows={t.devices} kind="text" tone="accent" empty="No visits recorded yet." /></Panel>
+      </div>
+
+      {audit && (
+        <section className="mt-3 rounded-2xl border border-border bg-surface p-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-[14px] font-medium tracking-[-0.01em]">SEO health</h2>
+            <p className="text-[12px] text-text-secondary">{audit.counts.high} high, {audit.counts.medium} medium, {audit.counts.low} low findings</p>
+          </div>
+          <div className="mt-3 flex items-center gap-4">
+            <p className="tnum text-[32px] font-semibold leading-none tracking-[-0.03em]">{audit.score}<span className="text-[14px] text-text-muted"> / 100</span></p>
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-hover" role="img" aria-label={'SEO score ' + audit.score + ' out of 100'}><div className="h-full rounded-full bg-[var(--viz-1)]" style={{ width: audit.score + '%' }} /></div>
+          </div>
+          <p className="mt-2 truncate text-[11px] text-text-muted">Source: last technical audit, {audit.pages} pages and {audit.linksChecked} links.</p>
+        </section>
+      )}
     </>
   );
 }

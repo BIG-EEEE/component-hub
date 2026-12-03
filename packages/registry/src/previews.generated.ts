@@ -110,4 +110,8 @@ export const previews: Record<string, () => Promise<{ default: ComponentType<any
   'country-picker': () => import('./nexxbuild/components/registry/previews/items/country-picker'),
   'search-action-bar': () => import('./nexxbuild/components/registry/previews/items/search-action-bar'),
   'upload-files': () => import('./nexxbuild/components/registry/previews/items/upload-files'),
+  'chart-grouped-bars': () => import('./nexxbuild/components/registry/previews/items/chart-grouped-bars'),
+  'chart-line': () => import('./nexxbuild/components/registry/previews/items/chart-line'),
+  'chart-seo-gauge': () => import('./nexxbuild/components/registry/previews/items/chart-seo-gauge'),
+  'chart-ranked-list': () => import('./nexxbuild/components/registry/previews/items/chart-ranked-list'),
 };

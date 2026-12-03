@@ -2673,5 +2673,89 @@ export const catalog: CatalogItem[] = [
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE",
     "credit": "Original NexxBuild component. No third-party artwork or animation library."
+  },
+  {
+    "slug": "chart-grouped-bars",
+    "source": "nexxbuild",
+    "title": "Chart: grouped bars",
+    "description": "Bars grouped by period with one thin rounded bar per series in its own colour (for example visitors, sessions and page views). Legend with totals, hover or arrow-key readout, range tabs, flat and shadowless. The preview uses sample numbers.",
+    "category": "Charts & data",
+    "dependencies": [
+      "react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/charts/grouped-bars.tsx",
+        "target": "components/charts/grouped-bars.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Original NexxBuild component. No chart library, no third-party artwork."
+  },
+  {
+    "slug": "chart-line",
+    "source": "nexxbuild",
+    "title": "Chart: line over time",
+    "description": "A flat line chart: hairline grid, a smooth curve that never overshoots the data, a readout line instead of a floating tooltip, range tabs and arrow-key reading. Ink by default, any accent colour as a prop. The preview uses sample numbers.",
+    "category": "Charts & data",
+    "dependencies": [
+      "react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/charts/line-chart.tsx",
+        "target": "components/charts/line-chart.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Original NexxBuild component. No chart library, no third-party artwork."
+  },
+  {
+    "slug": "chart-seo-gauge",
+    "source": "nexxbuild",
+    "title": "Chart: score gauge",
+    "description": "A semi-circle score meter in red, yellow and green bands with rounded ends and a needle that swings to the score. The band is named in words and listed in a legend. Bands, colours and the detail line are props. The preview uses a sample score.",
+    "category": "Charts & data",
+    "dependencies": [
+      "react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/charts/seo-gauge.tsx",
+        "target": "components/charts/seo-gauge.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Original NexxBuild component. No chart library, no third-party artwork."
+  },
+  {
+    "slug": "chart-ranked-list",
+    "source": "nexxbuild",
+    "title": "Chart: ranked list",
+    "description": "A ranked list with an optional logo or flag per row, the count, the share and a thin one-hue bar. Give it a height and it scrolls inside with no scrollbar and a soft fade at the edges. The preview uses sample numbers.",
+    "category": "Charts & data",
+    "dependencies": [
+      "react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/charts/ranked-list.tsx",
+        "target": "components/charts/ranked-list.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Original NexxBuild component. No chart library, no third-party artwork."
   }
 ];

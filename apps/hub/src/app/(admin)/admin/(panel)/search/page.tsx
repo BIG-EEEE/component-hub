@@ -1,21 +1,24 @@
 import Link from 'next/link';
 import { requireAdmin } from '@/lib/auth';
 import { gscQuery, gscStatus, rangeDates, type GscDimension, type GscRow } from '@/lib/integrations';
-import { AreaChart, BarList, RangePicker } from '@/components/admin/Charts';
-import { Card, Empty, PageHead, Stat } from '@/components/admin/ui';
+import { loadSearchSeries, searchArea, searchKpi } from '@/lib/admin-traffic';
+import { LineChart } from '@/components/admin/viz/LineChart';
+import { RankedList } from '@/components/admin/viz/RankedList';
+import { DemoBanner, Empty, PageHead, Panel, Stat } from '@/components/admin/ui';
 
 export const metadata = { title: 'Search Performance' };
 
 const n = (v: number) => Math.round(v).toLocaleString('en-GB');
+const delta = (cur: number, prev: number) => (prev > 0 ? `${cur >= prev ? '+' : ''}${(((cur - prev) / prev) * 100).toFixed(0)}% vs the 28 days before` : undefined);
 const safe = async (dim: GscDimension[], d: { startDate: string; endDate: string }, limit: number): Promise<{ rows: GscRow[]; error?: string }> => {
   try { return { rows: await gscQuery({ startDate: d.startDate, endDate: d.endDate, dimensions: dim, rowLimit: limit }) }; } catch (e) { return { rows: [], error: (e as Error).message }; }
 };
 
-export default async function Search({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
+export default async function Search() {
   await requireAdmin();
-  const d = rangeDates((await searchParams).range ?? '28d');
+  const d = rangeDates('28d');
   const gsc = gscStatus();
-  const src = `Source: Google Search Console, ${d.startDate} to ${d.endDate} (the last ${d.days} days, ending two days ago because Google reports with a delay).`;
+  const src = `Source: Google Search Console, ${d.startDate} to ${d.endDate}.`;
 
   if (!gsc.connected) {
     return (<>
@@ -24,28 +27,35 @@ export default async function Search({ searchParams }: { searchParams: Promise<{
     </>);
   }
 
-  const [total, byDate, queries, pages, countries, devices] = await Promise.all([safe([], d, 1), safe(['date'], d, 100), safe(['query'], d, 15), safe(['page'], d, 15), safe(['country'], d, 10), safe(['device'], d, 5)]);
-  const t = total.rows[0];
-  const err = [total, byDate, queries, pages].find((r) => r.error)?.error;
-  const exp = (type: string) => <Link href={`/api/admin/export?type=${type}&range=${d.key}`} className="text-[13px] text-text-muted hover:text-text-primary">Export CSV</Link>;
+  const [series, queries, pages, countries, devices] = await Promise.all([loadSearchSeries(), safe(['query'], d, 50), safe(['page'], d, 50), safe(['country'], d, 50), safe(['device'], d, 5)]);
+  const days = series?.days ?? [];
+  const err = series?.error ?? [queries, pages].find((r) => r.error)?.error;
+  const exp = (type: string) => <Link href={`/api/admin/export?type=${type}&range=${d.key}`} className="text-[12px] text-text-muted hover:text-text-primary">Export CSV</Link>;
+  const clicks = searchKpi(days, (x) => x.clicks), impressions = searchKpi(days, (x) => x.impressions);
+  const ctr = searchKpi(days.filter((x) => x.impressions > 0), (x) => x.ctr * 100, 'avg'), position = searchKpi(days.filter((x) => x.position > 0), (x) => x.position, 'avg');
 
   return (
     <>
-      <PageHead title="Search Performance" lead="How the site shows up in Google search, straight from Search Console." actions={<RangePicker base="/admin/search" current={d.key} />} />
-      {err && <p role="alert" className="mb-4 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px]">Search Console answered with an error: {err}. Check the service account has access to the property.</p>}
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <Stat label="Clicks" value={t ? n(t.clicks) : null} source={src} />
-        <Stat label="Impressions" value={t ? n(t.impressions) : null} source={src} />
-        <Stat label="Average CTR" value={t ? (t.ctr * 100).toFixed(1) + '%' : null} source={src} />
-        <Stat label="Average position" value={t ? t.position.toFixed(1) : null} source={src} />
+      <DemoBanner />
+      <PageHead title="Search Performance" lead="How the site shows up in Google search." />
+      {err && <p role="alert" className="mb-3 rounded-xl border border-border bg-surface px-4 py-2.5 text-[13px]">Search Console answered with an error: {err}. Check the service account has access to the property.</p>}
+
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <Stat label="Clicks" value={n(clicks.value)} hint={delta(clicks.value, clicks.previous)} source={src} />
+        <Stat label="Impressions" value={n(impressions.value)} hint={delta(impressions.value, impressions.previous)} source={src} />
+        <Stat label="Average CTR" value={ctr.value.toFixed(1) + '%'} source={src} />
+        <Stat label="Average position" value={position.value.toFixed(1)} hint="Lower is better" source={src} />
       </div>
-      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <Card title="Clicks per day" source={src} action={exp('dates')}><AreaChart label="Clicks per day" points={byDate.rows.map((r) => ({ x: r.keys[0]!, y: r.clicks }))} /></Card>
-        <Card title="Impressions per day" source={src}><AreaChart label="Impressions per day" points={byDate.rows.map((r) => ({ x: r.keys[0]!, y: r.impressions }))} /></Card>
-        <Card title="Top queries" source={src} action={exp('queries')}><BarList rows={queries.rows.map((r) => ({ label: r.keys[0]!, value: r.clicks, sub: `${n(r.impressions)} impr · pos ${r.position.toFixed(1)}` }))} /></Card>
-        <Card title="Top landing pages" source={src} action={exp('pages')}><BarList rows={pages.rows.map((r) => ({ label: r.keys[0]!.replace(/^https?:\/\/[^/]+/, '') || '/', value: r.clicks, sub: `${(r.ctr * 100).toFixed(1)}% CTR` }))} /></Card>
-        <Card title="Countries" source={src} action={exp('countries')}><BarList rows={countries.rows.map((r) => ({ label: r.keys[0]!.toUpperCase(), value: r.clicks, sub: `${n(r.impressions)} impr` }))} /></Card>
-        <Card title="Devices" source={src} action={exp('devices')}><BarList rows={devices.rows.map((r) => ({ label: r.keys[0]!.toLowerCase(), value: r.clicks, sub: `${n(r.impressions)} impr` }))} /></Card>
+
+      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <Panel flush title="Clicks" source={src} action={exp('dates')} className="lg:col-span-2"><LineChart ranges={searchArea(days, (x) => x.clicks)} unit="clicks" defaultRange="28D" /></Panel>
+        <Panel title="Top queries" source={src} action={exp('queries')}><RankedList rows={queries.rows.map((r) => ({ label: r.keys[0]!, value: r.clicks, sub: `pos ${r.position.toFixed(1)}` }))} empty="No queries in this range." /></Panel>
+      </div>
+
+      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <Panel title="Landing pages" source={src} action={exp('pages')}><RankedList rows={pages.rows.map((r) => ({ label: r.keys[0]!.replace(/^https?:\/\/[^/]+/, '') || '/', value: r.clicks, sub: `${(r.ctr * 100).toFixed(1)}% CTR` }))} empty="No pages in this range." /></Panel>
+        <Panel title="Countries" source={src} action={exp('countries')}><RankedList rows={countries.rows.map((r) => ({ label: r.keys[0]!, value: r.clicks, sub: `${n(r.impressions)} impr` }))} kind="country" empty="No countries in this range." /></Panel>
+        <Panel title="Devices" source={src} action={exp('devices')}><RankedList rows={devices.rows.map((r) => ({ label: r.keys[0]!.charAt(0) + r.keys[0]!.slice(1).toLowerCase(), value: r.clicks }))} empty="No device data in this range." /></Panel>
       </div>
     </>
   );

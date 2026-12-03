@@ -356,6 +356,70 @@
           "target": "components/upload-files/upload-files.tsx"
         }
       ]
+    },
+    {
+      "name": "chart-grouped-bars",
+      "title": "Chart: grouped bars",
+      "description": "Bars grouped by period with one thin rounded bar per series in its own colour (for example visitors, sessions and page views). Legend with totals, hover or arrow-key readout, range tabs, flat and shadowless. The preview uses sample numbers.",
+      "dependencies": [
+        "react"
+      ],
+      "credit": "Original NexxBuild component. No chart library, no third-party artwork.",
+      "origin": "https://github.com/BIG-EEEE",
+      "files": [
+        {
+          "path": "src/components/ui/charts/grouped-bars.tsx",
+          "target": "components/charts/grouped-bars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-line",
+      "title": "Chart: line over time",
+      "description": "A flat line chart: hairline grid, a smooth curve that never overshoots the data, a readout line instead of a floating tooltip, range tabs and arrow-key reading. Ink by default, any accent colour as a prop. The preview uses sample numbers.",
+      "dependencies": [
+        "react"
+      ],
+      "credit": "Original NexxBuild component. No chart library, no third-party artwork.",
+      "origin": "https://github.com/BIG-EEEE",
+      "files": [
+        {
+          "path": "src/components/ui/charts/line-chart.tsx",
+          "target": "components/charts/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-seo-gauge",
+      "title": "Chart: score gauge",
+      "description": "A semi-circle score meter in red, yellow and green bands with rounded ends and a needle that swings to the score. The band is named in words and listed in a legend. Bands, colours and the detail line are props. The preview uses a sample score.",
+      "dependencies": [
+        "react"
+      ],
+      "credit": "Original NexxBuild component. No chart library, no third-party artwork.",
+      "origin": "https://github.com/BIG-EEEE",
+      "files": [
+        {
+          "path": "src/components/ui/charts/seo-gauge.tsx",
+          "target": "components/charts/seo-gauge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-ranked-list",
+      "title": "Chart: ranked list",
+      "description": "A ranked list with an optional logo or flag per row, the count, the share and a thin one-hue bar. Give it a height and it scrolls inside with no scrollbar and a soft fade at the edges. The preview uses sample numbers.",
+      "dependencies": [
+        "react"
+      ],
+      "credit": "Original NexxBuild component. No chart library, no third-party artwork.",
+      "origin": "https://github.com/BIG-EEEE",
+      "files": [
+        {
+          "path": "src/components/ui/charts/ranked-list.tsx",
+          "target": "components/charts/ranked-list.tsx"
+        }
+      ]
     }
   ]
 }

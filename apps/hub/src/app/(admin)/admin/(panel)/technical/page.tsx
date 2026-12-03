@@ -4,6 +4,7 @@ import { readAudit } from '@/lib/store';
 import type { Audit, Severity } from '@/lib/audit';
 import { RunButton } from '@/components/admin/Actions';
 import { Card, Empty, PageHead, when } from '@/components/admin/ui';
+import { SeoGauge } from '@/components/admin/viz/SeoGauge';
 import { cn } from '@/lib/cn';
 
 export const metadata = { title: 'Technical SEO' };
@@ -24,15 +25,19 @@ export default async function Technical({ searchParams }: { searchParams: Promis
         <Empty title="No audit yet" text="Run the audit to crawl every page in the sitemap and check titles, descriptions, canonicals, headings, images, structured data, links and robots rules. It takes about half a minute." />
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-            <div className="rounded-2xl border border-border bg-surface p-5"><p className="text-[13px] text-text-muted">Score</p><p className="tnum mt-2 text-[28px] font-semibold leading-none">{audit.score}<span className="text-[15px] text-text-muted"> / 100</span></p><p className="mt-3 text-[12px] text-text-muted">100 − 6 per high, 3 per medium, 1 per low</p></div>
-            {(['high', 'medium', 'low'] as const).map((k) => (
-              <Link key={k} href={sev === k ? '/admin/technical' : `/admin/technical?severity=${k}`} className={cn('press rounded-2xl border bg-surface p-5 hover-fine:border-border-hover', sev === k ? 'border-text-primary' : 'border-border')}>
-                <p className="text-[13px] capitalize text-text-muted">{k} severity</p><p className="tnum mt-2 text-[28px] font-semibold leading-none">{audit.counts[k]}</p><p className="mt-3 text-[12px] text-text-muted">{sev === k ? 'Showing only these. Tap to clear.' : 'Tap to filter'}</p>
-              </Link>
-            ))}
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <Card title="Score">
+              <SeoGauge score={audit.score} high={audit.counts.high} medium={audit.counts.medium} low={audit.counts.low} />
+            </Card>
+            <div className="grid grid-cols-3 gap-3 lg:grid-cols-1 lg:gap-4">
+              {(['high', 'medium', 'low'] as const).map((k) => (
+                <Link key={k} href={sev === k ? '/admin/technical' : '/admin/technical?severity=' + k} className={cn('press flex flex-col justify-center rounded-2xl border bg-surface p-4 sm:p-5 hover-fine:border-border-hover', sev === k ? 'border-text-primary' : 'border-border')}>
+                  <p className="text-[13px] capitalize text-text-muted">{k}<span className="hidden sm:inline"> severity</span></p><p className="tnum mt-2 text-[28px] font-semibold leading-none">{audit.counts[k]}</p><p className="mt-3 hidden text-[12px] text-text-muted sm:block">{sev === k ? 'Showing only these. Tap to clear.' : 'Tap to filter'}</p>
+                </Link>
+              ))}
+            </div>
           </div>
-          <p className="mt-3 text-[12px] text-text-muted">Automated, from the server HTML of {audit.pages} pages and {audit.linksChecked} internal links on {audit.origin}, crawled {when(audit.ranAt)}.</p>
+          <p className="mt-3 text-[12px] text-text-muted">Automated, from the server HTML of {audit.pages} pages and {audit.linksChecked} internal links on {audit.origin}, crawled {when(audit.ranAt)}. Score = 100 minus 6 per high, 3 per medium, 1 per low finding. Tap a severity to filter the list.</p>
 
           <div className="mt-6">
             {shown.length === 0 ? <Empty title={sev ? 'Nothing at this severity' : 'No problems found'} text="Every automated check passed for the pages that were crawled." /> : (
