@@ -3,6 +3,7 @@ import path from 'node:path';
 import { catalog, categories, countBySource } from '@hub/registry';
 import { sourceRoot } from '@hub/registry/server';
 import { site } from '@/site.config';
+import { withAcknowledgement } from '@/lib/acknowledge';
 
 /** The MCP tools served at /api/mcp. Their input shapes are fixed in packages/contracts/schemas/mcp-tools.schema.json. */
 export const TOOLS = [
@@ -38,7 +39,7 @@ function readFiles(slug: string) {
   const item = find(slug);
   const root = sourceRoot(item.source);
   return item.files.flatMap((f) => {
-    try { return [{ path: f.target, content: fs.readFileSync(path.join(root, f.path), 'utf8') }]; } catch { return []; }
+    try { return [{ path: f.target, content: withAcknowledgement(item, fs.readFileSync(path.join(root, f.path), 'utf8'), f.path) }]; } catch { return []; }
   });
 }
 

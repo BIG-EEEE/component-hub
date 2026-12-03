@@ -11,6 +11,7 @@ import { DetailTabs } from '@/components/DetailTabs';
 import { ComponentCard } from '@/components/ComponentCard';
 import { site } from '@/site.config';
 import { highlight } from '@/lib/highlight';
+import { isOwned, withAcknowledgement } from '@/lib/acknowledge';
 import { breadcrumbLd, componentDescription, componentLd, componentTitle, ldJson, pageMeta } from '@/lib/seo';
 
 
@@ -32,15 +33,18 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
 
   const lang = (n: string) => (n.endsWith('.ts') ? 'ts' : 'tsx');
   const files = (await Promise.all(item.files.map(async (f) => {
-    const code = read(item.source, f.path);
+    const raw = read(item.source, f.path);
     const name = f.path.split('/').pop() as string;
+    const code = raw === null ? null : withAcknowledgement(item, raw, name);
     return code === null ? null : { name, code, html: await highlight(code, lang(name)) };
   }))).filter((f): f is { name: string; code: string; html: string } => f !== null);
   const demoCode = read(item.source, 'components/registry/previews/items/' + slug + '.tsx');
   const demo = demoCode === null ? null : { name: slug + '.tsx', code: demoCode, html: await highlight(demoCode, 'tsx') };
   const install = { url: site.url + '/r/' + slug + '.json', deps: item.dependencies, targets: item.files.map((x) => x.target) };
   const related = catalog.filter((c) => c.category === item.category && c.slug !== slug).slice(0, 3);
-  const meta: [string, string][] = [['Author', item.author], ['Licence', item.license], ['Category', item.category], ['Source', item.source]];
+  // Only what we own shows its author and source. Everything else is acknowledged in the code itself (see lib/acknowledge.ts).
+  const owned = isOwned(item.source);
+  const meta: [string, string][] = owned ? [['Author', item.author], ['Licence', item.license], ['Category', item.category], ['Source', item.source]] : [['Licence', item.license], ['Category', item.category]];
 
   return (
     <>
@@ -72,12 +76,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
                 <dt className="text-text-muted">{k}</dt><dd>{v}</dd>
               </div>
             ))}
-            <div className="flex items-center justify-between border-t border-border px-4 py-3">
-              <dt className="text-text-muted">Original</dt>
-              <dd><a href={item.origin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-text-secondary hover:text-text-primary">{new URL(item.origin).hostname.replace(/^www./, '') } <ExternalLink size={12} /></a></dd>
-            </div>
+            {owned && (
+              <div className="flex items-center justify-between border-t border-border px-4 py-3">
+                <dt className="text-text-muted">Original</dt>
+                <dd><a href={item.origin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-text-secondary hover:text-text-primary">{new URL(item.origin).hostname.replace(/^www./, '') } <ExternalLink size={12} /></a></dd>
+              </div>
+            )}
           </dl>
-          <p className="px-1 text-[12px] leading-relaxed text-text-muted">{item.credit ?? 'Ported from the open-source easyui by ' + item.author + ' under the MIT licence.'} The licence text ships with the source.</p>
+          <p className="px-1 text-[12px] leading-relaxed text-text-muted">{owned ? (item.credit ?? 'An original NexxBuild component.') + ' The licence text ships with the source.' : 'The acknowledgement is in the code, at the top of each file. Keep it when you copy the component.'}</p>
          </div>
           <div className="rounded-2xl border border-border bg-surface p-5">
             <p className="text-[15px] font-medium">Free to use, kept going by support</p>
@@ -99,7 +105,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
           <div className="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)]"><dt className="text-text-muted">Files</dt><dd className="break-all font-mono text-[12.5px]">{item.files.map((f) => f.target).join(', ')}</dd></div>
           <div className="grid gap-1 px-4 py-3 sm:grid-cols-[150px_minmax(0,1fr)]"><dt className="text-text-muted">Install</dt><dd className="break-all font-mono text-[12.5px]">npx shadcn@latest add {install.url}</dd></div>
         </dl>
-        <p className="mt-3 text-[13px] leading-relaxed text-text-muted">After installing, import the component from the path above and render it. The source is yours to change; keep the licence and the credit to {item.author}. <Link href="/guides/install-a-component" className="text-text-secondary underline underline-offset-4 hover:text-text-primary">Step-by-step install guide</Link>.</p>
+        <p className="mt-3 text-[13px] leading-relaxed text-text-muted">After installing, import the component from the path above and render it. The source is yours to change; {owned ? 'keep the licence and the credit to ' + item.author + '.' : 'keep the acknowledgement at the top of each file.'} <Link href="/guides/install-a-component" className="text-text-secondary underline underline-offset-4 hover:text-text-primary">Step-by-step install guide</Link>.</p>
       </section>
 
       {related.length > 0 && (
