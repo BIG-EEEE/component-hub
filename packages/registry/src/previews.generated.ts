@@ -114,4 +114,5 @@ export const previews: Record<string, () => Promise<{ default: ComponentType<any
   'chart-line': () => import('./nexxbuild/components/registry/previews/items/chart-line'),
   'chart-seo-gauge': () => import('./nexxbuild/components/registry/previews/items/chart-seo-gauge'),
   'chart-ranked-list': () => import('./nexxbuild/components/registry/previews/items/chart-ranked-list'),
+  'focus-stack': () => import('./nexxbuild/components/registry/previews/items/focus-stack'),
 };

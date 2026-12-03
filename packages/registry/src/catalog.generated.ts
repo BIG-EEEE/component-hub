@@ -2757,5 +2757,26 @@ export const catalog: CatalogItem[] = [
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE",
     "credit": "Original NexxBuild component. No chart library, no third-party artwork."
+  },
+  {
+    "slug": "focus-stack",
+    "source": "nexxbuild",
+    "title": "Focus stack: animated step list",
+    "description": "A vertical stack of steps with one in focus. The focused card is large and bright in the middle and the cards above and below it shrink and fade, like a wheel seen side-on. It rolls on by itself with an ease-out glide; hover pauses it, a click or the arrow keys choose a step, and with reduced motion it stays still. Scales to the width it is given. Light and dark.",
+    "category": "Cards & display",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "files": [
+      {
+        "path": "components/ui/focus-stack/focus-stack.tsx",
+        "target": "components/focus-stack/focus-stack.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Original NexxBuild component. No animation library."
   }
 ];
