@@ -22,7 +22,7 @@ function handle(m: Rpc) {
   const isNote = m.id === undefined;
   switch (m.method) {
     case 'initialize':
-      return ok(m.id, { protocolVersion: PROTOCOL, capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'component-hub', version: '1.0.0' }, instructions: 'Search the library with search_components, read a component with get_component, then install_component for the command.' });
+      return ok(m.id, { protocolVersion: PROTOCOL, capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'nexxbuild', version: '1.0.0' }, instructions: 'Search the library with search_components, read a component with get_component, then install_component for the command.' });
     case 'ping': return ok(m.id, {});
     case 'tools/list': return ok(m.id, { tools: TOOLS });
     case 'tools/call': {

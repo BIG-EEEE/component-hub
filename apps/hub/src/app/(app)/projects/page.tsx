@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMeta({ title: 'Projects', description: `We
 // A link appears only where the address was checked and answered. The rest are listed without one.
 type Project = { name: string; kind: string; text: string; url?: string; stack: string[] };
 const PROJECTS: Project[] = [
-  { name: 'NexxBuild', kind: 'Component library', text: 'This site: 84 components, an MCP server for coding agents, collections and themes.', url: 'https://component-hub-ruby.vercel.app', stack: ['Next.js', 'Tailwind', 'MCP'] },
+  { name: 'NexxBuild', kind: 'Component library', text: 'This site: 113 components, an MCP server for coding agents, collections and themes.', url: 'https://nexxbuild.org', stack: ['Next.js', 'Tailwind', 'MCP'] },
   { name: 'NexxBuild', kind: 'Agency website', text: 'A web agency site with a 3D About page, a turning globe of the stack and a project showcase.', url: 'https://nexxbuild.org', stack: ['Next.js', 'Laravel', 'three.js'] },
   { name: 'Adom Import GH', kind: 'E-commerce', text: 'An import shopping site with pre-orders, shipping and minimum order quantities.', url: 'https://adomimportgh.com', stack: ['Storefront', 'Pre-orders'] },
   { name: 'Kwesi Moore Digital', kind: 'Agency website', text: 'A web agency site and client hub.', url: 'https://kwesimooredigital.com', stack: ['Laravel', 'PHP'] },

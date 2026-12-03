@@ -7,17 +7,17 @@ type Client = { id: string; name: string; logo: string; colour?: boolean; where:
 
 /** One tab per coding agent, each with the exact command or config for it. `url` is the server address. */
 export function McpClients({ url }: { url: string }) {
-  const json = JSON.stringify({ mcpServers: { 'component-hub': { url } } }, null, 2);
+  const json = JSON.stringify({ mcpServers: { 'nexxbuild': { url } } }, null, 2);
   const clients: Client[] = [
     { id: 'claude', name: 'Claude Code', logo: '/clients/claude.svg', colour: true, where: 'Run this in your terminal.',
-      steps: [{ t: 'Add the server', code: `claude mcp add --transport http component-hub ${url}`, lang: 'bash' }, { t: 'Check it is connected', code: 'claude mcp list', lang: 'bash' }] },
+      steps: [{ t: 'Add the server', code: `claude mcp add --transport http nexxbuild ${url}`, lang: 'bash' }, { t: 'Check it is connected', code: 'claude mcp list', lang: 'bash' }] },
     { id: 'cursor', name: 'Cursor', logo: '/clients/cursor.svg', where: 'Add to .cursor/mcp.json in your project, or ~/.cursor/mcp.json for every project.',
       steps: [{ t: 'Paste the config', code: json, lang: 'json' }, { t: 'Restart Cursor, then open Settings → MCP and check it shows a green dot.' }] },
     { id: 'codex', name: 'Codex', logo: '/clients/openai.svg', where: 'Add to ~/.codex/config.toml.',
-      steps: [{ t: 'Paste the config', code: `[mcp_servers.component-hub]\nurl = "${url}"`, lang: 'toml' }, { t: 'Restart Codex and run /mcp to see the tools.' }],
+      steps: [{ t: 'Paste the config', code: `[mcp_servers.nexxbuild]\nurl = "${url}"`, lang: 'toml' }, { t: 'Restart Codex and run /mcp to see the tools.' }],
       note: 'Config fields change between Codex versions. If this one is rejected, check the Codex MCP docs for the remote-server field.' },
     { id: 'windsurf', name: 'Windsurf', logo: '/clients/windsurf.svg', where: 'Add to ~/.codeium/windsurf/mcp_config.json.',
-      steps: [{ t: 'Paste the config', code: JSON.stringify({ mcpServers: { 'component-hub': { serverUrl: url } } }, null, 2), lang: 'json' }, { t: 'Refresh the MCP list in Windsurf.' }],
+      steps: [{ t: 'Paste the config', code: JSON.stringify({ mcpServers: { 'nexxbuild': { serverUrl: url } } }, null, 2), lang: 'json' }, { t: 'Refresh the MCP list in Windsurf.' }],
       note: 'Windsurf calls the address field serverUrl. Check its docs if the file location has moved.' },
     { id: 'other', name: 'Any MCP client', logo: '', where: 'The server speaks MCP over HTTP: a POST with a JSON-RPC body.',
       steps: [{ t: 'Server address', code: url, lang: 'text' }, { t: 'Try it from a terminal', code: `curl -s ${url} \\\n  -H 'content-type: application/json' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`, lang: 'bash' }] },
