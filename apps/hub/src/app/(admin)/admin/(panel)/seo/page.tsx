@@ -1,6 +1,7 @@
 import { requireAdmin } from '@/lib/auth';
 import { analyticsStatus } from '@/lib/integrations';
-import { readAudit } from '@/lib/store';
+import { readAudit, readInstalls } from '@/lib/store';
+import { catalog } from '@hub/registry';
 import type { Audit } from '@/lib/audit';
 import { areaData, kpiOf, loadTraffic } from '@/lib/admin-traffic';
 import { LineChart } from '@/components/admin/viz/LineChart';
@@ -29,6 +30,11 @@ export default async function SeoAnalytics() {
   const bounce = kpiOf(t.days.filter((d) => d.visits > 0), (d) => d.bounce, 'avg');
   const src = 'Source: Plausible, last 28 days.';
   const audit = readAudit<Audit>();
+  // Installs: one anonymous tick per install through the install command, per component per day.
+  const since = new Date(Date.now() - 27 * 86_400_000).toISOString().slice(0, 10);
+  const names = new Map(catalog.map((c) => [c.slug, c.title]));
+  const installRows = Object.entries(readInstalls()).map(([slug, days]) => ({ label: names.get(slug) ?? slug, value: Object.entries(days).filter(([d]) => d >= since).reduce((a, [, n]) => a + n, 0) })).filter((r) => r.value > 0);
+  const installTotal = installRows.reduce((a, r) => a + r.value, 0);
 
   return (
     <>
@@ -52,6 +58,10 @@ export default async function SeoAnalytics() {
         <Panel title="Countries" source={src}><RankedList rows={t.countries} kind="country" tone="accent" empty="No visits recorded yet." /></Panel>
         <Panel title="Top pages" source="Source: Plausible, page views, last 28 days."><RankedList rows={t.pages} kind="text" tone="accent" empty="No page views recorded yet." /></Panel>
         <Panel title="Devices" source={src}><RankedList rows={t.devices} kind="text" tone="accent" empty="No visits recorded yet." /></Panel>
+      </div>
+
+      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <Panel title="Component installs" source={'Installs through the install command, last 28 days: ' + n(installTotal) + '. Counted anonymously: which component and which day, never who.'} className="lg:col-span-1"><RankedList rows={installRows} tone="accent" empty="No installs counted yet." /></Panel>
       </div>
 
       {audit && (

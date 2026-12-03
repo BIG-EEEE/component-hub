@@ -65,7 +65,7 @@ export function llmsTxt(): string {
     `- [All components](${abs('/components')}): the full catalog with live previews.`,
     `- [MCP server](${abs('/mcp')}): connect Claude Code, Cursor, Codex or Windsurf to search and install components.`,
     `- [Collections](${abs('/collections')}): save components into your own sets.`,
-    `- [Add a component](${abs('/submit')}): submit a component, or ask us to generalise one.`,
+    `- [Feature a website](${abs('/feature')}): show us a site that uses our components; approved sites are listed there.`,
     `- [Support us](${abs('/support')}): how to help keep the library free.`,
     `- [About](${abs('/about')}): who builds this and why.`,
     '',

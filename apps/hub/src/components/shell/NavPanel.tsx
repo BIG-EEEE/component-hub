@@ -91,7 +91,7 @@ function NavInner({ sources, categories, collapsed, onNavigate, path, source, ca
       {!collapsed ? <p className="mt-4 px-2.5 pb-1 text-[12px] text-text-muted">Work with us</p> : <div className="mx-2.5 my-2 h-px bg-border" />}
       {flat('/contact?topic=hire', <Briefcase strokeWidth={1.6} />, 'Hire us', path === '/contact' && topic === 'hire')}
       {flat('/contact?topic=work', <Handshake strokeWidth={1.6} />, 'Work with us', path === '/contact' && topic === 'work')}
-      {flat('/submit', <Plus strokeWidth={1.6} />, 'Add a component', path === '/submit')}
+      {flat('/feature', <Plus strokeWidth={1.6} />, 'Feature a website', path === '/feature')}
     </nav>
   );
 }

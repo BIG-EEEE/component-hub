@@ -12,7 +12,7 @@
 //   PLAUSIBLE_SITE_ID             the site as registered in Plausible; defaults to this site's own domain
 //   PLAUSIBLE_HOST                defaults to https://plausible.io; set it for a self-hosted instance (https, public address only)
 import crypto from 'node:crypto';
-import { demoGsc, demoOn, demoPlausible } from './demo-data';
+import { demoGsc, demoOn, demoPlausible } from './demo-data.ts';
 import { readIntegrationValues } from './store.ts';
 
 export type Integration = { id: 'gsc' | 'analytics'; name: string; connected: boolean; missing: string[]; note: string };

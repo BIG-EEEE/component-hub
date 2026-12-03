@@ -49,6 +49,8 @@ const nextConfig = {
   output: process.env.STANDALONE === '1' ? 'standalone' : undefined,
   reactStrictMode: true,
   poweredByHeader: false,
+  // The old "Add a component" page became "Feature your website".
+  async redirects() { return [{ source: '/submit', destination: '/feature', permanent: true }]; },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

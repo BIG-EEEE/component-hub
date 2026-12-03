@@ -147,3 +147,83 @@ export const addGeoLog = (e: Omit<GeoLogRecord, 'id'>): Promise<GeoLogRecord> =>
   serial('geo-log', () => { const rec = { ...e, id: crypto.randomUUID() }; write('geo-log.json', [rec, ...read<GeoLogRecord[]>('geo-log.json', [])].slice(0, 500)); return rec; });
 export const deleteGeoLog = (id: string): Promise<boolean> =>
   serial('geo-log', () => { const all = read<GeoLogRecord[]>('geo-log.json', []); const next = all.filter((x) => x.id !== id); if (next.length === all.length) return false; write('geo-log.json', next); return true; });
+
+// ---- featured websites (the showcase) ----
+// sites.json holds the records; each site's picture and icon are small files in the showcase folder. Visitors send a site,
+// it stays "pending" and invisible until the owner approves it. Pictures are only ever served for approved sites.
+export type SiteStatus = 'pending' | 'approved' | 'rejected';
+export type Site = {
+  id: string; createdAt: string; name: string; url: string; host: string; description: string;
+  components: string[]; image: string | null; icon: string | null; status: SiteStatus; source: 'visitor' | 'admin'; ipHash: string;
+};
+export type PictureData = { bytes: Buffer; ext: 'png' | 'jpg' | 'webp' | 'gif' | 'ico' };
+const PICTURE = /^[a-f0-9-]{36}-(image|icon)\.(png|jpg|webp|gif|ico)$/;
+
+export const listSites = (status: SiteStatus | 'all' = 'all'): Site[] => read<Site[]>('sites.json', []).filter((s) => status === 'all' || s.status === status);
+export const getSite = (id: string): Site | undefined => read<Site[]>('sites.json', []).find((s) => s.id === id);
+export const siteCounts = () => { const all = read<Site[]>('sites.json', []); return { pending: all.filter((s) => s.status === 'pending').length, approved: all.filter((s) => s.status === 'approved').length, rejected: all.filter((s) => s.status === 'rejected').length }; };
+
+export function savePicture(id: string, kind: 'image' | 'icon', pic: PictureData): string {
+  const dir = path.join(storage().dir, 'showcase');
+  fs.mkdirSync(dir, { recursive: true });
+  const name = `${id}-${kind}.${pic.ext}`;
+  fs.writeFileSync(path.join(dir, name), pic.bytes, { mode: 0o600 });
+  return name;
+}
+/** A stored picture by file name, or null. The name is checked against a strict pattern, so it can never point outside the folder. */
+export function readPicture(name: string): { bytes: Buffer; ext: string } | null {
+  if (!PICTURE.test(name)) return null;
+  try { return { bytes: fs.readFileSync(path.join(storage().dir, 'showcase', name)), ext: name.split('.').pop()! }; } catch { return null; }
+}
+const dropPictures = (s: Site) => { for (const f of [s.image, s.icon]) if (f && PICTURE.test(f)) fs.rmSync(path.join(storage().dir, 'showcase', f), { force: true }); };
+
+export const addSite = (s: Omit<Site, 'id' | 'createdAt'> & { id?: string }): Promise<Site> =>
+  serial('sites', () => {
+    const all = read<Site[]>('sites.json', []);
+    const rec: Site = { ...s, id: s.id ?? crypto.randomUUID(), createdAt: new Date().toISOString() };
+    all.unshift(rec);
+    write('sites.json', all.slice(0, 1000));
+    return rec;
+  });
+export const setSiteStatus = (id: string, status: SiteStatus): Promise<Site | undefined> =>
+  serial('sites', () => {
+    const all = read<Site[]>('sites.json', []);
+    const s = all.find((x) => x.id === id);
+    if (!s) return undefined;
+    s.status = status;
+    write('sites.json', all);
+    return s;
+  });
+/** Sets which of our components a site uses (already cleaned to real slugs by the caller). */
+export const setSiteComponents = (id: string, components: string[]): Promise<Site | undefined> =>
+  serial('sites', () => {
+    const all = read<Site[]>('sites.json', []);
+    const s = all.find((x) => x.id === id);
+    if (!s) return undefined;
+    s.components = components;
+    write('sites.json', all);
+    return s;
+  });
+export const deleteSite = (id: string): Promise<boolean> =>
+  serial('sites', () => {
+    const all = read<Site[]>('sites.json', []);
+    const s = all.find((x) => x.id === id);
+    if (!s) return false;
+    dropPictures(s);
+    write('sites.json', all.filter((x) => x.id !== id));
+    return true;
+  });
+
+// ---- install counts ----
+// One anonymous counter per component per day: no address, no browser, nothing about who installed it.
+export type InstallLog = Record<string, Record<string, number>>;
+export const readInstalls = (): InstallLog => read<InstallLog>('installs.json', {});
+export const recordInstall = (slug: string, now = new Date()): Promise<void> =>
+  serial('installs', () => {
+    const all = read<InstallLog>('installs.json', {});
+    const day = now.toISOString().slice(0, 10), keep = new Date(now.getTime() - 400 * 86_400_000).toISOString().slice(0, 10);
+    const row = (all[slug] ??= {});
+    row[day] = (row[day] ?? 0) + 1;
+    for (const d of Object.keys(row)) if (d < keep) delete row[d];
+    write('installs.json', all);
+  });

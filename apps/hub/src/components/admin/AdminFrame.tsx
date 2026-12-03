@@ -1,5 +1,5 @@
 'use client';
-import { Activity, Inbox, LayoutDashboard, ListChecks, LogOut, PanelLeft, Plug, Search, Settings, Sparkles, TrendingUp, X } from 'lucide-react';
+import { Activity, Globe, Inbox, LayoutDashboard, ListChecks, LogOut, PanelLeft, Plug, Search, Settings, Sparkles, TrendingUp, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -25,6 +25,7 @@ const NAV = [
   { group: 'Operations', items: [
     { href: '/admin/health', label: 'Site Health', icon: Activity },
     { href: '/admin/messages', label: 'Contact Messages', icon: Inbox, badge: true },
+    { href: '/admin/showcase', label: 'Featured sites', icon: Globe, badge: 'pending' },
   ] },
   { group: 'Configuration', items: [
     { href: '/admin/integrations', label: 'Integrations', icon: Plug },
@@ -32,7 +33,7 @@ const NAV = [
   ] },
 ] as const;
 
-function Nav({ collapsed, unread, onNavigate }: { collapsed: boolean; unread: number; onNavigate?: () => void }) {
+function Nav({ collapsed, unread, pending, onNavigate }: { collapsed: boolean; unread: number; pending: number; onNavigate?: () => void }) {
   const path = usePathname();
   const active = (href: string) => (href === '/admin' ? path === '/admin' : path.startsWith(href));
   return (
@@ -42,7 +43,7 @@ function Nav({ collapsed, unread, onNavigate }: { collapsed: boolean; unread: nu
           {g.group && (!collapsed ? <p className="mt-4 px-2.5 pb-1 text-[12px] text-text-muted">{g.group}</p> : <div className="mx-2.5 my-2 h-px bg-border" />)}
           {g.items.map((it) => {
             const Icon = it.icon;
-            const n = 'badge' in it && it.badge ? unread : 0;
+            const n = 'badge' in it && it.badge ? (it.badge === 'pending' ? pending : unread) : 0;
             return (
               <Link key={it.href} href={it.href} title={collapsed ? it.label : undefined} aria-current={active(it.href) ? 'page' : undefined} className={cn(row, active(it.href) ? on : idle, collapsed && 'justify-center px-0')}>
                 <span className="relative shrink-0 [&>svg]:size-[18px]"><Icon strokeWidth={1.6} />{collapsed && n > 0 && <span className="absolute -right-1 -top-1 size-2 rounded-full bg-red-500" />}</span>
@@ -57,7 +58,7 @@ function Nav({ collapsed, unread, onNavigate }: { collapsed: boolean; unread: nu
   );
 }
 
-function Panel({ collapsed, unread, email, role, onToggle, onNavigate, mobile }: { collapsed: boolean; unread: number; email: string; role: string; onToggle: () => void; onNavigate?: () => void; mobile?: boolean }) {
+function Panel({ collapsed, unread, pending, email, role, onToggle, onNavigate, mobile }: { collapsed: boolean; unread: number; pending: number; email: string; role: string; onToggle: () => void; onNavigate?: () => void; mobile?: boolean }) {
   const signOut = async () => { await fetch('/api/admin/logout', { method: 'POST' }); window.location.assign('/admin/login'); };
   return (
     <div className="flex h-full flex-col">
@@ -65,7 +66,7 @@ function Panel({ collapsed, unread, email, role, onToggle, onNavigate, mobile }:
         <Mark size={28} />
         {!collapsed && <div className="flex items-center gap-2 whitespace-nowrap text-[15px] font-semibold tracking-tight"><span>{site.name.split(' ')[0]}</span><span className="h-4 w-px bg-border" aria-hidden /><span className="font-medium text-text-muted">Admin</span></div>}
       </div>
-      <Nav collapsed={collapsed} unread={unread} onNavigate={onNavigate} />
+      <Nav collapsed={collapsed} unread={unread} pending={pending} onNavigate={onNavigate} />
       <div className="border-t border-border p-2">
         <div className={cn('flex h-12 items-center gap-3 rounded-lg px-1.5', collapsed && 'justify-center px-0')}>
           <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-hover text-[13px] font-medium uppercase" aria-hidden>{email.slice(0, 1)}</span>
@@ -82,7 +83,7 @@ function Panel({ collapsed, unread, email, role, onToggle, onNavigate, mobile }:
 }
 
 /** The admin frame: the same two panels as the public site, a floating sidebar and a main panel on the page ground. */
-export function AdminFrame({ email, role, unread, children }: { email: string; role: string; unread: number; children: ReactNode }) {
+export function AdminFrame({ email, role, unread, pending = 0, children }: { email: string; role: string; unread: number; pending?: number; children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
   const path = usePathname();
@@ -93,13 +94,13 @@ export function AdminFrame({ email, role, unread, children }: { email: string; r
   return (
     <div className="flex min-h-dvh gap-3 md:h-dvh md:p-3">
       <aside className="hidden shrink-0 overflow-hidden rounded-xl border border-border bg-panel transition-[width] duration-200 ease-out md:block motion-reduce:transition-none" style={{ width: collapsed ? COLLAPSED : EXPANDED }}>
-        <Panel collapsed={collapsed} unread={unread} email={email} role={role} onToggle={toggle} />
+        <Panel collapsed={collapsed} unread={unread} pending={pending} email={email} role={role} onToggle={toggle} />
       </aside>
       {open && (
         <div className="fixed inset-0 z-40 md:hidden" onClick={() => setOpen(false)}>
           <div className="absolute inset-0 glass-scrim" />
           <aside className="popup-panel relative m-2 h-[calc(100%-1rem)] w-[280px] max-w-[85vw] overflow-hidden rounded-2xl" onClick={(e) => e.stopPropagation()}>
-            <Panel collapsed={false} unread={unread} email={email} role={role} onToggle={() => setOpen(false)} onNavigate={() => setOpen(false)} mobile />
+            <Panel collapsed={false} unread={unread} pending={pending} email={email} role={role} onToggle={() => setOpen(false)} onNavigate={() => setOpen(false)} mobile />
           </aside>
         </div>
       )}
