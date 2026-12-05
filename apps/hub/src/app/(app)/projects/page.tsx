@@ -14,6 +14,7 @@ const PROJECTS: Project[] = [
   { name: 'Adom Import GH', kind: 'E-commerce', text: 'An import shopping site with pre-orders, shipping and minimum order quantities.', url: 'https://adomimportgh.com', stack: ['Storefront', 'Pre-orders'] },
   { name: 'Kwesi Moore Digital', kind: 'Agency website', text: 'A web agency site and client hub.', url: 'https://kwesimooredigital.com', stack: ['Laravel', 'PHP'] },
   { name: "L'Aquila Meteo", kind: 'Weather app', text: 'A weather dashboard for L’Aquila built on open model data.', url: 'https://laquila-meteo.vercel.app', stack: ['Next.js', 'Open data'] },
+  { name: 'Kejetia Market', kind: 'Multi-vendor marketplace', text: 'A scroll-driven 3D walk through a 30-shop market building. Each shop opens into its own storefront.', stack: ['Next.js', 'three.js', 'GSAP'] },
   { name: 'Cadence', kind: 'CMS and commerce', text: 'A Laravel CMS with an email studio, media library and a storefront on top.', stack: ['Laravel', 'MySQL'] },
   { name: 'Qavero', kind: 'SaaS, automation', text: 'A workflow canvas and automation platform.', stack: ['Laravel', 'React'] },
   { name: 'Afrimall', kind: 'Marketplace', text: 'A quote and supplier engine with an admin CMS and customer portal.', stack: ['Next.js', 'PDF'] },
