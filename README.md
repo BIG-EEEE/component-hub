@@ -57,3 +57,7 @@ Rename the product and owner in `apps/hub/src/site.config.ts`.
 ## Licences
 
 Ported components keep their original licence and author, shown on each component page. easyui is MIT (Suraj Maurya); its licence text ships at `packages/registry/src/easyui/LICENSE`. Third-party study captures live in `docs/study/raw` and are never committed or shipped.
+
+## Licence
+
+Open source under the [MIT licence](LICENSE). Components written by other authors keep their own licences, and three have no stated licence: see [NOTICE.md](NOTICE.md) before reusing code from `packages/registry`.
