@@ -96,8 +96,10 @@ function Installation({ install }: { install: Install }) {
 /** Full-page heroes size themselves from the viewport, so they always render in their own frame. */
 const FRAMED = new Set(['face-morph-hero']);
 
-export function DetailTabs({ slug, files, demo, install }: { slug: string; files: F[]; demo: F | null; install: Install }) {
-  const [tab, setTab] = useState<'preview' | 'usage' | 'code' | 'install'>('preview');
+// The component's source is not shown on the page: people get it by installing it (the command or the MCP server).
+// `files` stays in the props so the page does not change, but it is no longer displayed.
+export function DetailTabs({ slug, demo, install }: { slug: string; files: F[]; demo: F | null; install: Install }) {
+  const [tab, setTab] = useState<'preview' | 'install'>('preview');
   const [run, setRun] = useState(0);
   // Full page: the component gets the whole viewport as its stage, so scrims, sheets and dialogs cover the entire site, not one box.
   const [page, setPage] = useState(false);
@@ -109,7 +111,7 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
   }, [page]);
   return (
     <div>
-      <Segmented label="View" value={tab} onChange={setTab} options={[{ id: 'preview', label: 'Preview' }, { id: 'usage', label: 'Usage' }, { id: 'code', label: 'Code' }, { id: 'install', label: 'Installation' }]} />
+      <Segmented label="View" value={tab} onChange={setTab} options={[{ id: 'preview', label: 'Preview' }, { id: 'install', label: 'Installation' }]} />
       <div className="mt-4">
         {tab === 'preview' && (
           <div className="overflow-hidden rounded-2xl border border-border bg-stage">
@@ -150,8 +152,6 @@ export function DetailTabs({ slug, files, demo, install }: { slug: string; files
             </div>
           </div>
         )}
-        {tab === 'usage' && (demo ? <CodeBlock files={[demo]} /> : <p className="text-text-muted">No usage example.</p>)}
-        {tab === 'code' && <CodeBlock files={files} />}
         {tab === 'install' && <Installation install={install} />}
       </div>
     </div>
