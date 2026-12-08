@@ -94,7 +94,7 @@ function Installation({ install }: { install: Install }) {
 }
 
 /** Full-page heroes size themselves from the viewport, so they always render in their own frame. */
-const FRAMED = new Set(['face-morph-hero']);
+const FRAMED = new Set(['face-morph-hero', 'scroll-globe', 'scroll-pinned-notes']);
 
 // The component's source is not shown on the page: people get it by installing it (the command or the MCP server).
 // `files` stays in the props so the page does not change, but it is no longer displayed.
@@ -146,7 +146,7 @@ export function DetailTabs({ slug, demo, install }: { slug: string; files: F[]; 
                   title={slug + ' preview'}
                   src={'/preview/' + slug}
                   loading="lazy"
-                  className="h-[640px] w-full rounded-xl border border-border bg-stage"
+                  className={cn('w-full rounded-xl border border-border bg-stage', slug.startsWith('scroll-') ? 'h-[520px] sm:h-[640px]' : 'h-[640px]')}
                 />
               )}
             </div>

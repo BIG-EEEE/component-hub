@@ -2799,5 +2799,24 @@ export const catalog: CatalogItem[] = [
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE",
     "credit": "Original NexxBuild component. Land shapes from Natural Earth (public domain) via world-atlas."
+  },
+  {
+    "slug": "scroll-pinned-notes",
+    "source": "nexxbuild",
+    "title": "Scroll pinned notes: cards that pin onto ruled paper one by one",
+    "description": "Notes pinned to ruled paper, each tilted a little with a glossy pin. Scroll and they show one after the other: a note drops in, its pin lands with a small bounce, and a dashed line draws on to the next note. Pastel panels, a number, a title and a line of text per note. Light and dark, reduced motion shows everything at once.",
+    "category": "Cards & display",
+    "dependencies": [],
+    "files": [
+      {
+        "path": "components/ui/scroll-pinned-notes/scroll-pinned-notes.tsx",
+        "target": "components/scroll-pinned-notes/scroll-pinned-notes.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Original NexxBuild component."
   }
 ];
