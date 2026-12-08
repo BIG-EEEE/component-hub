@@ -2778,5 +2778,26 @@ export const catalog: CatalogItem[] = [
     "authorUrl": "https://github.com/BIG-EEEE",
     "origin": "https://github.com/BIG-EEEE",
     "credit": "Original NexxBuild component. No animation library."
+  },
+  {
+    "slug": "scroll-globe",
+    "source": "nexxbuild",
+    "title": "Scroll globe: dotted world with vendor pins",
+    "description": "A globe drawn as a dot pattern of the continents. Scroll and it turns to the next vendor; the pin bounces and a picture card pops up above it, swelling a little before it settles, every vendor the same way. Drag to turn it any way you like and it stays where you leave it. On a phone each vendor is a map pin holding a round picture; tap it and a blurred full-screen view opens with the name, place, description and a button. Light and dark, reduced motion keeps it still.",
+    "category": "Cards & display",
+    "dependencies": [
+      "three"
+    ],
+    "files": [
+      {
+        "path": "components/ui/scroll-globe/scroll-globe.tsx",
+        "target": "components/scroll-globe/scroll-globe.tsx"
+      }
+    ],
+    "license": "MIT",
+    "author": "NexxBuild",
+    "authorUrl": "https://github.com/BIG-EEEE",
+    "origin": "https://github.com/BIG-EEEE",
+    "credit": "Original NexxBuild component. Land shapes from Natural Earth (public domain) via world-atlas."
   }
 ];

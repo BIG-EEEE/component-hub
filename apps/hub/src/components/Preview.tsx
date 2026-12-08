@@ -8,7 +8,7 @@ import { bySlug } from '@hub/registry';
 // Components are shown at their real size, exactly as they are on their own site: no scaling, no measuring, no re-centring.
 // Scaling a demo breaks everything that measures itself (animated beams, orbits, anything with getBoundingClientRect).
 // Full-page sections cannot fit a card at real size, so those render in a frame as wide as the card and respond like they would on a phone.
-const FRAMED_IN_CARD = new Set(['face-morph-hero', 'ink-orbit-pricing', 'product-rail-gallery']);
+const FRAMED_IN_CARD = new Set(['face-morph-hero', 'ink-orbit-pricing', 'product-rail-gallery', 'scroll-globe']);
 /** Magic UI's own demos for these use shadcn's button, card, input and tooltip. */
 const SHADCN_DEMOS = new Set(['border-beam', 'dock', 'magic-card', 'shine-border']);
 

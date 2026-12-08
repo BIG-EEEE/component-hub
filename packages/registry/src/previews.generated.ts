@@ -115,4 +115,5 @@ export const previews: Record<string, () => Promise<{ default: ComponentType<any
   'chart-seo-gauge': () => import('./nexxbuild/components/registry/previews/items/chart-seo-gauge'),
   'chart-ranked-list': () => import('./nexxbuild/components/registry/previews/items/chart-ranked-list'),
   'focus-stack': () => import('./nexxbuild/components/registry/previews/items/focus-stack'),
+  'scroll-globe': () => import('./nexxbuild/components/registry/previews/items/scroll-globe'),
 };

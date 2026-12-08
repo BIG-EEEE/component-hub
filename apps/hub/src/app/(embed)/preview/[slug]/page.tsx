@@ -13,6 +13,8 @@ export default async function EmbeddedPreview({ params }: { params: Promise<{ sl
   const { slug } = await params;
   if (!bySlug(slug)) notFound();
   // Auth screens are full pages: no stage padding, they fill the frame.
+  // The scroll globe is driven by the page's own scroll, so it gets the whole page too.
+  if (slug === 'scroll-globe') return <div className="h-dvh overflow-y-auto overscroll-contain"><Preview slug={slug} detail /></div>;
   if (slug.startsWith('auth-')) return <div className="h-dvh"><Preview slug={slug} detail /></div>;
   return (
     <div className="grid min-h-dvh w-full place-items-center bg-stage p-4">
