@@ -44,7 +44,7 @@ const LAND = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 const RAD = Math.PI / 180;
 const CAMERA_Z = 5.6;
-const DOTS = 46000;
+const DOTS = 110000;
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 const AXIS_X = new THREE.Vector3(1, 0, 0);
 const AXIS_Y = new THREE.Vector3(0, 1, 0);
@@ -96,11 +96,13 @@ const CSS = `
 .sg-place{display:block;margin-top:2px;font:400 12px/1.2 system-ui,sans-serif;color:var(--sg-muted)}
 .sg-pw{display:none;position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(.7);transition:transform 160ms ease-out}
 .sg-pw[data-active=true]{transform:scale(1);animation:sg-pinpop 460ms ${EASE_OUT} both;transition:none}
-.sg-tear{all:unset;box-sizing:border-box;position:absolute;left:calc(var(--sg-s) / -2);top:calc(var(--sg-s) * -1.2071);width:var(--sg-s);height:var(--sg-s);
-  border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--sg-surface);display:grid;place-items:center;cursor:pointer;pointer-events:auto;touch-action:manipulation;
+.sg-tear{all:unset;box-sizing:border-box;position:absolute;left:calc(var(--sg-s) / -2);top:calc(var(--sg-s) * -1 - 16px);width:var(--sg-s);height:var(--sg-s);
+  border-radius:50%;background:var(--sg-surface);padding:3px;cursor:pointer;pointer-events:auto;touch-action:manipulation;
   box-shadow:0 0 0 1px var(--sg-border),0 6px 14px rgba(0,0,0,.28);transition:box-shadow 200ms ease-out}
+.sg-tear::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:13px;margin-left:-1px;background:var(--sg-accent)}
+.sg-pw::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--sg-accent);box-shadow:0 0 0 3px var(--sg-ring)}
 .sg-pw[data-active=true] .sg-tear{box-shadow:0 0 0 2px var(--sg-accent),0 8px 18px rgba(0,0,0,.32)}
-.sg-tear > *{position:absolute;left:7%;top:7%;width:86%;height:86%;min-width:0;min-height:0;max-width:none;box-sizing:border-box;border-radius:50%;object-fit:cover;object-position:top;transform:rotate(45deg);background:var(--sg-bg2);display:grid;place-items:center;
+.sg-tear > *{width:100%;height:100%;min-width:0;min-height:0;max-width:none;box-sizing:border-box;border-radius:50%;object-fit:cover;object-position:top;background:var(--sg-bg2);display:grid;place-items:center;
   color:var(--sg-muted);font:600 20px/1 system-ui,sans-serif}
 [data-compact=true] .sg-pw{display:block}
 [data-compact=true] .sg-card,[data-compact=true] .sg-dot{display:none}
@@ -273,7 +275,7 @@ export function ScrollGlobe({
         void main(){
           float d = length(gl_PointCoord - 0.5);
           if (d > 0.5) discard;
-          gl_FragColor = vec4(uColor, (0.25 + 0.75 * vFace) * (1.0 - smoothstep(0.36, 0.5, d)));
+          gl_FragColor = vec4(uColor, (0.18 + 0.52 * vFace) * (1.0 - smoothstep(0.36, 0.5, d)));
         }`,
     });
     globe.add(new THREE.Points(geo, dotMat));
@@ -283,7 +285,7 @@ export function ScrollGlobe({
     const applyTheme = () => {
       const dark = root.classList.contains('dark');
       ballMat.color.set(dark ? '#1b1b21' : '#e9e9ee');
-      dotMat.uniforms.uColor.value.set(dark ? '#e6e6ec' : '#1d1d24');
+      dotMat.uniforms.uColor.value.set(dark ? '#e6e6ec' : '#2a2a33');
       const s = stage.style;
       s.setProperty('--sg-ink', dark ? '#f4f4f6' : '#16161a');
       s.setProperty('--sg-muted', dark ? '#9b9ba6' : '#6b6b76');
@@ -313,11 +315,11 @@ export function ScrollGlobe({
       const sil = Math.tan(Math.asin(1 / CAMERA_Z));
       camera.fov = Math.min(70, Math.max(8, (2 * Math.atan(((h / 2) * sil) / radiusPx)) / RAD));
       camera.updateProjectionMatrix();
-      dotMat.uniforms.uSize.value = radiusPx * 0.0205 * 0.95 * dpr;
+      dotMat.uniforms.uSize.value = radiusPx * 0.0135 * dpr;
       const compact = w < 640;
       stage.dataset.compact = String(compact);
       stage.style.setProperty('--sg-card', `${compact ? 176 : 224}px`);
-      stage.style.setProperty('--sg-s', `${compact ? 64 : 56}px`);
+      stage.style.setProperty('--sg-s', `${compact ? 56 : 56}px`);
       // The hand-turn surface is the ball itself, so the empty space around it still scrolls the page on a phone.
       disc.style.width = disc.style.height = `${radiusPx * 2}px`;
       disc.style.marginLeft = disc.style.marginTop = `${-radiusPx}px`;
