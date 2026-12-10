@@ -1,5 +1,5 @@
 {
-  "name": "component-hub-motion",
+  "name": "nexxbuild-hub-motion",
   "items": [
     {
       "name": "stagger-ripple",
@@ -103,7 +103,7 @@
         "three"
       ],
       "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own.",
-      "origin": "https://github.com/BIG-EEEE/component-hub",
+      "origin": "https://github.com/BIG-EEEE/nexxbuild-hub",
       "files": [
         {
           "path": "src/components/ui/TechGlobe.tsx",
@@ -117,7 +117,7 @@
       "description": "A small stack of rounded brand-colour tiles. The front logo changes one after the other while the tiles behind step forward with a soft spring. Stops for reduced motion.",
       "dependencies": [],
       "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own.",
-      "origin": "https://github.com/BIG-EEEE/component-hub",
+      "origin": "https://github.com/BIG-EEEE/nexxbuild-hub",
       "files": [
         {
           "path": "src/components/ui/TechStackCycle.tsx",
@@ -133,7 +133,7 @@
         "three"
       ],
       "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own. Technique studied from a public hero and written fresh.",
-      "origin": "https://github.com/BIG-EEEE/component-hub",
+      "origin": "https://github.com/BIG-EEEE/nexxbuild-hub",
       "files": [
         {
           "path": "src/components/ui/face-morph/FaceMorphHero.tsx",
@@ -165,7 +165,7 @@
         "lucide-react"
       ],
       "credit": "Original component for this library.",
-      "origin": "https://github.com/BIG-EEEE/component-hub",
+      "origin": "https://github.com/BIG-EEEE/nexxbuild-hub",
       "files": [
         {
           "path": "src/components/ui/ThemeToggle.tsx",

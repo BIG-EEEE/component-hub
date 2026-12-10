@@ -5,7 +5,7 @@ Templates only. Nothing here has been applied to any server. They exist so the h
 | File | What it is |
 |---|---|
 | `nginx.conf.template` | Reverse proxy to 127.0.0.1:3100. Replace `__DOMAIN__`, enable, then get TLS with certbot. |
-| `component-hub.service` | systemd unit that runs the standalone build. Replace `__DOMAIN__`. |
+| `nexxbuild-hub.service` | systemd unit that runs the standalone build. Replace `__DOMAIN__`. |
 
 ## VPS (standalone)
 

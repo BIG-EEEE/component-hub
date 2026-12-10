@@ -25,13 +25,17 @@ Legend: **Built and verified** = ran and checked. **Built, not verified** = exis
 | Deployment: Vercel | Built and verified | Production at https://component-hub-ruby.vercel.app (KMD team, project component-hub, Root Directory `apps/hub`, Node 22). Public without sign-in. Smoke test 7 of 7 against the live URL; install route returns real source; install commands show the live address. The project is connected to the GitHub repo, so pushing to `main` redeploys |
 | Deployment: VPS | Not done | Templates exist in `infrastructure/`; nothing applied. Planned next |
 | NexxBuild replacement | Not done | Waits on review and an explicit go |
-| Git repository | Built and verified | Private repository BIG-EEEE/component-hub, 10 commits on `main`, pushed and read back with the GitHub API |
+| Git repository | Built and verified | Private repository BIG-EEEE/nexxbuild-hub, 10 commits on `main`, pushed and read back with the GitHub API |
 | CI | Built and verified | First run on GitHub Actions passed in 43 s on a clean machine: `npm ci`, then `node scripts/verify.mjs` (8 of 8, including the production build). The actions still target Node 20 and GitHub warns about it |
 
 ## Known issues
 
 - The ported demos contain 10 to 11 px text, low-contrast labels and small dismiss buttons inside their own markup. They are exact ports and were not edited, so a scan of a page that shows them reports failures that belong to the demos, not to the shell.
 - The area chart and the activity heatmap needed a per-component scale in the card (`FIT` in `ComponentCard.tsx`). Other demos may need the same; each card should be checked.
-- Placeholder identity: the product is named "Component Hub" and the owner shown is "Emmanuel / @BIG-EEEE". Both are set in `apps/hub/src/site.config.ts` and need the owner's final choice.
+- Placeholder identity: the product is named "NexxBuild" and the owner shown is set in `apps/hub/src/site.config.ts` and need the owner's final choice.
 - `NEXT_PUBLIC_SITE_URL` defaults to `http://localhost:3100`, so the install command on every page shows that host until it is set.
 - `next dev` generates an `AGENTS.md` at the repository root. It is advisory text from Next.js, not part of the project's own docs.
+
+## Rename (2026-12-10)
+
+The project was called Component Hub. It is now **NexxBuild Hub**: GitHub repository `BIG-EEEE/nexxbuild-hub` (the old `component-hub` address redirects), local folder `nexxbuild-hub`, npm package and registry names `nexxbuild-hub*`, and the systemd unit template `infrastructure/nexxbuild-hub.service`, which now mirrors the unit already running on the VPS (`nexxbuild-hub`, `/srv/nexxbuild-hub`). Not renamed: the Vercel project and its address `component-hub-ruby.vercel.app`, which are a separate service. `llms.txt`, the sitemap and the site text are generated from the catalog and `site.config.ts` and already said NexxBuild.

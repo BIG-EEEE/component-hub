@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://component-hub/contracts/registry-item.schema.json",
+  "$id": "https://nexxbuild-hub/contracts/registry-item.schema.json",
   "title": "RegistryItem",
   "description": "What GET /r/<slug>.json returns. A shadcn-compatible registry item, so `npx shadcn@latest add <site>/r/<slug>.json` works.",
   "type": "object",

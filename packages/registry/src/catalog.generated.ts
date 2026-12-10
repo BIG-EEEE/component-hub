@@ -2153,7 +2153,7 @@ export const catalog: CatalogItem[] = [
     "license": "MIT",
     "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
-    "origin": "https://github.com/BIG-EEEE/component-hub",
+    "origin": "https://github.com/BIG-EEEE/nexxbuild-hub",
     "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own."
   },
   {
@@ -2172,7 +2172,7 @@ export const catalog: CatalogItem[] = [
     "license": "MIT",
     "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
-    "origin": "https://github.com/BIG-EEEE/component-hub",
+    "origin": "https://github.com/BIG-EEEE/nexxbuild-hub",
     "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own."
   },
   {
@@ -2209,7 +2209,7 @@ export const catalog: CatalogItem[] = [
     "license": "MIT",
     "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
-    "origin": "https://github.com/BIG-EEEE/component-hub",
+    "origin": "https://github.com/BIG-EEEE/nexxbuild-hub",
     "credit": "Original component from the NexxBuild project, copied as it is. Logo and photo files are the site owner's own. Technique studied from a public hero and written fresh."
   },
   {
@@ -2230,7 +2230,7 @@ export const catalog: CatalogItem[] = [
     "license": "MIT",
     "author": "NexxBuild",
     "authorUrl": "https://github.com/BIG-EEEE",
-    "origin": "https://github.com/BIG-EEEE/component-hub",
+    "origin": "https://github.com/BIG-EEEE/nexxbuild-hub",
     "credit": "Original component for this library."
   },
   {

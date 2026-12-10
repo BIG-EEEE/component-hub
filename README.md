@@ -1,4 +1,4 @@
-# Component Hub
+# NexxBuild Hub
 
 A portfolio that looks like a SaaS dashboard and works as a marketplace of hand-picked UI components. Every component runs live, shows its source, installs with one command, and credits its author and licence. An MCP server (planned) lets a coding agent read the same library.
 

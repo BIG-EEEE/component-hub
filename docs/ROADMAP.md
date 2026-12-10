@@ -1,6 +1,6 @@
 # Roadmap and audit (2026-11-28)
 
-This is the first task of the product evolution brief: audit what exists, compare it with the docs, and plan the work. The product name stays **Component Hub** for now (the brief's new name is deliberately ignored until the owner says otherwise). Nothing here has been deployed or pushed.
+This is the first task of the product evolution brief: audit what exists, compare it with the docs, and plan the work. The product was named Component Hub when this was written; it is now **NexxBuild Hub** (see the rename note in `status.md`). Nothing here has been deployed or pushed.
 
 Status labels: **Built and verified**, **Built, not verified**, **Designed**, **Not started**.
 
@@ -74,7 +74,7 @@ Plan: replace the per-slug `FIT` table with an automatic fit-and-centre step in 
 
 ### M0: audit, docs, frame (this commit), with the rename deferred
 - Commit the frame work. Update `README.md`, `docs/architecture.md`, `docs/status.md`. Add this file.
-- **Not done on purpose:** renaming the product. `site.config.ts` stays "Component Hub".
+- **Renamed since:** the product is NexxBuild; the repository, folder and package are `nexxbuild-hub` (2026-12-10). `site.config.ts` already used NexxBuild.
 
 ### M1: polish what exists
 - `apps/hub/src/components/Preview.tsx`: automatic fit and centre; remove `FIT` from `ComponentCard.tsx`.
