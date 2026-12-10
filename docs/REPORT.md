@@ -2,13 +2,13 @@
 
 Hand-off for the owner's prompt agent. It lists everything that was done in this session, in order, including mistakes, workarounds, things left undone and things that were not verified. Nothing here has been deployed or pushed.
 
-Model: Claude Sonnet 5.5 in Claude Code on Windows 11. Working directory at the start: `C:\Users\USER`. Project built at `C:\Users\USER\Projects\Apps\component-hub`.
+Model: Claude Sonnet 5.5 in Claude Code on Windows 11. Working directory at the start: `C:\Users\USER`. Project built at `C:\Users\USER\Projects\Apps\nexxbuild-hub`.
 
 ---
 
 ## 0. The short version
 
-- A new project, **Component Hub**, exists at `C:\Users\USER\Projects\Apps\component-hub`. It is a Next.js 16 portfolio that looks like a SaaS dashboard and works as a marketplace of UI components. 40 components from easyui are live with source, install command, author and licence.
+- A new project, **NexxBuild Hub**, exists at `C:\Users\USER\Projects\Apps\nexxbuild-hub`. It is a Next.js 16 portfolio that looks like a SaaS dashboard and works as a marketplace of UI components. 40 components from easyui are live with source, install command, author and licence.
 - It is laid out like Keel AI: `apps/`, `packages/`, `docs/`, `infrastructure/`, `tests/`, `scripts/verify.mjs`.
 - It runs locally only: dev on `http://127.0.0.1:3101`, production build on `http://127.0.0.1:3100`.
 - `node scripts/verify.mjs` passes 8 of 8 checks; the production build generates 45 pages; the smoke test passes 7 of 7.
@@ -169,7 +169,7 @@ npm workspaces; `transpilePackages`; `@source` so Tailwind scans the registry pa
 | First scans showed contrast, sideways scroll on phones, focusable controls inside card links, too many text sizes, a placeholder owner name | Fixed: lighter muted tokens, `grid-cols-1` with shrinkable children, `inert` previews, collapsed type scale, owner set to "Emmanuel / @BIG-EEEE". |
 | Omnistore listed as a source in the nav | Removed after the owner's correction. |
 
-Destructive or stopping actions taken, all inside the new project or on its own servers: stopped the `next start` and `next dev` processes (ports 3100 and 3101) several times; removed `node_modules/next` (partial), `.next`, `next-env.d.ts`, the tsbuildinfo file; moved folders during the restructure. No file outside `component-hub`, the memory-graph folder, the memory index (with backup) and the temp scratch files was modified.
+Destructive or stopping actions taken, all inside the new project or on its own servers: stopped the `next start` and `next dev` processes (ports 3100 and 3101) several times; removed `node_modules/next` (partial), `.next`, `next-env.d.ts`, the tsbuildinfo file; moved folders during the restructure. No file outside `nexxbuild-hub`, the memory-graph folder, the memory index (with backup) and the temp scratch files was modified.
 
 ---
 
@@ -177,7 +177,7 @@ Destructive or stopping actions taken, all inside the new project or on its own 
 
 | What | Path |
 |---|---|
-| Project | `C:\Users\USER\Projects\Apps\component-hub` |
+| Project | `C:\Users\USER\Projects\Apps\nexxbuild-hub` |
 | Site | `apps/hub`; shell in `apps/hub/src/components/shell`; pages in `apps/hub/src/app` |
 | Product name and owner | `apps/hub/src/site.config.ts` |
 | Tokens | `packages/design-system/tokens.css` |
@@ -204,7 +204,7 @@ A hook reported a running session cost of about 8.4 USD at one point, before the
 
 ## 12. Open items and decisions needed from the owner
 
-1. **Name and identity:** "Component Hub" and "Emmanuel / @BIG-EEEE" are placeholders in `site.config.ts`. Final product name, owner name, handle.
+1. **Name and identity:** "NexxBuild Hub" and "Emmanuel / @BIG-EEEE" are placeholders in `site.config.ts`. Final product name, owner name, handle.
 2. **Domain and host:** the NexxBuild domain per the owner; confirm the domain name, and Vercel or the VPS. Confirm the plan to deploy as a new release with the old one kept, given the second person's AI also deploys there.
 3. **Accent colour:** blue now. Keel uses lime; easyui and marked use ink and white.
 4. **Keel AI:** was the request the repository structure (done) or its dashboard design as well?
@@ -226,7 +226,7 @@ The owner sent a screenshot listing 18 GitHub repositories (names partly truncat
 - **Resolved with the GitHub API:** motion-canvas/motion-canvas, motiondivision/motion, franciscop/ola, juliangarnier/anime, ManimCommunity/manim, jeremyckahn/shifty, jonobr1/two.js, airbnb/lottie-web, CreateJS/TweenJS, lume/lume, mattdesl/gifenc, konvajs/konva, blender/blender, mrdoob/three.js, godotengine/godot, BabylonJS/Babylon.js, drawcall/Proton. The first entry (remotion-dev/s...) is cut off in the screenshot; the Remotion repositories starting with s have no licence, so none was used.
 - **Licences checked:** all MIT except Babylon.js (Apache-2.0) and Blender (GPL, not usable). Konva shows as unclassified on GitHub but its licence file is MIT.
 - **Not usable as components:** Blender (desktop app, GPL), Godot (game engine), Manim (Python video renderer), Motion Canvas (editor), gifenc (encoder), lume (3D HTML elements, not used), plus number-tweening libraries (ola, shifty, TweenJS) that duplicate what the hub already has.
-- **Built (original code, one library each):** Stagger Ripple (anime.js 4.5), Wire Globe (three.js 0.187), Particle Burst (proton-engine 7.1), Drag Stack (Konva 10.11), Morph Shape (two.js 0.8). They live in `packages/registry/src/motion`, appear in the catalog as source `motion`, category Motion, author Component Hub, MIT, each with a credit line. Catalog is now 45 components; verify passes 8 of 8.
+- **Built (original code, one library each):** Stagger Ripple (anime.js 4.5), Wire Globe (three.js 0.187), Particle Burst (proton-engine 7.1), Drag Stack (Konva 10.11), Morph Shape (two.js 0.8). They live in `packages/registry/src/motion`, appear in the catalog as source `motion`, category Motion, author NexxBuild Hub, MIT, each with a credit line. Catalog is now 45 components; verify passes 8 of 8.
 - **Plumbing changed:** the catalog builder now loops over several source folders; the contract allows source `motion` and an optional `credit`; the source reader takes the source name; the detail page and install route read from the right folder and show the credit and the real original host.
 - **Looked at in the browser:** all five pages. One bug (Morph Shape reading past its vertex list) was found and fixed. The production server on port 3100 predates these components until it is rebuilt; the dev server on 3101 shows them.
 - **Not done:** Lottie (lottie-web is MIT but needs an animation file; none was authored), Babylon.js, a GIF recorder from gifenc, and any hover or drag testing by hand.
@@ -241,6 +241,6 @@ The owner asked to deploy to git strategically. Done:
 - Fixed first: the Morphing Dialog crash (demos expect a `component` prop with their catalog entry), nested links in cards (the card is now a box with one stretched link), and a favicon.
 - Pre-flight before committing: 286 files, no file over 1 MB, a secret-pattern scan found nothing, the third-party study captures stay out (`docs/study/raw`, `shots`, `.taste` are ignored), `AGENTS.md` (written by `next dev`) is ignored.
 - Ten commits, foundations first: workspace scaffold, design-system tokens, contracts, 40 easyui ports with their licence, five original motion components, the catalog builder and source reader, the hub app, verify/smoke/CI, infrastructure templates, docs.
-- Repository: **github.com/BIG-EEEE/component-hub**, created **private**. Nothing was made public.
+- Repository: **github.com/BIG-EEEE/nexxbuild-hub**, created **private**. Nothing was made public.
 - First CI run on GitHub Actions passed (`npm ci`, then `node scripts/verify.mjs` with the production build, 43 s). GitHub warns that checkout and setup-node still target Node 20.
 - Still not done: any deployment (Vercel, the VPS, NexxBuild), the MCP server, the Magic UI, 21st and Omnistore components, the marked.dev refs shelf.

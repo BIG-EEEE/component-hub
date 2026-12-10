@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://component-hub/contracts/mcp-tools.schema.json",
+  "$id": "https://nexxbuild-hub/contracts/mcp-tools.schema.json",
   "title": "McpTools (designed, not yet served)",
   "description": "Input shapes for the four planned MCP tools. The server is not built; this fixes the contract first.",
   "definitions": {

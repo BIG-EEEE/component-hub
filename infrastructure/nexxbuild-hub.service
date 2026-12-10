@@ -1,11 +1,11 @@
 # TEMPLATE. Not applied anywhere. systemd unit for the standalone build on a VPS.
 [Unit]
-Description=Component Hub (Next.js standalone)
+Description=NexxBuild Hub (Next.js standalone)
 After=network.target
 
 [Service]
 User=www-data
-WorkingDirectory=/srv/component-hub/current/apps/hub
+WorkingDirectory=/srv/nexxbuild-hub/current/apps/hub
 Environment=NODE_ENV=production
 Environment=PORT=3100
 Environment=HOSTNAME=127.0.0.1
